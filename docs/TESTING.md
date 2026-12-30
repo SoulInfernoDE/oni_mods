@@ -25,5 +25,35 @@ The log helps when something goes wrong:
 | 12 | **Demolish:** demolish a bin with more than 2,200 t | No crash; the dropped piles add up to the stored mass |
 | 13 | Repeat 1, 2 and 10 with and without DLCs | Same results |
 | 14 | Repeat 1, 2 and 10 with the mod **Mod Updater** (Steam Workshop 2018291283) enabled | Same results; both mods appear in the mod list. It only updates mods from the Steam Workshop and ignores this one in `mods/Dev` |
+| 15 | **Parallel use:** see [below](#parallel-deliveries-and-removals) | Total mass is the same before and after; all errands keep running |
 
 With 9 and 12, also look for `FindNextChore found an entry` in the log. The author of another mod with very large bins reports this error in connection with Auto-Sweepers.
+
+## Parallel deliveries and removals
+
+Several Duplicants and Auto-Sweepers fill and empty one Infinite Storage Bin at the same time, and the filter changes meanwhile.
+
+**Setup** (sandbox, a closed room, powered)
+
+- One Infinite Storage Bin, priority 5, only obsidian selected. Nothing else in the colony uses obsidian.
+- Two regular Storage Bins, priority 7, only obsidian selected. They take material out of the Infinite Storage Bin.
+- A Conveyor Loader, priority 7, only obsidian selected. Its rail ends in a Conveyor Chute that drops the material back into the room.
+- Two Auto-Sweepers. Each one reaches the Infinite Storage Bin; one also reaches the Conveyor Loader, the other one the spot below the chute.
+- At least four Duplicants with *Storing* set to very high.
+- At least 300 t of obsidian: 250 t in the Infinite Storage Bin, the rest on the floor.
+
+**Steps**
+
+1. Pause. Add up all obsidian: every bin, the loader, the rail and the floor. Save the game.
+2. Let it run at triple speed for two cycles. Duplicants and both Auto-Sweepers must be seen storing and removing at the same time.
+3. While deliveries are under way, unselect obsidian on the Infinite Storage Bin. Wait ten seconds and select it again. Do this five times.
+4. Save while deliveries are under way, quit to desktop, load, and let it run for another cycle.
+5. Disconnect the power of the Auto-Sweepers, unselect obsidian everywhere and wait until nobody carries any. Pause and add up all obsidian again.
+
+**Expected**
+
+- Both totals match within 1 kg. The game itself rounds by a few grams when it splits or merges piles.
+- No bin and no pile ever shows a negative amount.
+- After every filter change, the material is dropped, carried obsidian is put down, and deliveries start again by themselves.
+- No Duplicant and no Auto-Sweeper stays idle while there is obsidian to move.
+- `Player.log` contains no new `[ERROR]` line, in particular none with `FetchOrder error`, `Attempting to store` or `FindNextChore found an entry`.

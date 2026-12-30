@@ -25,5 +25,35 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 12 | **Zerlegen:** einen Behälter mit mehr als 2.200 t abreißen | Kein Absturz; die Haufen ergeben zusammen die gelagerte Masse |
 | 13 | 1, 2 und 10 mit und ohne DLCs wiederholen | Gleiche Ergebnisse |
 | 14 | 1, 2 und 10 mit eingeschaltetem Mod **Mod Updater** (Steam-Workshop 2018291283) wiederholen | Gleiche Ergebnisse; beide Mods stehen in der Mod-Liste. Er aktualisiert nur Mods aus dem Steam-Workshop und lässt diesen in `mods/Dev` in Ruhe |
+| 15 | **Gleichzeitige Nutzung:** siehe [unten](#gleichzeitiges-ein--und-auslagern) | Gesamtmasse vorher und nachher gleich; alle Aufträge laufen weiter |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
+
+## Gleichzeitiges Ein- und Auslagern
+
+Mehrere Duplikanten und Auto-Sweeper füllen und leeren gleichzeitig einen Unendlichen Lagerbehälter, und zwischendurch wechselt der Filter.
+
+**Aufbau** (Sandbox, geschlossener Raum, mit Strom)
+
+- Ein Unendlicher Lagerbehälter, Priorität 5, nur Obsidian ausgewählt. Nichts anderes in der Kolonie verbraucht Obsidian.
+- Zwei normale Lagerbehälter, Priorität 7, nur Obsidian ausgewählt. Sie holen Material aus dem Unendlichen Lagerbehälter.
+- Ein Förderbandlader, Priorität 7, nur Obsidian ausgewählt. Seine Schiene endet in einer Förderbandrutsche, die das Material wieder in den Raum fallen lässt.
+- Zwei Auto-Sweeper. Beide erreichen den Unendlichen Lagerbehälter, einer zusätzlich den Förderbandlader, der andere die Stelle unter der Rutsche.
+- Mindestens vier Duplikanten mit sehr hoher Priorität für *Lagern*.
+- Mindestens 300 t Obsidian: 250 t im Unendlichen Lagerbehälter, der Rest auf dem Boden.
+
+**Ablauf**
+
+1. Pausieren. Das gesamte Obsidian zusammenzählen: alle Behälter, Förderbandlader, Schiene und Boden. Spiel speichern.
+2. Zwei Zyklen mit dreifacher Geschwindigkeit laufen lassen. Duplikanten und beide Auto-Sweeper müssen dabei sichtbar gleichzeitig ein- und auslagern.
+3. Während Lieferungen unterwegs sind, Obsidian am Unendlichen Lagerbehälter abwählen, zehn Sekunden warten und wieder auswählen. Das fünfmal wiederholen.
+4. Während laufender Lieferungen speichern, das Spiel beenden, laden und einen weiteren Zyklus laufen lassen.
+5. Den Strom der Auto-Sweeper trennen, Obsidian überall abwählen und warten, bis niemand mehr etwas trägt. Pausieren und das gesamte Obsidian erneut zusammenzählen.
+
+**Erwartet**
+
+- Beide Summen stimmen auf 1 kg genau überein. Das Spiel selbst rundet beim Teilen und Zusammenlegen von Haufen um wenige Gramm.
+- Kein Behälter und kein Haufen zeigt je eine negative Menge.
+- Nach jedem Filterwechsel fällt das Material heraus, getragenes Obsidian wird abgelegt, und die Lieferungen beginnen von selbst wieder.
+- Kein Duplikant und kein Auto-Sweeper bleibt untätig, solange es Obsidian zu bewegen gibt.
+- `Player.log` enthält keine neue Zeile mit `[ERROR]`, insbesondere keine mit `FetchOrder error`, `Attempting to store` oder `FindNextChore found an entry`.
