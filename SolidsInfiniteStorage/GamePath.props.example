@@ -1,0 +1,10 @@
+<Project>
+  <!-- Copy this file to GamePath.props (ignored by git) and set the paths of your computer. -->
+  <PropertyGroup>
+    <!-- Folder with Assembly-CSharp.dll. Forward slashes work on Windows, too. -->
+    <OniManagedDir>D:/SteamLibrary/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed</OniManagedDir>
+    <!-- Only needed if the game keeps its mods in an unusual place:
+    <OniModsDir>D:/Documents/Klei/OxygenNotIncluded/mods</OniModsDir>
+    -->
+  </PropertyGroup>
+</Project>

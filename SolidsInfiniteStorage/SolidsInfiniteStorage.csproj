@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Optional, untracked file for local paths, see GamePath.props.example. -->
+  <Import Project="GamePath.props" Condition="Exists('GamePath.props')" />
+
+  <PropertyGroup>
+    <!-- The game targets .NET Standard 2.1 since build U60-763796. -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>SolidsInfiniteStorage</AssemblyName>
+    <RootNamespace>SolidsInfiniteStorage</RootNamespace>
+    <Version>1.0.0</Version>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <!-- Keeps the build machine's folder names out of the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/SolidsInfiniteStorage</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <!-- Game folder. Override with GamePath.props, an environment variable or -p:OniManagedDir=... -->
+  <PropertyGroup Condition="'$(OniManagedDir)' == '' and '$(OS)' == 'Windows_NT'">
+    <OniManagedDir>$([System.Environment]::GetFolderPath(SpecialFolder.ProgramFilesX86))/Steam/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed</OniManagedDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OniManagedDir)' == ''">
+    <_OniSubDir>steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed</_OniSubDir>
+    <OniManagedDir Condition="Exists('$(HOME)/.local/share/Steam/$(_OniSubDir)')">$(HOME)/.local/share/Steam/$(_OniSubDir)</OniManagedDir>
+    <OniManagedDir Condition="'$(OniManagedDir)' == '' and Exists('$(HOME)/.var/app/com.valvesoftware.Steam/.local/share/Steam/$(_OniSubDir)')">$(HOME)/.var/app/com.valvesoftware.Steam/.local/share/Steam/$(_OniSubDir)</OniManagedDir>
+    <OniManagedDir Condition="'$(OniManagedDir)' == ''">$(HOME)/.steam/debian-installation/$(_OniSubDir)</OniManagedDir>
+  </PropertyGroup>
+
+  <!-- Mod folder of the game, only used with -p:InstallMod=true. -->
+  <PropertyGroup Condition="'$(OniModsDir)' == ''">
+    <OniModsDir Condition="'$(OS)' == 'Windows_NT'">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))/Klei/OxygenNotIncluded/mods</OniModsDir>
+    <OniModsDir Condition="'$(OS)' != 'Windows_NT'">$(HOME)/.config/unity3d/Klei/Oxygen Not Included/mods</OniModsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(OniManagedDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(OniManagedDir)/Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(OniManagedDir)/0Harmony.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(OniManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(OniManagedDir)/Assembly-CSharp.dll')"
+           Text="Game assemblies not found in '$(OniManagedDir)'. Copy GamePath.props.example to GamePath.props and set OniManagedDir." />
+  </Target>
+
+  <!-- Collects the finished mod in dist/ and, on request, in the game's mods/Dev folder. -->
+  <Target Name="PackageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <ModPackageDir>$(MSBuildProjectDirectory)/../dist/$(AssemblyName)</ModPackageDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <ModRootFile Include="$(TargetPath);mod.yaml;mod_info.yaml" />
+      <ModTranslationFile Include="translations/*.po;translations/*.pot" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModRootFile)" DestinationFolder="$(ModPackageDir)" />
+    <Copy SourceFiles="@(ModTranslationFile)" DestinationFolder="$(ModPackageDir)/translations" />
+    <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModRootFile)" DestinationFolder="$(OniModsDir)/Dev/$(AssemblyName)" />
+    <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModTranslationFile)" DestinationFolder="$(OniModsDir)/Dev/$(AssemblyName)/translations" />
+  </Target>
+
+</Project>
