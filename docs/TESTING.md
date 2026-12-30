@@ -24,5 +24,6 @@ The log helps when something goes wrong:
 | 11 | **Language:** switch the language and restart the game | Name, description and effect are translated; English for unsupported languages |
 | 12 | **Demolish:** demolish a bin with more than 2,200 t | No crash; the dropped piles add up to the stored mass |
 | 13 | Repeat 1, 2 and 10 with and without DLCs | Same results |
+| 14 | Repeat 1, 2 and 10 with the mod **Mod Updater** (Steam Workshop 2018291283) enabled | Same results; both mods appear in the mod list. It only updates mods from the Steam Workshop and ignores this one in `mods/Dev` |
 
 With 9 and 12, also look for `FindNextChore found an entry` in the log. The author of another mod with very large bins reports this error in connection with Auto-Sweepers.

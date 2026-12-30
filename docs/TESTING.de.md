@@ -24,5 +24,6 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 11 | **Sprachwechsel:** Sprache umstellen und Spiel neu starten | Name, Beschreibung und Wirkung sind übersetzt; ohne passende Übersetzung Englisch |
 | 12 | **Zerlegen:** einen Behälter mit mehr als 2.200 t abreißen | Kein Absturz; die Haufen ergeben zusammen die gelagerte Masse |
 | 13 | 1, 2 und 10 mit und ohne DLCs wiederholen | Gleiche Ergebnisse |
+| 14 | 1, 2 und 10 mit eingeschaltetem Mod **Mod Updater** (Steam-Workshop 2018291283) wiederholen | Gleiche Ergebnisse; beide Mods stehen in der Mod-Liste. Er aktualisiert nur Mods aus dem Steam-Workshop und lässt diesen in `mods/Dev` in Ruhe |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
