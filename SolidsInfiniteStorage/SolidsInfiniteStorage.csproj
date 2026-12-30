@@ -52,11 +52,14 @@
     <ItemGroup>
       <ModRootFile Include="$(TargetPath);mod.yaml;mod_info.yaml" />
       <ModTranslationFile Include="translations/*.po;translations/*.pot" />
+      <ModAnimFile Include="anim/**/*.png;anim/**/*.bytes" />
     </ItemGroup>
     <Copy SourceFiles="@(ModRootFile)" DestinationFolder="$(ModPackageDir)" />
     <Copy SourceFiles="@(ModTranslationFile)" DestinationFolder="$(ModPackageDir)/translations" />
+    <Copy SourceFiles="@(ModAnimFile)" DestinationFolder="$(ModPackageDir)/anim/%(RecursiveDir)" />
     <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModRootFile)" DestinationFolder="$(OniModsDir)/Dev/$(AssemblyName)" />
     <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModTranslationFile)" DestinationFolder="$(OniModsDir)/Dev/$(AssemblyName)/translations" />
+    <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModAnimFile)" DestinationFolder="$(OniModsDir)/Dev/$(AssemblyName)/anim/%(RecursiveDir)" />
   </Target>
 
 </Project>

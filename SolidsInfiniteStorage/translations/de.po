@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Solids Infinite Storage 1.0.0\n"
-"POT-Creation-Date: 2026-12-30 12:00+0100\n"
-"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"POT-Creation-Date: 2026-12-31 12:00+0100\n"
+"PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: de\n"
 "Language: de\n"
@@ -14,21 +14,50 @@ msgstr ""
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME"
-msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Bin</link>"
-msgstr "<link=\"SOLIDSINFINITESTORAGE\">Unendlicher Lagerbehälter</link>"
+msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Basin</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGE\">Unendliches Lagerbecken</link>"
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC"
-msgid "There is always room for one more boulder. Nobody has ever found the back wall."
-msgstr "Ein Felsbrocken passt immer noch hinein. Die Rückwand hat noch niemand gefunden."
+msgid "There is always room for one more boulder. Nobody has ever found the bottom."
+msgstr "Ein Felsbrocken passt immer noch hinein. Den Grund hat noch niemand gefunden."
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.EFFECT
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.EFFECT"
 msgid ""
 "Stores a practically unlimited amount of the <link=\"ELEMENTSSOLID\">Solid</link> materials of your choosing.\n"
 "\n"
-"Does not accept food or critters."
+"The liquid keeps them from giving off gas and from melting.\n"
+"\n"
+"Connects to adjacent infinite storages. Does not accept food or critters."
 msgstr ""
 "Lagert praktisch unbegrenzte Mengen der ausgewählten <link=\"ELEMENTSSOLID\">festen</link> Materialien.\n"
 "\n"
-"Nimmt weder Nahrung noch Tiere auf."
+"In der Flüssigkeit gasen sie nicht aus und schmelzen nicht.\n"
+"\n"
+"Verbindet sich mit benachbarten unendlichen Lagern. Nimmt weder Nahrung noch Tiere auf."
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.NAME"
+msgid "<link=\"SOLIDSINFINITESTORAGEFOOD\">Infinite Food Chamber</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGEFOOD\">Unendliche Kühlkammer</link>"
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.DESC"
+msgid "Cold, dark and full of carbon dioxide. The leftovers have never felt better."
+msgstr "Kalt, dunkel und voller Kohlendioxid. Den Resten ging es nie besser."
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.EFFECT
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.EFFECT"
+msgid ""
+"Stores a practically unlimited amount of <link=\"FOOD\">Food</link>.\n"
+"\n"
+"Cold carbon dioxide keeps it from spoiling. Needs no power.\n"
+"\n"
+"Connects to adjacent infinite storages."
+msgstr ""
+"Lagert praktisch unbegrenzte Mengen <link=\"FOOD\">Nahrung</link>.\n"
+"\n"
+"Kaltes Kohlendioxid bewahrt sie vor dem Verderben. Braucht keinen Strom.\n"
+"\n"
+"Verbindet sich mit benachbarten unendlichen Lagern."

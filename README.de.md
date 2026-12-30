@@ -4,17 +4,27 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
-Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der einen Lagerbehälter mit praktisch unbegrenztem Platz für feste Materialien hinzufügt.
+Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
 
 > **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
+<p align="center"><img src="assets/buildings.png" width="720" alt="Becken und Kühlkammer einzeln, zwei verbundene Becken sowie ein Becken mit zwei verbundenen Kühlkammern"></p>
+
 ## Was der Mod macht
 
-- Fügt ein neues Gebäude hinzu, den **Unendlichen Lagerbehälter**. Es steht im Baumenü unter „Basis“ bei den Lagern, neben dem normalen Lagerbehälter, und wird zusammen mit dem intelligenten Lagerbehälter erforscht.
-- Fasst 1.000.000 t (1.000.000.000 kg). Der normale Lagerbehälter fasst 20 t.
-- Kostet 400 kg veredeltes Metall, braucht keinen Strom und ist 1 × 2 Felder groß.
-- Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen, „Einstellungen kopieren“ und Auto-Sweeper funktionieren wie beim normalen Behälter.
-- Nimmt dieselben Materialien auf wie der normale Lagerbehälter. Nahrung und Tiere nimmt er nicht auf.
+| | Unendliches Lagerbecken | Unendliche Kühlkammer |
+| --- | --- | --- |
+| Lagert | alles, was der normale Lagerbehälter nimmt | alles, was der Kühlschrank nimmt |
+| Schutz | in der Flüssigkeit gast und schmilzt nichts | im kalten Kohlendioxid verdirbt nichts |
+| Größe | 1 × 2 Felder | 1 × 3 Felder |
+| Baumenü | „Basis“, neben dem Lagerbehälter | „Nahrung“, neben dem Kühlschrank |
+| Erforscht mit | dem intelligenten Lagerbehälter | dem Kühlschrank |
+
+- Jedes Gebäude funktioniert für sich allein. Nebeneinander gebaut verbinden sie sich zu einer Anlage, in beliebiger Reihenfolge und Anzahl. Inhalt, Filter und Grenze behält jedes für sich.
+- Jedes fasst 1.000.000 t (1.000.000.000 kg), kostet 400 kg veredeltes Metall und braucht keinen Strom. Flüssigkeit und Kohlendioxid gehören zum Gebäude.
+- Duplikanten und Auto-Sweeper liefern und entnehmen wie bei jedem Lager. Die Annahme oben öffnet sich, wenn etwas gebracht oder geholt wird.
+- Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
+- Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
 - Läuft mit und ohne DLCs.
 - Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianisches Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.
@@ -23,7 +33,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 - **Abriss:** Dabei fällt der gesamte Inhalt heraus, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t weniger als eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Nur ein komplett voller Behälter (10.000 Haufen) hält es etwa eine Minute an. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
-- **Einstellungen kopieren** ändert nie die Kapazitätsgrenze eines Unendlichen Lagerbehälters. Beim Kopieren von einem normalen Behälter wird er also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
+- **Einstellungen kopieren** ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
 - **Mod entfernen:** Die Behälter vorher leeren und abreißen. Ohne den Mod kennt das Spiel das Gebäude nicht, und der Inhalt geht verloren.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 
@@ -61,6 +71,14 @@ Oder den Ordner `dist/SolidsInfiniteStorage` selbst hierhin kopieren:
 Fehlt der Ordner `Dev`, einfach anlegen. Danach das Spiel starten, **Solids Infinite Storage** unter **Mods** einschalten und das Spiel neu starten.
 
 Anschließend die [Prüfliste](docs/TESTING.de.md) durchgehen.
+
+## Grafik
+
+Beide Gebäude zeichnet `assets/kanim/build_kanim.py`, das auch die Animationsdateien schreibt. Es braucht Python und `rsvg-convert`:
+
+```bash
+python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
+```
 
 ## Übersetzungen
 

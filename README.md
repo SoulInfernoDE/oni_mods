@@ -4,17 +4,27 @@
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
-A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that adds a storage bin with practically unlimited room for solid materials.
+A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that adds two storages with practically unlimited room: one for solid materials, one for food.
 
 > **Status:** passed automated tests in the running game (build 766861, Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
+<p align="center"><img src="assets/buildings.png" width="720" alt="The basin and the food chamber alone, two joined basins, and a basin joined with two chambers"></p>
+
 ## What it does
 
-- Adds a new building, the **Infinite Storage Bin**, to **Base → Storage**, next to the regular Storage Bin. It is unlocked together with the Smart Storage Bin.
-- Holds 1,000,000 t (1,000,000,000 kg). The regular Storage Bin holds 20 t.
-- Costs 400 kg of refined metal, needs no power and is 1 × 2 tiles in size.
-- Uses the game's own storage components: filters, priorities, user capacity limit, naming, *Copy Settings* and Auto-Sweepers work as with the regular bin.
-- Accepts the same materials as the regular Storage Bin. Food and critters are not accepted.
+| | Infinite Storage Basin | Infinite Food Chamber |
+| --- | --- | --- |
+| Stores | everything the regular Storage Bin takes | everything the Refrigerator takes |
+| Protection | nothing gives off gas or melts in the liquid | nothing spoils in the cold carbon dioxide |
+| Size | 1 × 2 tiles | 1 × 3 tiles |
+| Build menu | **Base**, next to the Storage Bin | **Food**, next to the Refrigerator |
+| Unlocked with | the Smart Storage Bin | the Refrigerator |
+
+- Each building works on its own. Placed side by side, they join into one block, in any order and number. Each one keeps its own contents, filters and limit.
+- Each holds 1,000,000 t (1,000,000,000 kg), costs 400 kg of refined metal and needs no power. The liquid and the carbon dioxide are part of the building.
+- Duplicants and Auto-Sweepers deliver and take things as with any storage. The intake on top opens when something is brought or taken.
+- Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
+- The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.
 - Runs with or without DLCs.
 - Languages: English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.
@@ -23,7 +33,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 - **Demolishing** drops everything the bin holds, in piles of up to 100 t. In tests the game paused for less than a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. Only a completely full bin (10,000 piles) freezes it for about a minute. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
-- **Copy Settings** never changes the capacity limit of an Infinite Storage Bin, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
+- **Copy Settings** never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
 - **Removing the mod:** empty and demolish the bins first. Without the mod, the game does not know the building, and its contents are lost.
 - **Changing the language** takes effect after restarting the game.
 
@@ -61,6 +71,14 @@ Or copy the folder `dist/SolidsInfiniteStorage` yourself to:
 Create the `Dev` folder if it does not exist. Then start the game, enable **Solids Infinite Storage** under **Mods** and restart the game.
 
 Then go through the [test checklist](docs/TESTING.md).
+
+## Graphics
+
+Both buildings are drawn by `assets/kanim/build_kanim.py`, which also writes the animation files. It needs Python and `rsvg-convert`:
+
+```bash
+python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
+```
 
 ## Translations
 

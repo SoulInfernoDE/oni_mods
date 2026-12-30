@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Solids Infinite Storage 1.0.0\n"
-"POT-Creation-Date: 2026-12-30 12:00+0100\n"
-"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"POT-Creation-Date: 2026-12-31 12:00+0100\n"
+"PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: ko\n"
 "Language: ko\n"
@@ -14,21 +14,50 @@ msgstr ""
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME"
-msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Bin</link>"
-msgstr "<link=\"SOLIDSINFINITESTORAGE\">무한 저장함</link>"
+msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Basin</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGE\">무한 저장 수조</link>"
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC"
-msgid "There is always room for one more boulder. Nobody has ever found the back wall."
-msgstr "바위 하나쯤은 언제든 더 들어갑니다. 뒷벽을 찾은 사람은 아직 아무도 없습니다."
+msgid "There is always room for one more boulder. Nobody has ever found the bottom."
+msgstr "바위 하나쯤은 언제든 더 들어갑니다. 바닥을 찾은 사람은 아직 아무도 없습니다."
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.EFFECT
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.EFFECT"
 msgid ""
 "Stores a practically unlimited amount of the <link=\"ELEMENTSSOLID\">Solid</link> materials of your choosing.\n"
 "\n"
-"Does not accept food or critters."
+"The liquid keeps them from giving off gas and from melting.\n"
+"\n"
+"Connects to adjacent infinite storages. Does not accept food or critters."
 msgstr ""
 "선택한 <link=\"ELEMENTSSOLID\">고체</link> 재료를 사실상 무제한으로 저장합니다.\n"
 "\n"
-"음식과 동물은 저장할 수 없습니다."
+"액체 속에서는 기체를 내뿜지 않고 녹지도 않습니다.\n"
+"\n"
+"인접한 무한 저장고와 연결됩니다. 음식과 동물은 저장할 수 없습니다."
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.NAME"
+msgid "<link=\"SOLIDSINFINITESTORAGEFOOD\">Infinite Food Chamber</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGEFOOD\">무한 식품 저장실</link>"
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.DESC"
+msgid "Cold, dark and full of carbon dioxide. The leftovers have never felt better."
+msgstr "춥고 어둡고 이산화탄소로 가득합니다. 남은 음식에게는 최고의 환경입니다."
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.EFFECT
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.EFFECT"
+msgid ""
+"Stores a practically unlimited amount of <link=\"FOOD\">Food</link>.\n"
+"\n"
+"Cold carbon dioxide keeps it from spoiling. Needs no power.\n"
+"\n"
+"Connects to adjacent infinite storages."
+msgstr ""
+"<link=\"FOOD\">음식</link>을 사실상 무제한으로 저장합니다.\n"
+"\n"
+"차가운 이산화탄소가 부패를 막아 줍니다. 전력이 필요 없습니다.\n"
+"\n"
+"인접한 무한 저장고와 연결됩니다."

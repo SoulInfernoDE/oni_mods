@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Solids Infinite Storage 1.0.0\n"
-"POT-Creation-Date: 2026-12-30 12:00+0100\n"
-"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"POT-Creation-Date: 2026-12-31 12:00+0100\n"
+"PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: zh\n"
 "Language: zh\n"
@@ -14,21 +14,50 @@ msgstr ""
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME"
-msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Bin</link>"
-msgstr "<link=\"SOLIDSINFINITESTORAGE\">无限存储箱</link>"
+msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Basin</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGE\">无限存储池</link>"
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC"
-msgid "There is always room for one more boulder. Nobody has ever found the back wall."
-msgstr "总能再塞进一块巨石。至今还没有人找到它的后壁。"
+msgid "There is always room for one more boulder. Nobody has ever found the bottom."
+msgstr "总能再塞进一块巨石。至今还没有人找到池底。"
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.EFFECT
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.EFFECT"
 msgid ""
 "Stores a practically unlimited amount of the <link=\"ELEMENTSSOLID\">Solid</link> materials of your choosing.\n"
 "\n"
-"Does not accept food or critters."
+"The liquid keeps them from giving off gas and from melting.\n"
+"\n"
+"Connects to adjacent infinite storages. Does not accept food or critters."
 msgstr ""
 "可存储几乎无限量的所选<link=\"ELEMENTSSOLID\">固体</link>材料。\n"
 "\n"
-"不接受食物或小动物。"
+"液体使其不会释放气体，也不会融化。\n"
+"\n"
+"可与相邻的无限存储设施相连。不接受食物或小动物。"
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.NAME"
+msgid "<link=\"SOLIDSINFINITESTORAGEFOOD\">Infinite Food Chamber</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGEFOOD\">无限食物冷藏室</link>"
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.DESC"
+msgid "Cold, dark and full of carbon dioxide. The leftovers have never felt better."
+msgstr "寒冷、黑暗、充满二氧化碳。剩菜从未如此惬意。"
+
+#. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.EFFECT
+msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGEFOOD.EFFECT"
+msgid ""
+"Stores a practically unlimited amount of <link=\"FOOD\">Food</link>.\n"
+"\n"
+"Cold carbon dioxide keeps it from spoiling. Needs no power.\n"
+"\n"
+"Connects to adjacent infinite storages."
+msgstr ""
+"可存储几乎无限量的<link=\"FOOD\">食物</link>。\n"
+"\n"
+"低温二氧化碳使其不会变质。无需电力。\n"
+"\n"
+"可与相邻的无限存储设施相连。"
