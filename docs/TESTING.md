@@ -17,7 +17,7 @@ The log helps when something goes wrong:
 | 4 | Build it | Looks like the regular Storage Bin; Duplicants build it |
 | 5 | **Filters:** select one material | Duplicants deliver only this material; unselecting it drops it |
 | 6 | Look at the capacity field, then type a limit | It first shows `1000000000`, not `1E+09`; deliveries stop at the limit |
-| 7 | Rename it, change its priority, copy settings to a regular bin and back | All of it works in both directions |
+| 7 | Rename it, change its priority, copy settings to a regular bin and back | Filters and priority are copied in both directions; the Infinite Storage Bin keeps its own capacity limit |
 | 8 | **Auto-Sweeper:** place one with power within reach | It fills the bin; with a Conveyor Loader it also takes material out |
 | 9 | **Large masses:** store more than 2,200 t of one material (sandbox) | The displayed mass is right and never negative; deliveries continue |
 | 10 | **Save/load:** save, quit to desktop, load | Contents, mass, filters, limit, name and priority are unchanged |

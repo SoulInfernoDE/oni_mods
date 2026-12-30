@@ -17,7 +17,7 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 4 | Gebäude bauen | Sieht aus wie der normale Lagerbehälter; Duplikanten bauen es |
 | 5 | **Filter:** ein Material auswählen | Duplikanten bringen nur dieses Material; nach dem Abwählen fällt es heraus |
 | 6 | Kapazitätsfeld ansehen, dann eine Grenze eintippen | Es zeigt zuerst `1000000000` und nicht `1E+09`; Lieferungen enden an der Grenze |
-| 7 | Umbenennen, Priorität ändern, Einstellungen auf einen normalen Behälter kopieren und zurück | Alles funktioniert in beide Richtungen |
+| 7 | Umbenennen, Priorität ändern, Einstellungen auf einen normalen Behälter kopieren und zurück | Filter und Priorität werden in beide Richtungen kopiert; der Unendliche Lagerbehälter behält seine eigene Kapazitätsgrenze |
 | 8 | **Auto-Sweeper:** mit Strom in Reichweite aufstellen | Er füllt den Behälter; mit einem Förderbandlader entnimmt er auch Material |
 | 9 | **Große Massen:** mehr als 2.200 t eines Materials einlagern (Sandbox) | Die angezeigte Masse stimmt und ist nie negativ; Lieferungen laufen weiter |
 | 10 | **Speichern/Laden:** speichern, Spiel beenden, laden | Inhalt, Masse, Filter, Grenze, Name und Priorität sind unverändert |

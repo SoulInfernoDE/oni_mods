@@ -23,6 +23,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 - **Abriss:** Dabei fällt der gesamte Inhalt heraus, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t weniger als eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Nur ein komplett voller Behälter (10.000 Haufen) hält es etwa eine Minute an. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
+- **Einstellungen kopieren** ändert nie die Kapazitätsgrenze eines Unendlichen Lagerbehälters. Beim Kopieren von einem normalen Behälter wird er also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
 - **Mod entfernen:** Die Behälter vorher leeren und abreißen. Ohne den Mod kennt das Spiel das Gebäude nicht, und der Inhalt geht verloren.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 

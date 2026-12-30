@@ -23,6 +23,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 - **Demolishing** drops everything the bin holds, in piles of up to 100 t. In tests the game paused for less than a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. Only a completely full bin (10,000 piles) freezes it for about a minute. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
+- **Copy Settings** never changes the capacity limit of an Infinite Storage Bin, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
 - **Removing the mod:** empty and demolish the bins first. Without the mod, the game does not know the building, and its contents are lost.
 - **Changing the language** takes effect after restarting the game.
 
