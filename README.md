@@ -6,7 +6,7 @@
 
 A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that adds a storage bin with practically unlimited room for solid materials.
 
-> **Status:** not yet tested in the game. Please use a copy of your save for now.
+> **Status:** passed automated tests in the running game (build 766861, Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
 ## What it does
 
@@ -21,7 +21,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 ## Good to know
 
-- **Demolishing** drops everything the bin holds. The game splits materials into piles, so a very full bin leaves many piles on one tile and may slow the game down. Empty very full bins with Auto-Sweepers first.
+- **Demolishing** drops everything the bin holds, in piles of up to 100 t. In tests the game paused for less than a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. Only a completely full bin (10,000 piles) freezes it for about a minute. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
 - **Removing the mod:** empty and demolish the bins first. Without the mod, the game does not know the building, and its contents are lost.
 - **Changing the language** takes effect after restarting the game.

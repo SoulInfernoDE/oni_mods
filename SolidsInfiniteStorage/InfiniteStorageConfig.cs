@@ -50,6 +50,7 @@ namespace SolidsInfiniteStorage
         {
             Prioritizable.AddRef(go);
 
+            go.AddOrGet<PileDropper>(); // before Storage, see there
             Storage storage = go.AddOrGet<Storage>();
             storage.capacityKg = CapacityKg;
             storage.showInUI = true;

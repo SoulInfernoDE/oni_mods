@@ -1,5 +1,6 @@
 using HarmonyLib;
 using TUNING;
+using UnityEngine;
 
 namespace SolidsInfiniteStorage
 {
@@ -57,8 +58,9 @@ namespace SolidsInfiniteStorage
 
     /// <summary>
     /// The game rounds the stored mass through a 32-bit integer of grams, which overflows above
-    /// 2,147,483 kg. The building would then report a wrong mass and remaining capacity. This
-    /// corrects the result for the infinite storage only; other storages keep theirs.
+    /// 2,147,483 kg. The building would then report a wrong mass and remaining capacity. Its float
+    /// sum also drifts by many tonnes over thousands of piles. This corrects the result for the
+    /// infinite storage only; other storages keep theirs.
     /// </summary>
     [HarmonyPatch(typeof(Storage), nameof(Storage.MassStored))]
     internal static class Storage_MassStored_Patch
@@ -74,10 +76,18 @@ namespace SolidsInfiniteStorage
                 return;
             }
 
-            float exactMass = __instance.ExactMassStored();
-            if (exactMass >= MaxRoundableKg)
+            double mass = 0.0;
+            foreach (GameObject item in __instance.items)
             {
-                __result = exactMass;
+                if (item != null && item.TryGetComponent(out PrimaryElement element))
+                {
+                    mass += (double)element.Units * element.MassPerUnit;
+                }
+            }
+
+            if (mass >= MaxRoundableKg)
+            {
+                __result = (float)mass;
             }
         }
     }

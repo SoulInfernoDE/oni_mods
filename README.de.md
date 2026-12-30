@@ -6,7 +6,7 @@
 
 Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der einen Lagerbehälter mit praktisch unbegrenztem Platz für feste Materialien hinzufügt.
 
-> **Stand:** noch nicht im Spiel getestet. Bitte vorerst mit einer Kopie des Spielstands verwenden.
+> **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
 ## Was der Mod macht
 
@@ -21,7 +21,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 ## Gut zu wissen
 
-- **Abriss:** Dabei fällt der gesamte Inhalt heraus. Das Spiel teilt Materialien in Haufen auf. Ein sehr voller Behälter hinterlässt deshalb viele Haufen auf einem Feld und kann das Spiel ausbremsen. Sehr volle Behälter vorher mit Auto-Sweepern leeren.
+- **Abriss:** Dabei fällt der gesamte Inhalt heraus, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t weniger als eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Nur ein komplett voller Behälter (10.000 Haufen) hält es etwa eine Minute an. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
 - **Mod entfernen:** Die Behälter vorher leeren und abreißen. Ohne den Mod kennt das Spiel das Gebäude nicht, und der Inhalt geht verloren.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
