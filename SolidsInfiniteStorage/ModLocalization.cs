@@ -38,28 +38,40 @@ namespace SolidsInfiniteStorage
         }
 
         /// <summary>
-        /// Finds the file for a language code, for example "pt_BR" or "de". A regional code
-        /// without a file of its own falls back to its base language.
+        /// Finds the file for a language code, for example "de" or "pt_BR". Language mods choose
+        /// their codes freely, so upper and lower case, "-" and "_" are treated alike. Without
+        /// an exact match, any file of the same base language is used ("pt" finds "pt_BR").
         /// </summary>
         private static string FindTranslation(string code)
         {
-            if (string.IsNullOrEmpty(code))
+            string folder = Path.Combine(Mod.ContentPath, TranslationsFolder);
+            if (string.IsNullOrEmpty(code) || !Directory.Exists(folder))
             {
                 return null;
             }
 
             code = code.Replace('-', '_');
-            string folder = Path.Combine(Mod.ContentPath, TranslationsFolder);
-            foreach (string candidate in new[] { code, code.Split('_')[0] })
+            string related = null;
+            foreach (string file in Directory.GetFiles(folder, "*.po"))
             {
-                string file = Path.Combine(folder, candidate + ".po");
-                if (File.Exists(file))
+                string candidate = Path.GetFileNameWithoutExtension(file);
+                if (candidate.Equals(code, StringComparison.OrdinalIgnoreCase))
                 {
                     return file;
                 }
+
+                if (BaseLanguage(candidate).Equals(BaseLanguage(code), StringComparison.OrdinalIgnoreCase))
+                {
+                    related = file;
+                }
             }
 
-            return null;
+            return related;
+        }
+
+        private static string BaseLanguage(string code)
+        {
+            return code.Split('_')[0];
         }
     }
 }

@@ -16,7 +16,7 @@ The log helps when something goes wrong:
 | 3 | **Research:** open the research tree | The building is part of the technology that unlocks the Smart Storage Bin |
 | 4 | Build it | Looks like the regular Storage Bin; Duplicants build it |
 | 5 | **Filters:** select one material | Duplicants deliver only this material; unselecting it drops it |
-| 6 | Set a capacity limit by typing a number | Deliveries stop at the limit |
+| 6 | Look at the capacity field, then type a limit | It first shows `1000000000`, not `1E+09`; deliveries stop at the limit |
 | 7 | Rename it, change its priority, copy settings to a regular bin and back | All of it works in both directions |
 | 8 | **Auto-Sweeper:** place one with power within reach | It fills the bin; with a Conveyor Loader it also takes material out |
 | 9 | **Large masses:** store more than 2,200 t of one material (sandbox) | The displayed mass is right and never negative; deliveries continue |

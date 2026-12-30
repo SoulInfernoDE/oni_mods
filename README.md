@@ -35,7 +35,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 ```bash
 cd SolidsInfiniteStorage
-dotnet build
+dotnet build -c Release
 ```
 
 The finished mod is in `dist/SolidsInfiniteStorage`. The build looks for the game in the usual Steam folders on Windows and Linux. If yours is elsewhere, copy `GamePath.props.example` to `GamePath.props` and set `OniManagedDir` to the folder that contains `Assembly-CSharp.dll`.
@@ -47,7 +47,7 @@ The game's DLLs are copyrighted. They are only read from your installation and d
 Build and install in one step:
 
 ```bash
-dotnet build -p:InstallMod=true
+dotnet build -c Release -p:InstallMod=true
 ```
 
 Or copy the folder `dist/SolidsInfiniteStorage` yourself to:

@@ -1,4 +1,5 @@
 using HarmonyLib;
+using TUNING;
 
 namespace SolidsInfiniteStorage
 {
@@ -20,9 +21,14 @@ namespace SolidsInfiniteStorage
     [HarmonyPatch(typeof(GeneratedBuildings), nameof(GeneratedBuildings.LoadGeneratedBuildings))]
     internal static class GeneratedBuildings_LoadGeneratedBuildings_Patch
     {
+        private const string Category = "Base";
+        private const string Subcategory = "storage";
+
         private static void Postfix()
         {
-            ModUtil.AddBuildingToPlanScreen("Base", InfiniteStorageConfig.ID, "storage", StorageLockerConfig.ID);
+            ModUtil.AddBuildingToPlanScreen(Category, InfiniteStorageConfig.ID, Subcategory, StorageLockerConfig.ID);
+            // The build menu looks up the subcategory name here and logs a warning without it.
+            BUILDINGS.PLANSUBCATEGORYSORTING[InfiniteStorageConfig.ID] = Subcategory;
         }
     }
 
@@ -59,20 +65,36 @@ namespace SolidsInfiniteStorage
     {
         private const float MaxRoundableKg = 2147483f;
 
-        private static readonly Tag PrefabTag = new Tag(InfiniteStorageConfig.ID);
-
         private static void Postfix(Storage __instance, ref float __result)
         {
-            // An overflow yields the smallest integer on x86 and the largest one on ARM. This
-            // method runs very often, so every plausible result leaves here at once.
-            if (__result >= 0f && __result < MaxRoundableKg)
+            // Runs very often, so all regular storages leave here after one comparison. The
+            // result itself is no reliable sign of an overflow, that depends on the processor.
+            if (__instance.capacityKg < MaxRoundableKg || __instance.PrefabID() != InfiniteStorageConfig.PrefabTag)
             {
                 return;
             }
 
-            if (__instance.PrefabID() == PrefabTag)
+            float exactMass = __instance.ExactMassStored();
+            if (exactMass >= MaxRoundableKg)
             {
-                __result = __instance.ExactMassStored();
+                __result = exactMass;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Shows large capacity limits of the infinite storage as plain numbers. The game would
+    /// display the default limit as "1E+09".
+    /// </summary>
+    [HarmonyPatch(typeof(CapacityControlSideScreen), "UpdateMaxCapacityLabel")]
+    internal static class CapacityControlSideScreen_UpdateMaxCapacityLabel_Patch
+    {
+        private static void Postfix(IUserControlledCapacity ___target, KNumberInputField ___numberInput)
+        {
+            if (___target is StorageLocker locker && locker.PrefabID() == InfiniteStorageConfig.PrefabTag)
+            {
+                // Formatting a double keeps all digits, a float would be cut after seven.
+                ___numberInput.SetDisplayValue(((double)___target.UserMaxCapacity).ToString("0.#"));
             }
         }
     }

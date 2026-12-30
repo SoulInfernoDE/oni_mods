@@ -20,6 +20,8 @@ namespace SolidsInfiniteStorage
         /// </summary>
         public const float CapacityKg = 1e9f;
 
+        internal static readonly Tag PrefabTag = new Tag(ID);
+
         private const string Anim = "storagelocker_kanim";
 
         public override BuildingDef CreateBuildingDef()
@@ -64,7 +66,7 @@ namespace SolidsInfiniteStorage
             go.AddOrGet<CopyBuildingSettings>().copyGroupTag = GameTags.StorageLocker;
             go.AddOrGet<StorageLocker>();
             go.AddOrGet<UserNameable>();
-            go.AddOrGetDef<RocketUsageRestriction.Def>().restrictOperational = false;
+            go.AddOrGetDef<RocketUsageRestriction.Def>();
         }
 
         public override void DoPostConfigureComplete(GameObject go)

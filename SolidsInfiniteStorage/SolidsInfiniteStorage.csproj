@@ -10,7 +10,6 @@
     <AssemblyName>SolidsInfiniteStorage</AssemblyName>
     <RootNamespace>SolidsInfiniteStorage</RootNamespace>
     <Version>1.0.0</Version>
-    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
     <!-- Keeps the build machine's folder names out of the DLL. -->
     <PathMap>$(MSBuildProjectDirectory)=/_/SolidsInfiniteStorage</PathMap>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
