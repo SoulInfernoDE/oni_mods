@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using TUNING;
 using UnityEngine;
@@ -114,6 +117,97 @@ namespace SolidsInfiniteStorage
             {
                 // Formatting a double keeps all digits, a float would be cut after seven.
                 ___numberInput.SetDisplayValue(((double)___target.UserMaxCapacity).ToString("0.#"));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Deliveries go to the intake on top of the infinite storages, see <see cref="Intake"/>.
+    /// </summary>
+    [HarmonyPatch(typeof(Workable), nameof(Workable.GetCell))]
+    internal static class Workable_GetCell_Patch
+    {
+        private static void Postfix(Workable __instance, ref int __result)
+        {
+            if (__instance is Storage && Intake.TryGetCell(__instance, out int cell))
+            {
+                __result = cell;
+            }
+        }
+    }
+
+    /// <summary>
+    /// The places from which Duplicants reach the intake.
+    /// </summary>
+    [HarmonyPatch(typeof(Workable), nameof(Workable.GetOffsets), new System.Type[0])]
+    internal static class Workable_GetOffsets_Patch
+    {
+        private static void Postfix(Workable __instance, ref IReadOnlyList<CellOffset> __result)
+        {
+            if (__instance is Storage && Intake.TryGetCell(__instance, out int cell))
+            {
+                __result = __instance.GetOffsets(cell);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The game files a delivery under the bottom tile of its destination. Auto-Sweepers search
+    /// for deliveries by tile, so those to an infinite storage are filed under the intake instead.
+    /// </summary>
+    [HarmonyPatch]
+    internal static class FetchChore_Constructor_Patch
+    {
+        private static MethodBase TargetMethod()
+        {
+            return AccessTools.GetDeclaredConstructors(typeof(FetchChore), searchForStatic: false).Single();
+        }
+
+        private static void Postfix(FetchChore __instance, HandleVector<int>.Handle ___partitionerEntry)
+        {
+            if (Intake.TryGetCell(__instance.destination, out int cell))
+            {
+                GameScenePartitioner.Instance.UpdatePosition(___partitionerEntry, cell);
+            }
+        }
+    }
+
+    /// <summary>
+    /// While searching, Auto-Sweepers skip deliveries whose bottom tile they cannot reach. This
+    /// adds the skipped ones if they can reach the intake.
+    /// </summary>
+    [HarmonyPatch]
+    internal static class ChoreConsumer_EvaluateDelivery_Patch
+    {
+        private static MethodBase TargetMethod()
+        {
+            // A lambda, so its own name is not reliable. The game keeps it in this field.
+            return (AccessTools.Field(typeof(ChoreConsumer), "FindNextChoreEvaluateEntryHelper")?.GetValue(null) as System.Delegate)?.Method;
+        }
+
+        private static bool Prepare()
+        {
+            if (TargetMethod() != null)
+            {
+                return true;
+            }
+
+            Debug.LogWarning("[SolidsInfiniteStorage] The game's delivery search has changed. Auto-Sweepers must reach the bottom tile of the infinite storages.");
+            return false;
+        }
+
+        private static void Postfix(object __0, ChoreConsumer __1)
+        {
+            if (!(__0 is FetchChore delivery) || delivery.isNull || !Intake.TryGetCell(delivery.destination, out int intake))
+            {
+                return;
+            }
+
+            ChoreConsumerState state = __1.consumerState;
+            if (state.solidTransferArm.IsCellReachable(intake) && !state.solidTransferArm.IsCellReachable(Grid.PosToCell(delivery.destination)))
+            {
+                ChoreConsumer.PreconditionSnapshot found = __1.GetLastPreconditionSnapshot();
+                delivery.CollectChoresFromGlobalChoreProvider(state, found.succeededContexts, found.failedContexts, is_attempting_override: false);
             }
         }
     }

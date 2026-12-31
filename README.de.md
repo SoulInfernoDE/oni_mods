@@ -1,14 +1,14 @@
 <h1 align="center">Solids Infinite Storage</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: ein Lagerbehälter voller Gestein mit einem Unendlichzeichen"></p>
+<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: ein Unendlichzeichen über einem Becken mit Gestein und einer Kühlkammer mit Nahrung"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
 Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
 
-> **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
+> **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, native Linux-Fassung und Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
-<p align="center"><img src="assets/buildings.png" width="720" alt="Becken und Kühlkammer einzeln, zwei verbundene Becken sowie ein Becken mit zwei verbundenen Kühlkammern"></p>
+<p align="center"><img src="assets/buildings.png" width="720" alt="Becken und Kühlkammer, jeweils leer und gefüllt, sowie zwei Becken mit zwei Kühlkammern verbunden"></p>
 
 ## Was der Mod macht
 
@@ -22,7 +22,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 - Jedes Gebäude funktioniert für sich allein. Nebeneinander gebaut verbinden sie sich zu einer Anlage, in beliebiger Reihenfolge und Anzahl. Inhalt, Filter und Grenze behält jedes für sich.
 - Jedes fasst 1.000.000 t (1.000.000.000 kg), kostet 400 kg veredeltes Metall und braucht keinen Strom. Flüssigkeit und Kohlendioxid gehören zum Gebäude.
-- Duplikanten und Auto-Sweeper liefern und entnehmen wie bei jedem Lager. Die Annahme oben öffnet sich, wenn etwas gebracht oder geholt wird.
+- Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme öffnet sich, wenn etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
@@ -31,7 +31,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 ## Gut zu wissen
 
-- **Abriss:** Dabei fällt der gesamte Inhalt heraus, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t weniger als eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Nur ein komplett voller Behälter (10.000 Haufen) hält es etwa eine Minute an. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
+- **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t weniger als eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Nur ein komplett voller Behälter (10.000 Haufen) hält es etwa eine Minute an. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
 - **Einstellungen kopieren** ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
 - **Mod entfernen:** Die Behälter vorher leeren und abreißen. Ohne den Mod kennt das Spiel das Gebäude nicht, und der Inhalt geht verloren.

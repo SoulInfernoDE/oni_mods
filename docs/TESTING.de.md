@@ -27,8 +27,10 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 14 | 1, 2 und 10 mit eingeschaltetem Mod **Mod Updater** (Steam-Workshop 2018291283) wiederholen | Gleiche Ergebnisse; beide Mods stehen in der Mod-Liste. Er aktualisiert nur Mods aus dem Steam-Workshop und lässt diesen in `mods/Dev` in Ruhe |
 | 15 | **Gleichzeitige Nutzung:** siehe [unten](#gleichzeitiges-ein--und-auslagern) | Gesamtmasse vorher und nachher gleich; alle Aufträge laufen weiter |
 | 16 | **Kühlkammer:** aus dem Menü „Nahrung“ bauen, Nahrung auswählen | Duplikanten und Auto-Sweeper füllen sie; hungrige Duplikanten essen daraus; die Frische der Nahrung sinkt nicht |
-| 17 | **Verbinden:** Becken und Kammern nebeneinander bauen, eines in der Mitte abreißen | Die Wände zwischen Nachbarn verschwinden und kommen wieder; jedes Gebäude behält eigenen Inhalt und eigene Filter |
+| 17 | **Verbinden:** Becken und Kammern nebeneinander bauen, eines in der Mitte abreißen | Wände zwischen gleichen Nachbarn verschwinden und kommen wieder, zwischen Becken und Kammer bleibt eine Wand; jedes Gebäude behält eigenen Inhalt und eigene Filter |
 | 18 | **Schutz:** Schleim und Eis in einem warmen Raum im Becken lagern | Der Schleim verliert keine Masse, das Eis schmilzt nicht |
+| 19 | **Warenanzeige:** ein leeres Lager ansehen, füllen, leeren, speichern und laden | Gestein bzw. Nahrung hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist |
+| 20 | **Annahme:** Becken und Kammer im Boden versenken, einen Auto-Sweeper aufstellen, der nur die obersten Felder erreicht | Duplikanten und Auto-Sweeper füllen und leeren beide über die Annahme |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
 

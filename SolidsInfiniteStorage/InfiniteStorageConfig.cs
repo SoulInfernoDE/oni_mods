@@ -14,15 +14,18 @@ namespace SolidsInfiniteStorage
         /// </summary>
         public const string ID = "SolidsInfiniteStorage";
 
+        private const int Height = 2;
+
         public override BuildingDef CreateBuildingDef()
         {
-            return InfiniteBuilding.CreateDef(ID, 2, "solids_infinite_basin_kanim");
+            return InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_basin_kanim");
         }
 
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
         {
             // Below the liquid nothing gives off gas or exchanges heat, so nothing melts either.
-            InfiniteBuilding.AddStorage(go, STORAGEFILTERS.STORAGE_LOCKERS_STANDARD, Storage.StandardInsulatedStorage);
+            InfiniteBuilding.AddStorage(go, Height, STORAGEFILTERS.STORAGE_LOCKERS_STANDARD, Storage.StandardInsulatedStorage,
+                InfiniteBuilding.Basin, InfiniteBuilding.FoodChamber);
         }
 
         public override void DoPostConfigureComplete(GameObject go)

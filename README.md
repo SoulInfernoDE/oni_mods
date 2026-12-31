@@ -1,14 +1,14 @@
 <h1 align="center">Solids Infinite Storage</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: a storage bin full of rocks with an infinity sign"></p>
+<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: an infinity sign above a basin with rocks and a cold chamber with food"></p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
 A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that adds two storages with practically unlimited room: one for solid materials, one for food.
 
-> **Status:** passed automated tests in the running game (build 766861, Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
+> **Status:** passed automated tests in the running game (build 766861, native Linux version and Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
-<p align="center"><img src="assets/buildings.png" width="720" alt="The basin and the food chamber alone, two joined basins, and a basin joined with two chambers"></p>
+<p align="center"><img src="assets/buildings.png" width="720" alt="Basin and food chamber, each empty and filled, and two basins joined with two chambers"></p>
 
 ## What it does
 
@@ -22,7 +22,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 - Each building works on its own. Placed side by side, they join into one block, in any order and number. Each one keeps its own contents, filters and limit.
 - Each holds 1,000,000 t (1,000,000,000 kg), costs 400 kg of refined metal and needs no power. The liquid and the carbon dioxide are part of the building.
-- Duplicants and Auto-Sweepers deliver and take things as with any storage. The intake on top opens when something is brought or taken.
+- Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake opens when something is brought or taken. The goods behind the glass only show while something is stored.
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.
@@ -31,7 +31,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 ## Good to know
 
-- **Demolishing** drops everything the bin holds, in piles of up to 100 t. In tests the game paused for less than a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. Only a completely full bin (10,000 piles) freezes it for about a minute. Auto-Sweepers next to many loose piles slow the game down.
+- **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. In tests the game paused for less than a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. Only a completely full bin (10,000 piles) freezes it for about a minute. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
 - **Copy Settings** never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
 - **Removing the mod:** empty and demolish the bins first. Without the mod, the game does not know the building, and its contents are lost.

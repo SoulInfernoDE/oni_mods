@@ -14,6 +14,8 @@ namespace SolidsInfiniteStorage
         /// </summary>
         public const string ID = "SolidsInfiniteStorageFood";
 
+        private const int Height = 3;
+
         private static readonly List<Storage.StoredItemModifier> Protection = new List<Storage.StoredItemModifier>
         {
             Storage.StoredItemModifier.Hide,
@@ -24,14 +26,16 @@ namespace SolidsInfiniteStorage
 
         public override BuildingDef CreateBuildingDef()
         {
-            BuildingDef def = InfiniteBuilding.CreateDef(ID, 3, "solids_infinite_food_kanim");
+            BuildingDef def = InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_food_kanim");
             def.AddSearchTerms(global::STRINGS.SEARCH_TERMS.FRIDGE);
             return def;
         }
 
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
         {
-            InfiniteBuilding.AddStorage(go, STORAGEFILTERS.FOOD, Protection);
+            // The chamber is higher than the basin, so it keeps its wall there and only opens
+            // towards other chambers.
+            InfiniteBuilding.AddStorage(go, Height, STORAGEFILTERS.FOOD, Protection, InfiniteBuilding.FoodChamber);
             go.AddOrGet<TreeFilterable>().allResourceFilterLabelString =
                 global::STRINGS.UI.UISIDESCREENS.TREEFILTERABLESIDESCREEN.ALLBUTTON_EDIBLES;
             go.AddOrGet<StorageLocker>().choreTypeID = Db.Get().ChoreTypes.FoodFetch.Id;

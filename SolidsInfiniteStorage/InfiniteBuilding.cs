@@ -15,8 +15,8 @@ namespace SolidsInfiniteStorage
         /// </summary>
         internal const float CapacityKg = 1e9f;
 
-        private static readonly Tag Basin = new Tag(InfiniteStorageConfig.ID);
-        private static readonly Tag FoodChamber = new Tag(InfiniteFoodStorageConfig.ID);
+        internal static readonly Tag Basin = new Tag(InfiniteStorageConfig.ID);
+        internal static readonly Tag FoodChamber = new Tag(InfiniteFoodStorageConfig.ID);
 
         internal static bool Is(Component component)
         {
@@ -48,8 +48,9 @@ namespace SolidsInfiniteStorage
 
         /// <summary>
         /// Adds the components of the game's own storage bin, plus the few of this mod.
+        /// The outer walls disappear next to the buildings in <paramref name="openTowards"/>.
         /// </summary>
-        internal static void AddStorage(GameObject go, List<Tag> filters, List<Storage.StoredItemModifier> protection)
+        internal static void AddStorage(GameObject go, int height, List<Tag> filters, List<Storage.StoredItemModifier> protection, params Tag[] openTowards)
         {
             Prioritizable.AddRef(go);
 
@@ -66,6 +67,8 @@ namespace SolidsInfiniteStorage
             storage.showCapacityStatusItem = true;
             storage.showCapacityAsMainStatus = true;
             storage.SetDefaultStoredItemModifiers(protection);
+            // Duplicants aim at the intake instead of the bottom tile.
+            storage.gunTargetOffset = new Vector2(0f, height - 1);
 
             go.AddOrGet<TreeFilterable>();
             // Same group as the regular bins, so settings can be copied between all of them.
@@ -74,8 +77,9 @@ namespace SolidsInfiniteStorage
             go.AddOrGet<UserNameable>();
             go.AddOrGetDef<RocketUsageRestriction.Def>();
 
-            // Hides the outer walls where another infinite storage stands next to this one.
-            go.AddOrGet<AnimTileable>().tags = new[] { Basin, FoodChamber };
+            go.AddOrGet<GoodsDisplay>();
+            go.AddOrGet<Intake>();
+            go.AddOrGet<AnimTileable>().tags = openTowards;
         }
     }
 }

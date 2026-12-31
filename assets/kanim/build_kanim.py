@@ -98,28 +98,32 @@ def rock(x, y, size, fill, light, turn=0):
             + path(points, fill, 5 / size) + plain("M-17 -2L-7 -13L6 -14L-4 -3Z", light) + "</g>")
 
 
-def basin_inside():
-    s = plain("M-100 -178H100V-16H-100Z", "#15303f")
-    water = "M-100 -146C-75 -156 -50 -136 -25 -146S25 -156 50 -146S85 -138 100 -146V-16H-100Z"
-    s += plain(water, "#2f86a8") + plain("M-100 -84C-50 -96 0 -72 50 -84S90 -88 100 -84V-16H-100Z", "#236b8c")
-    for r in ((-66, -30, 1.15, "#75685e", "#a29384", -8), (-22, -28, 1.0, "#5c544f", "#857a71", 10),
-              (22, -30, 1.2, "#8b5a3c", "#c08558", -4), (68, -28, 1.05, "#6d747c", "#a0a9b1", 14),
-              (-44, -58, 0.95, "#c99a35", "#f0cd70", 16), (2, -58, 1.0, "#6d747c", "#a0a9b1", -12),
-              (46, -60, 0.9, "#75685e", "#a29384", 6)):
-        s += rock(*r)
-    s += plain(water, "#58b4d1", 0.28)
+WATER = "M-100 -146C-75 -156 -50 -136 -25 -146S25 -156 50 -146S85 -138 100 -146V-16H-100Z"
+
+
+def basin_back():
+    return (plain("M-100 -178H100V-16H-100Z", "#15303f") + plain(WATER, "#2f86a8")
+            + plain("M-100 -84C-50 -96 0 -72 50 -84S90 -88 100 -84V-16H-100Z", "#236b8c"))
+
+
+def rocks():
+    return "".join(rock(*r) for r in (
+        (-66, -30, 1.15, "#75685e", "#a29384", -8), (-22, -28, 1.0, "#5c544f", "#857a71", 10),
+        (22, -30, 1.2, "#8b5a3c", "#c08558", -4), (68, -28, 1.05, "#6d747c", "#a0a9b1", 14),
+        (-44, -58, 0.95, "#c99a35", "#f0cd70", 16), (2, -58, 1.0, "#6d747c", "#a0a9b1", -12),
+        (46, -60, 0.9, "#75685e", "#a29384", 6)))
+
+
+def basin_front():
+    s = plain(WATER, "#58b4d1", 0.28)
     s += stroke("M-100 -146C-75 -156 -50 -136 -25 -146S25 -156 50 -146S85 -138 100 -146", "#c4edf6", 6)
     s += "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#d8f4fa" fill-opacity="0.55" stroke="#d8f4fa" stroke-width="2"/>'
                  for x, y, r in ((-60, -104, 5), (-14, -112, 4), (30, -100, 6), (66, -114, 4)))
-    s += stroke("M-72 -168L-90 -132M-54 -168L-86 -104", "#ffffff", 6, 0.35)
-    return s
+    return s + stroke("M-72 -168L-90 -132M-54 -168L-86 -104", "#ffffff", 6, 0.35)
 
 
 def food():
-    """Generic groceries on two shelves."""
-    def shelf(y):
-        return plain(f"M-100 {y}H100V{y + 12}H-100Z", "#6d8794") + stroke(f"M-100 {y}H100M-100 {y + 12}H100", LINE, 4)
-
+    """Generic groceries for the two shelves and the floor."""
     def berry(x, y):
         return (shape("circle", "#b8394c", 5, cx=x, cy=y - 15, r=15) + stroke(f"M{x - 7} {y - 21}q3 -5 8 -5", "#ea8792", 4)
                 + path(f"M{x} {y - 29}q4 -12 15 -11q-3 11 -15 11Z", "#5d9a4d", 4))
@@ -140,15 +144,20 @@ def food():
         return path(f"M{x - 20} {y - 2}V{y - 36}H{x + 20}V{y - 2}Z", "#d9b44c", 5) + plain(f"M{x - 16} {y - 26}H{x + 16}V{y - 15}H{x - 16}Z", "#f6e3a4")
 
     s = loaf(-44, -272) + berry(14, -272) + berry(44, -272)
-    s += shelf(-272) + box(-52, -146) + mushroom(-4, -146) + meat(48, -146) + shelf(-146)
+    s += box(-52, -146) + mushroom(-4, -146) + meat(48, -146)
     return s + box(48, -18) + loaf(-20, -18) + berry(-66, -18)
 
 
-def chamber_inside():
+def chamber_back():
     s = plain("M-100 -378H100V-16H-100Z", "#2b4a5c") + plain("M-100 -378H100V-300H-100Z", "#24404f")
-    s += food()
+    for y in (-272, -146):  # shelves
+        s += plain(f"M-100 {y}H100V{y + 12}H-100Z", "#6d8794") + stroke(f"M-100 {y}H100M-100 {y + 12}H100", LINE, 4)
+    return s
+
+
+def chamber_front():
     # carbon dioxide is heavy: a cold fog, dense at the bottom
-    s += plain("M-100 -196Q-80 -222 -52 -204Q-26 -230 4 -206Q34 -228 58 -204Q82 -220 100 -200V-16H-100Z", "#cfe3ea", 0.20)
+    s = plain("M-100 -196Q-80 -222 -52 -204Q-26 -230 4 -206Q34 -228 58 -204Q82 -220 100 -200V-16H-100Z", "#cfe3ea", 0.20)
     s += plain("M-100 -92Q-76 -118 -46 -98Q-18 -122 14 -98Q44 -118 66 -96Q86 -110 100 -96V-16H-100Z", "#dceef3", 0.36)
     s += plain("M-100 -44Q-70 -64 -40 -48Q-8 -66 24 -48Q60 -64 100 -46V-16H-100Z", "#eef8fb", 0.45)
     # frost below the lid
@@ -161,26 +170,32 @@ def drop():
     return path("M-13 -13H13V13H-13Z", "#c98d4b", 5) + stroke("M-13 0H13", LINE, 4)
 
 
-# ---------- buildings: name, height, inside, colours ----------
+# ---------- buildings ----------
 
 class Building:
-    def __init__(self, name, height, inside, accent, light, puff):
+    def __init__(self, name, height, back, goods, front, accent, light, puff):
         self.name, self.height, self.puff = name, height, puff
         self.lid = -(height - 1) * 200  # height of the plate the intake stands on
         top = self.lid - 6
         self.gauge = (49, self.lid - 46)
         left, right = wall(-1, top, accent), wall(1, top, accent)
         h = height * 200
-        body = inside + divider(self.lid) + floor_plate() + beam(self.lid) + intake(self.lid, accent, light)
-        # cut off at the edges, so that neighbours fit without a seam
-        body = f'<svg x="-100" y="{-h}" width="200" height="{h}" viewBox="-100 {-h} 200 {h}">{body}</svg>'
+
+        def cut(drawing, bottom=0):  # cut off at the edges, so that neighbours fit without a seam
+            return (f'<svg x="-100" y="{-h}" width="200" height="{h + bottom}" '
+                    f'viewBox="-100 {-h} 200 {h + bottom}">{drawing}</svg>')
+
+        body = cut(back + floor_plate() + beam(self.lid) + intake(self.lid, accent, light))
+        goods, front = cut(goods, -19), cut(front + divider(self.lid + 22))
         flap = path("M0 -7H78V5H0Z", METAL_LIGHT, 5)
         # The build menu does not shrink tall icons, so this one is drawn to fit a square.
-        icon = f'<g transform="scale({196 / h})">{body + left + right + self.flaps()}</g>'
+        icon = f'<g transform="scale({196 / h})">{body + goods + front + left + right + self.flaps()}</g>'
         outline = (f"M-34 {self.lid}L-70 {self.lid - 110}H-84V{self.lid - 138}H84V{self.lid - 110}H70L34 {self.lid}"
                    f"M-100 {self.lid}H100M-100 -4H100")
         self.symbols = {  # name: (x, y, width, height, drawing)
             "body": (-100, -h, 200, h, body),
+            "goods": (-100, self.lid, 200, -self.lid, goods),
+            "front": (-100, self.lid, 200, -self.lid, front),
             "cap_left": (-104, top - 2, 32, -top + 2, left),
             "cap_right": (72, top - 2, 32, -top + 2, right),
             "flap_left": (-4, -12, 88, 24, flap),
@@ -212,7 +227,7 @@ class Building:
         items += [("puff", (z, 0, 0, z, px, py), a) for px, py, z, a in puffs]
         items += [("flap_left", (c, -s, s, c, -80, y), 1.0), ("flap_right", (c, s, -s, c, 80, y), 1.0)]
         still = (1, 0, 0, 1, 0, 0)
-        items += [("cap_left", still, 1.0), ("cap_right", still, 1.0), ("body", still, 1.0)]
+        items += [(name, still, 1.0) for name in ("cap_left", "cap_right", "front", "goods", "body")]
         return items + [("drop", (1, 0, 0, 1, dx, dy), 1.0) for dx, dy in drops]
 
     def working(self):
@@ -329,11 +344,12 @@ def preview(buildings, folder):
         return out
 
     basin, chamber = buildings
-    layout = [(basin, 0, ()), (chamber, 300, ()), (basin, 600, ("cap_right",)), (basin, 800, ("cap_left",)),
-              (basin, 1100, ("cap_right",)), (chamber, 1300, ("cap_left", "cap_right")), (chamber, 1500, ("cap_left",))]
+    layout = [(basin, 0, ("goods",)), (basin, 260, ()), (chamber, 520, ("goods",)), (chamber, 780, ()),
+              (basin, 1080, ("cap_right",)), (basin, 1280, ("cap_left", "cap_right")), (chamber, 1480, ("cap_right",)),
+              (chamber, 1680, ("cap_left", "goods"))]
     body = "".join(f'<g transform="translate({x} 0)">{draw(b, b.frame(), hide)}</g>' for b, x, hide in layout)
-    sky = '<rect x="-150" y="-650" width="1800" height="650" fill="#8fa3a0"/><rect x="-150" y="0" width="1800" height="50" fill="#5b4a3a"/>'
-    render(svg(1440, 560, "-150 -650 1800 700", body, sky), folder / "joined.png")
+    sky = '<rect x="-150" y="-650" width="1980" height="650" fill="#8fa3a0"/><rect x="-150" y="0" width="1980" height="50" fill="#5b4a3a"/>'
+    render(svg(1440, 509, "-150 -650 1980 700", body, sky), folder / "joined.png")
     body = ""
     for row, b in enumerate(buildings):
         for column, i in enumerate((0, 6, 12, 18, 24, 32, 40)):
@@ -342,17 +358,45 @@ def preview(buildings, folder):
            folder / "working.png")
 
 
+def logo():
+    """The mod's logo: both storages side by side below an infinity sign."""
+    def window(x, view, inside):
+        return f'<svg x="{x}" y="-104" width="84" height="92" viewBox="{view}">{inside}</svg>'
+
+    def loop(side, colour, light):
+        d = f"M0 -156C{side * 20} -186 {side * 34} -192 {side * 50} -192A36 36 0 0 1 {side * 50} -120C{side * 34} -120 {side * 20} -126 0 -156"
+        d = d.replace("0 0 1", "0 0 1" if side > 0 else "0 0 0")
+        return stroke(d, LINE, 36), stroke(d, colour, 22), stroke(f"M{side * 34} -193Q{side * 44} -199 {side * 58} -196", light, 6)
+
+    s = path("M-100 -116H100V-3H-100Z", METAL_DARK)
+    s += window(-90, "-66 -170 132 145", basin_back() + rocks() + basin_front()) + window(6, "-80 -382 146 160", chamber_back() + food() + chamber_front())
+    s += stroke("M-90 -104V-12M-6 -104V-12M6 -104V-12M90 -104V-12", LINE, 5)
+    s += path("M-100 -124H100V-98H-100Z", METAL) + plain("M-96 -120H96V-113H-96Z", METAL_LIGHT)
+    s += path("M-100 -18H100V-3H-100Z", METAL)
+    for x, colour in ((-100, "#c8773a"), (-9, METAL_LIGHT), (82, "#4f8fa8")):
+        s += path(f"M{x} -124H{x + 18}V-3H{x}Z", METAL) + path(f"M{x} -124H{x + 18}V-98H{x}Z", colour, 5) + path(f"M{x} -24H{x + 18}V-3H{x}Z", colour, 5)
+        s += rivet(x + 9, -80) + rivet(x + 9, -44)
+    left, right = loop(-1, "#c8773a", "#eaa869"), loop(1, "#4f8fa8", "#9ccbdc")
+    s += left[0] + right[0] + left[1] + right[1] + left[2] + right[2]
+    frame = '<rect x="4" y="4" width="248" height="248" rx="46"'
+    backdrop = (f'{frame} fill="#cfc4ad"/>' + stroke("M8 88H248M8 170H248M88 8V248M170 8V248", "#b3a78e", 3)
+                + f'{frame} fill="none" stroke="{LINE}" stroke-width="8"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Solids Infinite Storage">'
+            f'{backdrop}<g transform="translate(128 234) scale(1.02)">{s}</g></svg>\n')
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     bubble = '<circle cx="0" cy="0" r="9" fill="#d8f4fa" fill-opacity="0.6" stroke="#ffffff" stroke-width="3"/>'
     fog = '<circle cx="0" cy="0" r="12" fill="#eef8fb" fill-opacity="0.75"/>'
-    buildings = [Building("solids_infinite_basin", 2, basin_inside(), "#c8773a", "#eaa869", bubble),
-                 Building("solids_infinite_food", 3, chamber_inside(), "#4f8fa8", "#9ccbdc", fog)]
+    buildings = [Building("solids_infinite_basin", 2, basin_back(), rocks(), basin_front(), "#c8773a", "#eaa869", bubble),
+                 Building("solids_infinite_food", 3, chamber_back(), food(), chamber_front(), "#4f8fa8", "#9ccbdc", fog)]
     for building in buildings:
         write(building, pathlib.Path(sys.argv[1]))
     if len(sys.argv) > 2:
         preview(buildings, pathlib.Path(sys.argv[2]))
+        (pathlib.Path(sys.argv[2]) / "logo.svg").write_text(logo())
 
 
 if __name__ == "__main__":
