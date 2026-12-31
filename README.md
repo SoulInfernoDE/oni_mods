@@ -1,4 +1,4 @@
-<h1 align="center">Solids Infinite Storage</h1>
+<h1 align="center">Infinite Storage: Solids &amp; Food</h1>
 
 <p align="center"><img src="assets/logo.svg" width="128" alt="Logo: an infinity sign above a basin with rocks and a cold chamber with food"></p>
 
@@ -68,7 +68,7 @@ Or copy the folder `dist/SolidsInfiniteStorage` yourself to:
 | Windows | `%USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\Dev\` |
 | Linux | `~/.config/unity3d/Klei/Oxygen Not Included/mods/Dev/` |
 
-Create the `Dev` folder if it does not exist. Then start the game, enable **Solids Infinite Storage** under **Mods** and restart the game.
+Create the `Dev` folder if it does not exist. Then start the game, enable **Infinite Storage: Solids &amp; Food** under **Mods** and restart the game.
 
 Then go through the [test checklist](docs/TESTING.md).
 
