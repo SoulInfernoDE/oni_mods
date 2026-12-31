@@ -11,6 +11,7 @@ namespace SolidsInfiniteStorage
     public sealed class Interior : KMonoBehaviour
     {
         private static readonly KAnimHashedString Goods = new KAnimHashedString("goods");
+        private static readonly KAnimHashedString Bottles = new KAnimHashedString("bottles");
 
         private KBatchedAnimController inside;
 
@@ -45,10 +46,30 @@ namespace SolidsInfiniteStorage
 
         private void ShowGoods(object data)
         {
-            if (inside != null)
+            if (inside == null)
             {
-                inside.SetSymbolVisiblity(Goods, !GetComponent<Storage>().IsEmpty());
+                return;
             }
+
+            bool solids = false;
+            bool bottles = false;
+            foreach (GameObject item in GetComponent<Storage>().items)
+            {
+                if (item != null && item.TryGetComponent(out PrimaryElement element))
+                {
+                    // Food and seeds count as solid too.
+                    bool bottled = element.Element.IsLiquid || element.Element.IsGas;
+                    bottles |= bottled;
+                    solids |= !bottled;
+                    if (solids && bottles)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            inside.SetSymbolVisiblity(Goods, solids);
+            inside.SetSymbolVisiblity(Bottles, bottles);
         }
     }
 }

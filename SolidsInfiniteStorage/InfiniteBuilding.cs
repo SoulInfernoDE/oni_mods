@@ -71,7 +71,7 @@ namespace SolidsInfiniteStorage
             storage.gunTargetOffset = new Vector2(0f, height - 1);
 
             go.AddOrGet<TreeFilterable>();
-            // Same group as the regular bins, so settings can be copied between all of them.
+            // Same group as the regular bins, so settings can be copied between them.
             go.AddOrGet<CopyBuildingSettings>().copyGroupTag = GameTags.StorageLocker;
             go.AddOrGet<StorageLocker>();
             go.AddOrGet<UserNameable>();

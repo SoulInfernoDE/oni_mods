@@ -14,7 +14,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 | | Infinite Storage Basin | Infinite Food Chamber |
 | --- | --- | --- |
-| Stores | everything the regular Storage Bin takes | everything the Refrigerator takes |
+| Stores | everything the regular Storage Bin takes, plus bottled liquids and gases | everything the Refrigerator takes |
 | Protection | nothing gives off gas or melts in the liquid | nothing spoils in the cold carbon dioxide |
 | Size | 1 × 2 tiles | 1 × 3 tiles |
 | Build menu | **Base**, next to the Storage Bin | **Food**, next to the Refrigerator |
@@ -24,6 +24,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - Each holds 1,000,000 t (1,000,000,000 kg), costs 400 kg of refined metal and needs no power. The liquid and the carbon dioxide are part of the building.
 - Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake opens when something is brought or taken. The goods behind the glass only show while something is stored.
 - The liquid and the carbon dioxide move all the time, and the surface runs on through joined storages.
+- **Bottles and canisters** are listed under *Non-Standard* in the filter. *All Standard* does not select them, and they are never selected on their own. Duplicants only bring existing bottles and never fill new ones at a pump for it. Nothing evaporates, freezes or leaks. As with the game's own storages, Auto-Sweepers do not carry bottles.
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.
@@ -32,9 +33,9 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 ## Good to know
 
-- **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. In tests the game paused for about a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. With a completely full storage (1,000,000 t in 10,000 piles) it paused for about two seconds. Auto-Sweepers next to many loose piles slow the game down.
+- **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. Bottles and canisters stay closed. In tests the game paused for about a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. With a completely full storage (1,000,000 t in 10,000 piles) it paused for about two seconds. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
-- **Copy Settings** never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
+- **Copy Settings** works between basins and regular bins, and between food chambers. A regular bin does not take over bottles. It never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
 - **Removing the mod:** empty and demolish these storages first. Without the mod, both buildings disappear together with everything in them. Once you save in that state, they stay lost, even if you enable the mod again.
 - **Changing the language** takes effect after restarting the game.
 

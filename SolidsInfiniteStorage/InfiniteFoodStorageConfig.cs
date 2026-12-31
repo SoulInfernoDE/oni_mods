@@ -36,6 +36,8 @@ namespace SolidsInfiniteStorage
             // The chamber is higher than the basin, so it keeps its wall there and only opens
             // towards other chambers.
             InfiniteBuilding.AddStorage(go, Height, STORAGEFILTERS.FOOD, Protection, InfiniteBuilding.FoodChamber);
+            // Only between chambers: the filter of a bin with solids would make this one throw out its food.
+            go.AddOrGet<CopyBuildingSettings>().copyGroupTag = InfiniteBuilding.FoodChamber;
             go.AddOrGet<TreeFilterable>().allResourceFilterLabelString =
                 global::STRINGS.UI.UISIDESCREENS.TREEFILTERABLESIDESCREEN.ALLBUTTON_EDIBLES;
             go.AddOrGet<StorageLocker>().choreTypeID = Db.Get().ChoreTypes.FoodFetch.Id;

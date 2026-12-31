@@ -15,7 +15,7 @@ FLOOR = 900
 
 
 def building(b, x, scale):
-    out = compose(b, b.inside_frames()[0], ("puff",)) + compose(b, b.frame())
+    out = compose(b, b.inside_frames()[0], ("puff", "bottles")) + compose(b, b.frame())
     return f'<g transform="translate({x} {FLOOR}) scale({scale})">{out}</g>'
 
 

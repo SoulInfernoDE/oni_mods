@@ -33,7 +33,8 @@ namespace SolidsInfiniteStorage
                     single.Clear();
                     single.Add(piles[next]);
                     next++;
-                    storage.DropAll(vent_gas: true); // same options as the game uses here
+                    // The game would open canisters here. With this much gas that could ruin a whole colony.
+                    storage.DropAll(vent_gas: false);
                 }
             }
             finally

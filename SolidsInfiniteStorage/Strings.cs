@@ -19,7 +19,7 @@ namespace SolidsInfiniteStorage
 
                     public static LocString EFFECT = "Stores a practically unlimited amount of the "
                         + global::STRINGS.UI.FormatAsLink("Solid", "ELEMENTS_SOLID")
-                        + " materials of your choosing.\n\nThe liquid keeps them from giving off gas and from melting.\n\nConnects to adjacent infinite storages. Does not accept food or critters.";
+                        + " materials of your choosing.\n\nThe liquid keeps them from giving off gas and from melting.\n\nAlso takes bottled liquids and gases once you select them.\n\nConnects to adjacent infinite storages. Does not accept food or critters.";
                 }
 
                 public static class SOLIDSINFINITESTORAGEFOOD

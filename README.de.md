@@ -14,7 +14,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 | | Unendliches Lagerbecken | Unendliche Kühlkammer |
 | --- | --- | --- |
-| Lagert | alles, was der normale Lagerbehälter nimmt | alles, was der Kühlschrank nimmt |
+| Lagert | alles, was der normale Lagerbehälter nimmt, dazu Flaschen mit Flüssigkeit und Gaskanister | alles, was der Kühlschrank nimmt |
 | Schutz | in der Flüssigkeit gast und schmilzt nichts | im kalten Kohlendioxid verdirbt nichts |
 | Größe | 1 × 2 Felder | 1 × 3 Felder |
 | Baumenü | „Basis“, neben dem Lagerbehälter | „Nahrung“, neben dem Kühlschrank |
@@ -24,6 +24,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 - Jedes fasst 1.000.000 t (1.000.000.000 kg), kostet 400 kg veredeltes Metall und braucht keinen Strom. Flüssigkeit und Kohlendioxid gehören zum Gebäude.
 - Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme öffnet sich, wenn etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
 - Flüssigkeit und Kohlendioxid bewegen sich ständig, und die Oberfläche läuft durch verbundene Lager hindurch.
+- **Flaschen und Kanister** stehen im Filter unten in der Gruppe der besonderen Waren (englisch „Non-Standard“). Der oberste Haken für alle Standardwaren wählt sie nicht mit, und sie werden nie von selbst ausgewählt. Duplikanten bringen nur vorhandene Flaschen und füllen dafür keine neuen an der Pumpe ab. Nichts verdampft, gefriert oder läuft aus. Wie bei den Lagern des Spiels tragen Auto-Sweeper keine Flaschen.
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
@@ -32,9 +33,9 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 ## Gut zu wissen
 
-- **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t etwa eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Bei einem komplett vollen Lager (1.000.000 t in 10.000 Haufen) stockte es etwa zwei Sekunden. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
+- **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Flaschen und Kanister bleiben verschlossen. Im Test stockte das Spiel bei 65.000 t etwa eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Bei einem komplett vollen Lager (1.000.000 t in 10.000 Haufen) stockte es etwa zwei Sekunden. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
-- **Einstellungen kopieren** ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
+- **Einstellungen kopieren** geht zwischen Becken und normalen Behältern sowie zwischen Kühlkammern. Ein normaler Behälter übernimmt dabei keine Flaschen. Es ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
 - **Mod entfernen:** Diese Lager vorher leeren und abreißen. Ohne den Mod verschwinden beide Gebäude samt Inhalt. Wird in diesem Zustand gespeichert, bleiben sie verloren, auch wenn der Mod später wieder eingeschaltet wird.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 

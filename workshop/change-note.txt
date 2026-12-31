@@ -1,6 +1,10 @@
-Version 1.1.0
+Version 1.2.0
 
-- The liquid in the basin and the carbon dioxide in the food chamber now move all the time. The surface runs on through joined storages.
+- The basin now also takes bottled liquids and gas canisters. They are never selected on their own, and Duplicants fill none at a pump for it.
+- Fixed: copying the settings of a regular bin to a food chamber made the chamber drop its food and collect solids instead. Food chambers now only copy among themselves.
+- Fixed: copying from a food chamber made a regular bin collect food.
 
 Deutsch:
-- Die Flüssigkeit im Becken und das Kohlendioxid in der Kühlkammer bewegen sich jetzt ständig. Die Oberfläche läuft durch verbundene Lager hindurch.
+- Das Becken nimmt jetzt auch Flaschen mit Flüssigkeit und Gaskanister auf. Sie werden nie von selbst ausgewählt, und Duplikanten füllen dafür keine an der Pumpe ab.
+- Behoben: Wurden die Einstellungen eines normalen Behälters auf eine Kühlkammer kopiert, warf sie ihre Nahrung heraus und sammelte stattdessen Feststoffe. Kühlkammern kopieren jetzt nur noch untereinander.
+- Behoben: Nach dem Kopieren von einer Kühlkammer sammelte ein normaler Behälter Nahrung.

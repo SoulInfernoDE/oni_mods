@@ -24,8 +24,9 @@ namespace SolidsInfiniteStorage
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
         {
             // Below the liquid nothing gives off gas or exchanges heat, so nothing melts either.
-            InfiniteBuilding.AddStorage(go, Height, STORAGEFILTERS.STORAGE_LOCKERS_STANDARD, Storage.StandardInsulatedStorage,
+            InfiniteBuilding.AddStorage(go, Height, Bottles.AddTo(STORAGEFILTERS.STORAGE_LOCKERS_STANDARD), Storage.StandardInsulatedStorage,
                 InfiniteBuilding.Basin, InfiniteBuilding.FoodChamber);
+            go.AddOrGet<Bottles>();
         }
 
         public override void DoPostConfigureComplete(GameObject go)

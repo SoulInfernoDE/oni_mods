@@ -143,6 +143,18 @@ def basin_deep(time):
     return soft_end("deep", surface(waves(-84, DEEP, time)), "#236b8c", -58, time)
 
 
+def bottles():
+    """Two bottles and a gas canister, in front of the rocks if there are any."""
+    def bottle(x, colour, light):
+        body = f"M{x - 8} -74V-64Q{x - 21} -58 {x - 21} -44V-26Q{x - 21} -19 {x - 14} -19H{x + 14}Q{x + 21} -19 {x + 21} -26V-44Q{x + 21} -58 {x + 8} -64V-74Z"
+        s = path(body, "#d5e8ec", 5) + plain(f"M{x - 18} -46H{x + 18}V-27Q{x + 18} -22 {x + 13} -22H{x - 13}Q{x - 18} -22 {x - 18} -27Z", colour)
+        return s + stroke(f"M{x - 12} -49V-33", light, 5) + path(f"M{x - 11} -84H{x + 11}V-73H{x - 11}Z", METAL_DARK, 5)
+
+    canister = path("M-15 -66Q-15 -82 0 -82T15 -66V-19H-15Z", "#d9b44c", 5) + plain("M-10 -64Q-10 -76 -2 -77V-24H-10Z", "#f3dc92")
+    canister += path("M-5 -92H5V-82H-5Z", METAL_DARK, 4) + stroke("M-13 -48H13M-13 -36H13", LINE, 4)
+    return bottle(-56, "#3f9fd0", "#bfe6f5") + canister + bottle(56, "#8fae4a", "#dbe8b0")
+
+
 def basin_tint():
     return plain("M-100 -126H100V-16H-100Z", "#58b4d1", 0.28)
 
@@ -233,14 +245,14 @@ BEHIND_GOODS = ("deep",)
 
 
 class Building:
-    def __init__(self, name, height, back, goods, glass, accent, light, puff, moving, rest, loop, rising):
+    def __init__(self, name, height, back, goods, glass, accent, light, puff, moving, rest, loop, rising, extra=()):
         """moving: (symbol, top, bottom, number of pictures, pixels per unit, drawing(time)), from back to front.
 
         rest: (symbol, drawing) that stays in place in front of the goods. loop: frames until the movement repeats.
-        rising: bubbles or wisps as (x, start, duration, way, size).
+        rising: bubbles or wisps as (x, start, duration, way, size). extra: (symbol, drawing) of further goods.
         """
         self.name, self.height, self.puff = name, height, puff
-        self.loop, self.rising, self.moving, self.rest = loop, rising, moving, rest
+        self.loop, self.rising, self.moving, self.rest, self.extra = loop, rising, moving, rest, extra
         self.lid = -(height - 1) * 200  # height of the plate the intake stands on
         top = self.lid - 6
         self.gauge = (49, self.lid - 46)
@@ -277,6 +289,8 @@ class Building:
             "cap_left_place": (-104, top - 2, 32, -top + 2, stroke(f"M-97 -4V{self.lid}", "#ffffff", 7)),
             "cap_right_place": (72, top - 2, 32, -top + 2, stroke(f"M97 -4V{self.lid}", "#ffffff", 7)),
         }
+        for symbol, drawing in extra:
+            self.symbols[symbol] = (-100, self.lid, 200, -self.lid, cut(drawing, -19))
         for symbol, drawing in rest:
             self.symbols[symbol] = (-100, self.lid, 200, -self.lid, cut(drawing, -16))
         for symbol, y0, y1, count, scale, drawing in moving:
@@ -326,7 +340,7 @@ class Building:
             front = [p for p in pictures if p[0][0] not in BEHIND_GOODS]
             behind = [p for p in pictures if p[0][0] in BEHIND_GOODS]
             items += front[::-1] + [(symbol, still, 1.0) for symbol, _ in self.rest[::-1]]
-            frames.append(items + [("goods", still, 1.0)] + behind[::-1] + [("back", still, 1.0)])
+            frames.append(items + [(symbol, still, 1.0) for symbol, _ in self.extra] + [("goods", still, 1.0)] + behind[::-1] + [("back", still, 1.0)])
         return frames
 
     def working(self):
@@ -453,8 +467,8 @@ def preview(buildings, folder):
         return compose(b, b.inside_frames()[i % b.loop], hide) + compose(b, frame or b.frame(), hide)
 
     basin, chamber = buildings
-    layout = [(basin, 0, ("goods",)), (basin, 260, ()), (chamber, 520, ("goods",)), (chamber, 780, ()),
-              (basin, 1080, ("cap_right",)), (basin, 1280, ("cap_left", "cap_right")), (chamber, 1480, ("cap_right",)),
+    layout = [(basin, 0, ("goods", "bottles")), (basin, 260, ("bottles",)), (chamber, 520, ("goods",)), (chamber, 780, ()),
+              (basin, 1080, ("cap_right", "bottles")), (basin, 1280, ("cap_left", "cap_right", "goods")), (chamber, 1480, ("cap_right",)),
               (chamber, 1680, ("cap_left", "goods"))]
     body = "".join(f'<g transform="translate({x} 0)">{draw(b, 0, hide)}</g>' for b, x, hide in layout)
     sky = '<rect x="-150" y="-650" width="1980" height="650" fill="#8fa3a0"/><rect x="-150" y="0" width="1980" height="50" fill="#5b4a3a"/>'
@@ -462,7 +476,7 @@ def preview(buildings, folder):
     body = ""
     for row, b in enumerate(buildings):
         for column, i in enumerate((0, 6, 12, 18, 24, 32, 40)):
-            body += f'<g transform="translate({column * 250} {row * 700})">{draw(b, i * 4, (), b.working()[i])}</g>'
+            body += f'<g transform="translate({column * 250} {row * 700})">{draw(b, i * 4, ("bottles",), b.working()[i])}</g>'
     render(svg(1440, 1120, "-150 -650 1800 1400", body, '<rect x="-150" y="-650" width="1800" height="1400" fill="#8fa3a0"/>'),
            folder / "working.png")
 
@@ -497,7 +511,7 @@ def logo():
 def both(bubble="", fog=""):
     basin = Building("solids_infinite_basin", 2, basin_back(), rocks(), basin_glass(), "#c8773a", "#eaa869", bubble,
                      moving=[("deep", -98, -42, 45, SCALE, basin_deep), ("surface", -162, -106, 90, SCALE, basin_surface)],
-                     rest=[("tint", basin_tint())], loop=180,
+                     rest=[("tint", basin_tint())], loop=180, extra=[("bottles", bottles())],
                      rising=((-60, 0.0, 0.45, (-44, -136), 0.55), (-14, 0.3, 0.5, (-70, -137), 0.42), (30, 0.55, 0.4, (-50, -136), 0.62),
                              (66, 0.15, 0.5, (-66, -137), 0.42), (8, 0.8, 0.45, (-40, -136), 0.5)))
     chamber = Building("solids_infinite_food", 3, chamber_back(), food(), chamber_glass(), "#4f8fa8", "#9ccbdc", fog,
