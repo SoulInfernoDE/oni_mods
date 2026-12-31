@@ -1,6 +1,6 @@
 <h1 align="center">oni_mods</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: ein Puzzleteil mit aufsteigenden Sauerstoffblasen"></p>
+<p align="center"><a href="https://github.com/SoulInfernoDE/oni_mods"><img src="assets/logo.svg" width="128" alt="Logo: ein Puzzleteil mit aufsteigenden Sauerstoffblasen"></a></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
@@ -10,7 +10,7 @@ Meine Mods für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-incl
 
 <table>
   <tr>
-    <td width="112" align="center"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Infinite_Storage/assets/logo.svg" width="96" alt="Logo von Infinite Storage &amp; Food Chamber"></td>
+    <td width="112" align="center"><a href="https://github.com/SoulInfernoDE/oni_mods/tree/Infinite_Storage"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Infinite_Storage/assets/logo.svg" width="96" alt="Logo von Infinite Storage &amp; Food Chamber"></a></td>
     <td>
       <h3>Infinite Storage &amp; Food Chamber<br>(Unendliches Lager &amp; Kühlkammer)</h3>
       <p>Zwei Lager mit praktisch unbegrenztem Platz: eines für Feststoffe, Flaschen und Kanister und eine Kühlkammer für Nahrung. Darin gast, schmilzt und verdirbt nichts, und ein Lager lässt sich mit seinem ganzen Inhalt umziehen.</p>
@@ -19,7 +19,7 @@ Meine Mods für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-incl
     </td>
   </tr>
   <tr>
-    <td width="112" align="center"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Sound_Switch/assets/logo.svg" width="96" alt="Logo von SoundSwitch"></td>
+    <td width="112" align="center"><a href="https://github.com/SoulInfernoDE/oni_mods/tree/Sound_Switch"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Sound_Switch/assets/logo.svg" width="96" alt="Logo von SoundSwitch"></a></td>
     <td>
       <h3>SoundSwitch</h3>
       <p>Schaltet das Geräusch aus, das immer dann ertönt, wenn der Mauszeiger über ein Objekt fährt. Auch das Klick-Geräusch lässt sich ausschalten oder ersetzen.</p>

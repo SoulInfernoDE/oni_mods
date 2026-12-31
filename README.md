@@ -1,6 +1,6 @@
 <h1 align="center">oni_mods</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: a puzzle piece with rising oxygen bubbles"></p>
+<p align="center"><a href="https://github.com/SoulInfernoDE/oni_mods"><img src="assets/logo.svg" width="128" alt="Logo: a puzzle piece with rising oxygen bubbles"></a></p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
@@ -10,7 +10,7 @@ My mods for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included
 
 <table>
   <tr>
-    <td width="112" align="center"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Infinite_Storage/assets/logo.svg" width="96" alt="Logo of Infinite Storage &amp; Food Chamber"></td>
+    <td width="112" align="center"><a href="https://github.com/SoulInfernoDE/oni_mods/tree/Infinite_Storage"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Infinite_Storage/assets/logo.svg" width="96" alt="Logo of Infinite Storage &amp; Food Chamber"></a></td>
     <td>
       <h3>Infinite Storage &amp; Food Chamber</h3>
       <p>Two storages with practically unlimited room: one for solid materials, bottles and canisters, and a chilled chamber for food. Nothing gives off gas, melts or spoils in them, and you can move a storage together with everything in it.</p>
@@ -19,7 +19,7 @@ My mods for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included
     </td>
   </tr>
   <tr>
-    <td width="112" align="center"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Sound_Switch/assets/logo.svg" width="96" alt="Logo of SoundSwitch"></td>
+    <td width="112" align="center"><a href="https://github.com/SoulInfernoDE/oni_mods/tree/Sound_Switch"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/Sound_Switch/assets/logo.svg" width="96" alt="Logo of SoundSwitch"></a></td>
     <td>
       <h3>SoundSwitch</h3>
       <p>Turns off the sound you hear whenever the mouse pointer moves over an object. You can also turn off the click sound or replace it.</p>
