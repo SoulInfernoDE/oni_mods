@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SoundSwitch 1.2.0\n"
+"POT-Creation-Date: 2026-12-30 12:00+0100\n"
+"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Application: Oxygen Not Included\n"
+"POT Version: 2.0\n"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.NAME
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.NAME"
+msgid "Turn off hover sound"
+msgstr "마우스 오버 소리 끄기"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.TOOLTIP
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.TOOLTIP"
+msgid "No sound when the mouse pointer moves over objects."
+msgstr "마우스 포인터가 물체 위를 지나가도 소리가 나지 않습니다."
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.NAME
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.NAME"
+msgid "Turn off click sound"
+msgstr "클릭 소리 끄기"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.TOOLTIP
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.TOOLTIP"
+msgid "No sound at all when you select an object. No replacement is played either."
+msgstr "물체를 선택해도 아무 소리도 나지 않습니다. 대체 소리도 재생되지 않습니다."
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.NAME
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.NAME"
+msgid "Replace click sound with hover sound"
+msgstr "클릭 소리를 마우스 오버 소리로 바꾸기"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.TOOLTIP
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.TOOLTIP"
+msgid "Plays the hover sound when you select an object. Has no effect while the click sound is turned off."
+msgstr "물체를 선택하면 마우스 오버 소리를 재생합니다. 클릭 소리가 꺼져 있으면 효과가 없습니다."

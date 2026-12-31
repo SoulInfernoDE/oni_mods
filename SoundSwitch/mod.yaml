@@ -1,7 +1,3 @@
-supportedContent: ALL
-minimumSupportedBuild: 600000
-APIVersion: 2
-version: 1.1.0
 title: "SoundSwitch"
-description: "Ersetzt oder deaktiviert Hover- und Klick-Sounds individuell per Konfigurationsdatei."
-author: "SoulInfernoDE"
+description: "Turns off the hover and click sounds of objects, or replaces the click sound with the hover sound. Each can be set in the options."
+staticID: "SoulInfernoDE.SoundSwitch"

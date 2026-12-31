@@ -1,38 +1,75 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Optional, untracked file for local paths, see GamePath.props.example. -->
+  <Import Project="GamePath.props" Condition="Exists('GamePath.props')" />
+
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <!-- The game targets .NET Standard 2.1 since build U60-763796. -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
     <AssemblyName>SoundSwitch</AssemblyName>
-    <NoWarn>MSB3277</NoWarn>
+    <RootNamespace>SoundSwitch</RootNamespace>
+    <!-- mod_info.yaml is the only place that holds the version number. -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/mod_info.yaml')), 'version: *([0-9.]+)').Groups[1].Value)</Version>
+    <!-- Keeps the build machine's folder names out of the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/SoundSwitch</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <!-- Game folder. Override with GamePath.props, an environment variable or -p:OniManagedDir=... -->
+  <PropertyGroup Condition="'$(OniManagedDir)' == '' and '$(OS)' == 'Windows_NT'">
+    <OniManagedDir>$([System.Environment]::GetFolderPath(SpecialFolder.ProgramFilesX86))/Steam/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed</OniManagedDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OniManagedDir)' == ''">
+    <_OniSubDir>steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed</_OniSubDir>
+    <OniManagedDir Condition="Exists('$(HOME)/.local/share/Steam/$(_OniSubDir)')">$(HOME)/.local/share/Steam/$(_OniSubDir)</OniManagedDir>
+    <OniManagedDir Condition="'$(OniManagedDir)' == '' and Exists('$(HOME)/.var/app/com.valvesoftware.Steam/.local/share/Steam/$(_OniSubDir)')">$(HOME)/.var/app/com.valvesoftware.Steam/.local/share/Steam/$(_OniSubDir)</OniManagedDir>
+    <OniManagedDir Condition="'$(OniManagedDir)' == ''">$(HOME)/.steam/debian-installation/$(_OniSubDir)</OniManagedDir>
+  </PropertyGroup>
+
+  <!-- Mod folder of the game, only used with -p:InstallMod=true. -->
+  <PropertyGroup Condition="'$(OniModsDir)' == ''">
+    <OniModsDir Condition="'$(OS)' == 'Windows_NT'">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))/Klei/OxygenNotIncluded/mods</OniModsDir>
+    <!-- Linux: the Windows version running in Proton, otherwise the native version. -->
+    <_OniProtonDocs>$(HOME)/.steam/debian-installation/steamapps/compatdata/457140/pfx/drive_c/users/steamuser/Documents/Klei/OxygenNotIncluded</_OniProtonDocs>
+    <OniModsDir Condition="'$(OS)' != 'Windows_NT' and Exists('$(_OniProtonDocs)')">$(_OniProtonDocs)/mods</OniModsDir>
+    <OniModsDir Condition="'$(OniModsDir)' == ''">$(HOME)/.config/unity3d/Klei/Oxygen Not Included/mods</OniModsDir>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="PLib" Version="4.17.1" />
+    <Reference Include="Assembly-CSharp" HintPath="$(OniManagedDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(OniManagedDir)/Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(OniManagedDir)/0Harmony.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(OniManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(OniManagedDir)/Newtonsoft.Json.dll" Private="false" />
   </ItemGroup>
 
+  <!-- PLib is merged into SoundSwitch.dll, see ILRepack.targets. -->
   <ItemGroup>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed/Assembly-CSharp.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed/Assembly-CSharp-firstpass.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="0Harmony">
-      <HintPath>$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed/0Harmony.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed/UnityEngine.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed/UnityEngine.CoreModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>$(HOME)/.steam/debian-installation/steamapps/common/OxygenNotIncluded/OxygenNotIncluded_Data/Managed/Newtonsoft.Json.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <PackageReference Include="PLib" Version="4.26.0" PrivateAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.40" PrivateAssets="all" />
   </ItemGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(OniManagedDir)/Assembly-CSharp.dll')"
+           Text="Game assemblies not found in '$(OniManagedDir)'. Copy GamePath.props.example to GamePath.props and set OniManagedDir." />
+  </Target>
+
+  <!-- Collects the finished mod in dist/ and, on request, in the game's mods/Local folder. -->
+  <Target Name="PackageMod" AfterTargets="Build" DependsOnTargets="MergePLib">
+    <PropertyGroup>
+      <ModPackageDir>$(MSBuildProjectDirectory)/../dist/$(AssemblyName)</ModPackageDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <ModRootFile Include="$(TargetPath);mod.yaml;mod_info.yaml;preview.png;PLib-LICENSE.txt" />
+      <ModTranslationFile Include="translations/*.po;translations/*.pot" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModRootFile)" DestinationFolder="$(ModPackageDir)" />
+    <Copy SourceFiles="@(ModTranslationFile)" DestinationFolder="$(ModPackageDir)/translations" />
+    <!-- Version 1.1 came with a separate PLib.dll, which must not stay next to the merged one. -->
+    <Delete Condition="'$(InstallMod)' == 'true'" Files="$(OniModsDir)/Local/$(AssemblyName)/PLib.dll" />
+    <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModRootFile)" DestinationFolder="$(OniModsDir)/Local/$(AssemblyName)" />
+    <Copy Condition="'$(InstallMod)' == 'true'" SourceFiles="@(ModTranslationFile)" DestinationFolder="$(OniModsDir)/Local/$(AssemblyName)/translations" />
+  </Target>
+
 </Project>

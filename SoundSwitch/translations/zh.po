@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SoundSwitch 1.2.0\n"
+"POT-Creation-Date: 2026-12-30 12:00+0100\n"
+"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Application: Oxygen Not Included\n"
+"POT Version: 2.0\n"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.NAME
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.NAME"
+msgid "Turn off hover sound"
+msgstr "关闭悬停音效"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.TOOLTIP
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLEHOVER.TOOLTIP"
+msgid "No sound when the mouse pointer moves over objects."
+msgstr "鼠标指针移过对象时不播放声音。"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.NAME
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.NAME"
+msgid "Turn off click sound"
+msgstr "关闭点击音效"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.TOOLTIP
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.DISABLECLICK.TOOLTIP"
+msgid "No sound at all when you select an object. No replacement is played either."
+msgstr "选择对象时完全没有声音，也不播放替代音效。"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.NAME
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.NAME"
+msgid "Replace click sound with hover sound"
+msgstr "用悬停音效替换点击音效"
+
+#. SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.TOOLTIP
+msgctxt "SoundSwitch.STRINGS.SOUNDSWITCH.OPTIONS.REPLACECLICK.TOOLTIP"
+msgid "Plays the hover sound when you select an object. Has no effect while the click sound is turned off."
+msgstr "选择对象时播放悬停音效。点击音效关闭时无效。"

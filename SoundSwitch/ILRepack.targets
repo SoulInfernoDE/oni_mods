@@ -1,0 +1,17 @@
+<Project>
+  <!-- Merges PLib into the mod's DLL, so that every mod uses exactly the PLib version it was
+       built with. The file name is fixed: it replaces the default target of the package. -->
+  <Target Name="MergePLib" AfterTargets="Build">
+    <ItemGroup>
+      <MergeInput Include="@(IntermediateAssembly->'%(FullPath)')" />
+      <MergeInput Include="$(PkgPLib)/lib/netstandard2.1/PLib.dll" />
+      <MergeLibraryPath Include="$(OniManagedDir)" />
+    </ItemGroup>
+    <ILRepack InputAssemblies="@(MergeInput)"
+              OutputFile="$(TargetPath)"
+              LibraryPath="@(MergeLibraryPath)"
+              TargetKind="SameAsPrimaryAssembly"
+              Internalize="true"
+              DebugInfo="false" />
+  </Target>
+</Project>

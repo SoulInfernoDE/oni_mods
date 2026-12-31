@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SoundSwitch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a63"/><stop offset="1" stop-color="#1d1729"/></linearGradient>
+    <linearGradient id="on" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc5a"/><stop offset="1" stop-color="#4f9f2e"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+  <!-- speaker -->
+  <path d="M44 84H72L112 50V158L72 124H44Z" fill="#f4f1fa" stroke="#1d1729" stroke-width="6" stroke-linejoin="round"/>
+  <!-- sound waves -->
+  <g fill="none" stroke="#f4f1fa" stroke-width="12" stroke-linecap="round">
+    <path d="M134 82A32 32 0 0 1 134 126"/>
+    <path d="M156 62A60 60 0 0 1 156 146"/>
+  </g>
+  <!-- switch -->
+  <rect x="44" y="176" width="112" height="48" rx="24" fill="url(#on)" stroke="#1d1729" stroke-width="6"/>
+  <circle cx="132" cy="200" r="17" fill="#f4f1fa"/>
+  <!-- mouse pointer -->
+  <path d="M168 128V212L187 194L200 224L217 216L204 188H230Z" fill="#fff" stroke="#1d1729" stroke-width="8" stroke-linejoin="round"/>
+</svg>
