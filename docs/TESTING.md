@@ -24,3 +24,5 @@ If something goes wrong, the log helps:
 | 10 | Turn all three options off | The game's own hover and click sounds |
 | 11 | Restart the game and open the options | The last settings are still there |
 | 12 | Spaced Out!: move the pointer over objects on the starmap and click them | As without the mod: hovering is silent, clicks keep the game's sound |
+| 13 | While playing: press Escape, open **Options → Audio** | Three rows of SoundSwitch below the game's own options, in the game's language, nothing overlaps |
+| 14 | Change one of these rows, close the window and click an object | The change takes effect at once; the **Mods** menu shows the same setting |

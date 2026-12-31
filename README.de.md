@@ -8,11 +8,11 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Vorschau: Hover-Geräusch aus, Klick-Geräusch an"></a></p>
 
-> **Stand:** Version 1.2.0 ist im [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). Sie hat automatische Tests im Spiel bestanden, Build 766861, mit der Windows-Fassung unter Proton und mit der nativen Linux-Fassung.
+> **Stand:** Der Mod ist im [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). Jede Version durchläuft vor der Veröffentlichung automatische Tests im Spiel, mit der Windows-Fassung unter Proton und mit der nativen Linux-Fassung.
 
 ## Optionen
 
-Im Hauptmenü **Mods** öffnen und neben SoundSwitch auf **Optionen** klicken. Änderungen wirken sofort.
+Im laufenden Spiel: Escape drücken und **Optionen → Audio** öffnen. Die drei Optionen stehen unter denen des Spiels. Im Hauptmenü gibt es sie auch unter **Mods**, mit dem Knopf **Optionen** neben SoundSwitch. Beide Stellen zeigen dieselben Einstellungen, und Änderungen wirken sofort.
 
 | Option | Standard | Wirkung |
 | --- | --- | --- |

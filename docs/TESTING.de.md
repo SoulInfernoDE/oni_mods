@@ -24,3 +24,5 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 10 | Alle drei Optionen ausschalten | Die eigenen Hover- und Klick-Geräusche des Spiels |
 | 11 | Spiel neu starten und die Optionen öffnen | Die letzten Einstellungen sind noch da |
 | 12 | Spaced Out!: auf der Sternenkarte über Objekte fahren und sie anklicken | Wie ohne den Mod: beim Überfahren still, Klicks behalten das Geräusch des Spiels |
+| 13 | Im laufenden Spiel Escape drücken und **Optionen → Audio** öffnen | Drei Zeilen von SoundSwitch unter den Optionen des Spiels, in der Spielsprache, nichts überlappt |
+| 14 | Eine dieser Zeilen ändern, das Fenster schließen und ein Objekt anklicken | Die Änderung wirkt sofort; das Menü **Mods** zeigt dieselbe Einstellung |

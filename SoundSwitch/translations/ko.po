@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SoundSwitch 1.2.0\n"
+"Project-Id-Version: SoundSwitch 1.3.0\n"
 "POT-Creation-Date: 2026-12-30 12:00+0100\n"
 "PO-Revision-Date: 2026-12-30 12:00+0100\n"
 "Last-Translator: \n"
