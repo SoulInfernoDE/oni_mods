@@ -55,7 +55,9 @@ Die DLLs des Spiels sind urheberrechtlich geschützt. Sie werden nur aus der eig
 
 ## Installieren
 
-Bauen und installieren in einem Schritt:
+Den Mod im [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575) abonnieren, unter **Mods** einschalten und das Spiel neu starten. Nur eine Fassung einschalten: Eine lokale vorher entfernen.
+
+Oder selbst in einem Schritt bauen und installieren:
 
 ```bash
 dotnet build -c Release -p:InstallMod=true

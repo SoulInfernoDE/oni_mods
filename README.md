@@ -55,7 +55,9 @@ The game's DLLs are copyrighted. They are only read from your installation and d
 
 ## Install
 
-Build and install in one step:
+Subscribe to the mod in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575), enable it under **Mods** and restart the game. Enable only one copy: remove a local one first.
+
+Or build and install it yourself in one step:
 
 ```bash
 dotnet build -c Release -p:InstallMod=true
