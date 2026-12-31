@@ -77,7 +77,7 @@ namespace SolidsInfiniteStorage
             go.AddOrGet<UserNameable>();
             go.AddOrGetDef<RocketUsageRestriction.Def>();
 
-            go.AddOrGet<GoodsDisplay>();
+            go.AddOrGet<Interior>();
             go.AddOrGet<Intake>();
             go.AddOrGet<AnimTileable>().tags = openTowards;
         }

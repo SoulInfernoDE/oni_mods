@@ -1,8 +1,6 @@
-Version 1.0.0
+Version 1.1.0
 
-- First release: Infinite Storage Basin for solid materials and Infinite Food Chamber for food.
-- Built for and tested with game build 766861.
+- The liquid in the basin and the carbon dioxide in the food chamber now move all the time. The surface runs on through joined storages.
 
 Deutsch:
-- Erste Veröffentlichung: Unendliches Lagerbecken für Feststoffe und Unendliche Kühlkammer für Nahrung.
-- Gebaut für und getestet mit Spiel-Build 766861.
+- Die Flüssigkeit im Becken und das Kohlendioxid in der Kühlkammer bewegen sich jetzt ständig. Die Oberfläche läuft durch verbundene Lager hindurch.

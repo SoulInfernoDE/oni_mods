@@ -98,12 +98,59 @@ def rock(x, y, size, fill, light, turn=0):
             + path(points, fill, 5 / size) + plain("M-17 -2L-7 -13L6 -14L-4 -3Z", light) + "</g>")
 
 
-WATER = "M-100 -146C-75 -156 -50 -136 -25 -146S25 -156 50 -146S85 -138 100 -146V-16H-100Z"
+def waves(base, parts, time):
+    """Height of a moving surface as a function of x. Each part is (waves per tile, steps per loop, size).
+
+    Whole numbers make it repeat after one tile and after one loop, so neighbours fit and the loop has no jump.
+    """
+    return lambda x: base + sum(size * math.sin(2 * math.pi * (count * x / 200 - steps * time)) for count, steps, size in parts)
+
+
+def clouds(base, parts, time):
+    """Like waves, but with the round tops of a fog bank."""
+    return lambda x: base - sum(size * abs(math.sin(math.pi * (count * x / 200 - steps * time))) for count, steps, size in parts)
+
+
+def surface(height):
+    return "M" + "L".join(f"{x} {height(x):.2f}" for x in range(-100, 101, 4))
+
+
+SURFACE = ((2, 2, 5.0), (3, -1, 2.0), (1, 1, 2.5))  # waves of the basin
+DEEP = ((1, -1, 7.0), (2, 1, 2.5))  # darker layer below, runs the other way
+
+
+FADE = 30
+
+
+def fade(name, colour, opacity, y, down, length=FADE):
+    """Colour that vanishes (down) or appears within a short way, because a hard edge would show as a fine line."""
+    a, b = (opacity, 0) if down else (0, opacity)
+    return (f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" x1="0" y1="{y}" x2="0" y2="{y + length}">'
+            f'<stop offset="0" stop-color="{colour}" stop-opacity="{a}"/><stop offset="1" stop-color="{colour}" stop-opacity="{b}"/></linearGradient>')
+
+
+def soft_end(name, top, colour, y, time):
+    """Area below a moving line that ends softly above the resting area of the same colour."""
+    key = f"{name}_{round(time * 10000)}"
+    return fade(key, colour, 1, y, True, 16) + f'<path d="{top}V{y + 16}H-100Z" fill="url(#{key})"/>'
 
 
 def basin_back():
-    return (plain("M-100 -178H100V-16H-100Z", "#15303f") + plain(WATER, "#2f86a8")
-            + plain("M-100 -84C-50 -96 0 -72 50 -84S90 -88 100 -84V-16H-100Z", "#236b8c"))
+    return plain("M-100 -178H100V-16H-100Z", "#15303f") + plain("M-100 -132H100V-16H-100Z", "#2f86a8") + plain("M-100 -66H100V-16H-100Z", "#236b8c")
+
+
+def basin_deep(time):
+    return soft_end("deep", surface(waves(-84, DEEP, time)), "#236b8c", -58, time)
+
+
+def basin_tint():
+    return plain("M-100 -126H100V-16H-100Z", "#58b4d1", 0.28)
+
+
+def basin_surface(time):
+    line = surface(waves(-146, SURFACE, time))
+    # the colour of water and tint together, so the overlap with both cannot be seen
+    return soft_end("surface", line, "#3b93b3", -122, time) + stroke(line, "#c4edf6", 6)
 
 
 def rocks():
@@ -114,12 +161,8 @@ def rocks():
         (46, -60, 0.9, "#75685e", "#a29384", 6)))
 
 
-def basin_front():
-    s = plain(WATER, "#58b4d1", 0.28)
-    s += stroke("M-100 -146C-75 -156 -50 -136 -25 -146S25 -156 50 -146S85 -138 100 -146", "#c4edf6", 6)
-    s += "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#d8f4fa" fill-opacity="0.55" stroke="#d8f4fa" stroke-width="2"/>'
-                 for x, y, r in ((-60, -104, 5), (-14, -112, 4), (30, -100, 6), (66, -114, 4)))
-    return s + stroke("M-72 -168L-90 -132M-54 -168L-86 -104", "#ffffff", 6, 0.35)
+def basin_glass():
+    return stroke("M-72 -168L-90 -132M-54 -168L-86 -104", "#ffffff", 6, 0.35)
 
 
 def food():
@@ -155,15 +198,29 @@ def chamber_back():
     return s
 
 
-def chamber_front():
-    # carbon dioxide is heavy: a cold fog, dense at the bottom
-    s = plain("M-100 -196Q-80 -222 -52 -204Q-26 -230 4 -206Q34 -228 58 -204Q82 -220 100 -200V-16H-100Z", "#cfe3ea", 0.20)
-    s += plain("M-100 -92Q-76 -118 -46 -98Q-18 -122 14 -98Q44 -118 66 -96Q86 -110 100 -96V-16H-100Z", "#dceef3", 0.36)
-    s += plain("M-100 -44Q-70 -64 -40 -48Q-8 -66 24 -48Q60 -64 100 -46V-16H-100Z", "#eef8fb", 0.45)
+# Fog banks: name, height, clouds, colour, opacity. Carbon dioxide is heavy, so it is densest at the bottom.
+FOG = (("fog_high", -186, ((2, 1, 20.0), (3, -1, 7.0)), "#cfe3ea", 0.20),
+       ("fog_middle", -88, ((3, -1, 17.0), (1, 1, 8.0)), "#dceef3", 0.36),
+       ("fog_low", -42, ((2, 1, 13.0), (5, -2, 4.0)), "#eef8fb", 0.45))
+def fog_top(bank, time):
+    """The moving upper edge. It fades out where the resting part below fades in, so no seam shows."""
+    name, base, parts, colour, opacity = bank
+    key = f"{name}_{round(time * 10000)}"
+    return fade(key, colour, opacity, base + 2, True) + f'<path d="{surface(clouds(base, parts, time))}V{base + 2 + FADE}H-100Z" fill="url(#{key})"/>'
+
+
+def fog_rest(bank):
+    name, base, _, colour, opacity = bank
+    y = base + 2
+    if y + FADE >= -16:  # the lowest bank ends at the floor
+        return ""
+    return fade(name + "_rest", colour, opacity, y, False) + f'<path d="M-100 {y}H100V-16H-100Z" fill="url(#{name}_rest)"/>'
+
+
+def chamber_glass():
     # frost below the lid
-    s += path("M-100 -378H100V-362L88 -364L80 -338L70 -363L46 -364L38 -346L28 -364L-8 -364L-18 -334L-30 -364L-56 -364L-64 -344L-72 -364L-100 -361Z", "#eef8fb", 4)
-    s += stroke("M-70 -322L-90 -272M-48 -330L-88 -232", "#ffffff", 6, 0.30)
-    return s
+    s = path("M-100 -378H100V-362L88 -364L80 -338L70 -363L46 -364L38 -346L28 -364L-8 -364L-18 -334L-30 -364L-56 -364L-64 -344L-72 -364L-100 -361Z", "#eef8fb", 4)
+    return s + stroke("M-70 -322L-90 -272M-48 -330L-88 -232", "#ffffff", 6, 0.30)
 
 
 def drop():
@@ -172,9 +229,18 @@ def drop():
 
 # ---------- buildings ----------
 
+BEHIND_GOODS = ("deep",)
+
+
 class Building:
-    def __init__(self, name, height, back, goods, front, accent, light, puff):
+    def __init__(self, name, height, back, goods, glass, accent, light, puff, moving, rest, loop, rising):
+        """moving: (symbol, top, bottom, number of pictures, pixels per unit, drawing(time)), from back to front.
+
+        rest: (symbol, drawing) that stays in place in front of the goods. loop: frames until the movement repeats.
+        rising: bubbles or wisps as (x, start, duration, way, size).
+        """
         self.name, self.height, self.puff = name, height, puff
+        self.loop, self.rising, self.moving, self.rest = loop, rising, moving, rest
         self.lid = -(height - 1) * 200  # height of the plate the intake stands on
         top = self.lid - 6
         self.gauge = (49, self.lid - 46)
@@ -185,17 +251,19 @@ class Building:
             return (f'<svg x="-100" y="{-h}" width="200" height="{h + bottom}" '
                     f'viewBox="-100 {-h} 200 {h + bottom}">{drawing}</svg>')
 
-        body = cut(back + floor_plate() + beam(self.lid) + intake(self.lid, accent, light))
-        goods, front = cut(goods, -19), cut(front + divider(self.lid + 22))
+        body = cut(floor_plate() + beam(self.lid) + intake(self.lid, accent, light))
+        back, goods, glass = cut(back, -16), cut(goods, -19), cut(glass + divider(self.lid + 22))
         flap = path("M0 -7H78V5H0Z", METAL_LIGHT, 5)
         # The build menu does not shrink tall icons, so this one is drawn to fit a square.
-        icon = f'<g transform="scale({196 / h})">{body + goods + front + left + right + self.flaps()}</g>'
+        icon = f'<g transform="scale({196 / h})">{self.inside(back, goods) + body + glass + left + right + self.flaps()}</g>'
         outline = (f"M-34 {self.lid}L-70 {self.lid - 110}H-84V{self.lid - 138}H84V{self.lid - 110}H70L34 {self.lid}"
                    f"M-100 {self.lid}H100M-100 -4H100")
         self.symbols = {  # name: (x, y, width, height, drawing)
             "body": (-100, -h, 200, h, body),
+            "back": (-100, self.lid, 200, -self.lid, back),
             "goods": (-100, self.lid, 200, -self.lid, goods),
-            "front": (-100, self.lid, 200, -self.lid, front),
+            "glass": (-100, self.lid, 200, -self.lid, glass),
+            "inside_target": (-2, -2, 4, 4, plain("M-2 -2H2V2H-2Z", "#ffffff")),
             "cap_left": (-104, top - 2, 32, -top + 2, left),
             "cap_right": (72, top - 2, 32, -top + 2, right),
             "flap_left": (-4, -12, 88, 24, flap),
@@ -209,6 +277,17 @@ class Building:
             "cap_left_place": (-104, top - 2, 32, -top + 2, stroke(f"M-97 -4V{self.lid}", "#ffffff", 7)),
             "cap_right_place": (72, top - 2, 32, -top + 2, stroke(f"M97 -4V{self.lid}", "#ffffff", 7)),
         }
+        for symbol, drawing in rest:
+            self.symbols[symbol] = (-100, self.lid, 200, -self.lid, cut(drawing, -16))
+        for symbol, y0, y1, count, scale, drawing in moving:
+            self.symbols[symbol] = (-100, y0, 200, y1 - y0, [drawing(i / count) for i in range(count)], scale)
+
+    def inside(self, back, goods):
+        """A still picture of what is behind the glass, for the menu icon."""
+        behind = "".join(drawing(0) for symbol, *_, drawing in self.moving if symbol in BEHIND_GOODS)
+        before = "".join(d for _, d in self.rest) + "".join(drawing(0) for symbol, *_, drawing in self.moving if symbol not in BEHIND_GOODS)
+        h = -self.lid
+        return f'<svg x="-100" y="{-h}" width="200" height="{h - 16}" viewBox="-100 {-h} 200 {h - 16}">{back + behind + goods + before}</svg>'
 
     def flaps(self):
         y = self.lid - 142
@@ -223,12 +302,32 @@ class Building:
     def frame(self, angle=0.0, drops=(), puffs=()):
         y = self.lid - 142
         c, s = math.cos(angle), math.sin(angle)
-        items = [("meter_target", (1, 0, 0, 1, *self.gauge), 1.0)]
+        items = [("meter_target", (1, 0, 0, 1, *self.gauge), 1.0), ("inside_target", (1, 0, 0, 1, 0, 0), 1.0)]
         items += [("puff", (z, 0, 0, z, px, py), a) for px, py, z, a in puffs]
         items += [("flap_left", (c, -s, s, c, -80, y), 1.0), ("flap_right", (c, s, -s, c, 80, y), 1.0)]
         still = (1, 0, 0, 1, 0, 0)
-        items += [(name, still, 1.0) for name in ("cap_left", "cap_right", "front", "goods", "body")]
+        items += [(name, still, 1.0) for name in ("cap_left", "cap_right", "glass", "body")]
         return items + [("drop", (1, 0, 0, 1, dx, dy), 1.0) for dx, dy in drops]
+
+    def inside_frames(self):
+        """What moves behind the glass all the time. The game plays it as a second animation behind the building."""
+        still = (1, 0, 0, 1, 0, 0)
+        frames = []
+        for i in range(self.loop):
+            time = i / self.loop
+            items = []
+            for x, start, duration, way, size in self.rising:
+                t = ((time - start) % 1) / duration
+                if t < 1:
+                    scale = size * (0.7 + 0.3 * t)
+                    items.append(("puff", (scale, 0, 0, scale, x + 5 * math.sin(t * 9 + x), way[0] + (way[1] - way[0]) * t),
+                                  min(1, t * 6, (1 - t) * 6)))
+            pictures = [((symbol, int(time * count) % count), still, 1.0) for symbol, _, _, count, _, _ in self.moving]
+            front = [p for p in pictures if p[0][0] not in BEHIND_GOODS]
+            behind = [p for p in pictures if p[0][0] in BEHIND_GOODS]
+            items += front[::-1] + [(symbol, still, 1.0) for symbol, _ in self.rest[::-1]]
+            frames.append(items + [("goods", still, 1.0)] + behind[::-1] + [("back", still, 1.0)])
+        return frames
 
     def working(self):
         frames = []
@@ -239,7 +338,7 @@ class Building:
             for n, (x, start) in enumerate(((-52, 16), (-8, 20), (38, 18), (62, 24), (-28, 27))):
                 t = (i - start) / 17
                 if 0 <= t < 1:
-                    rise = 82 if self.height == 2 else 170
+                    rise = 78 if self.height == 2 else 170
                     puffs.append((x + 5 * math.sin(t * 7 + n), -52 - rise * t, 0.6 + 0.6 * t, 1 - t * t))
             frames.append(self.frame(opening * 1.25, drops, puffs))
         return frames
@@ -247,7 +346,7 @@ class Building:
     def anims(self):
         still = (1, 0, 0, 1, 0, 0)
         return {
-            "off": [self.frame()], "on": [self.frame()], "working": self.working(),
+            "off": [self.frame()], "on": [self.frame()], "working": self.working(), "inside": self.inside_frames(),
             "ui": [[("ui", still, 1.0)]],
             "place": [[("cap_left_place", still, 1.0), ("cap_right_place", still, 1.0), ("place", still, 1.0)]],
             "meter": [[("meter_level", (1, 0, 0, max(0.02, i / 10), 0, 0), 1.0)] for i in range(11)],
@@ -273,17 +372,16 @@ def table(names):
 
 
 def pack(symbols):
-    """Places the symbols in rows. Returns texture size and the pixel position of each symbol."""
+    """Places all pictures in rows. Returns texture size and the pixel position of each (symbol, number)."""
     gap, width = 4, 1024
-    x = y = row = gap
-    row = 0
-    places = {}
-    for name, (_, _, w, h, _) in sorted(symbols.items(), key=lambda s: -s[1][3]):
-        pw, ph = math.ceil(w * SCALE), math.ceil(h * SCALE)
-        if x + pw + gap > width:
+    pictures = [((name, i), math.ceil(w * scale), math.ceil(h * scale))
+                for name, (_, _, w, h, drawings, scale) in symbols.items() for i in range(len(drawings))]
+    x, y, row, places = gap, gap, 0, {}
+    for key, w, h in sorted(pictures, key=lambda p: -p[2]):
+        if x + w + gap > width:
             x, y, row = gap, y + row + gap, 0
-        places[name] = (x, y, pw, ph)
-        x, row = x + pw + gap, max(row, ph)
+        places[key] = (x, y, w, h)
+        x, row = x + w + gap, max(row, h)
     height = 256
     while height < y + row + gap:
         height *= 2
@@ -302,17 +400,19 @@ def render(text, file):
 def write(building, root):
     folder = root / building.name
     folder.mkdir(parents=True, exist_ok=True)
-    width, height, places = pack(building.symbols)
+    # every symbol as (x, y, width, height, pictures, pixels per unit)
+    symbols = {name: (*s[:4], s[4] if isinstance(s[4], list) else [s[4]], s[5] if len(s) > 5 else SCALE) for name, s in building.symbols.items()}
+    width, height, places = pack(symbols)
     atlas = ""
-    build = b"BILD" + struct.pack("<iii", 10, len(building.symbols), len(building.symbols)) + kstr(building.name)
-    for name, (x, y, w, h, drawing) in building.symbols.items():
-        px, py, pw, ph = places[name]
-        atlas += (f'<svg x="{px}" y="{py}" width="{pw}" height="{ph}" '
-                  f'viewBox="{x} {y} {pw / SCALE} {ph / SCALE}">{drawing}</svg>')
-        w, h = pw / SCALE, ph / SCALE
-        build += struct.pack("<iiiii", sdbm(name), sdbm(name), 0, 0, 1)
-        build += struct.pack("<iii", 0, 1, 0) + struct.pack("<ffff", x + w / 2, y + h / 2, w, h)
-        build += struct.pack("<ffff", px / width, py / height, (px + pw) / width, (py + ph) / height)
+    build = b"BILD" + struct.pack("<iii", 10, len(symbols), len(places)) + kstr(building.name)
+    for name, (x, y, _, _, drawings, scale) in symbols.items():
+        build += struct.pack("<iiiii", sdbm(name), sdbm(name), 0, 0, len(drawings))
+        for i, drawing in enumerate(drawings):
+            px, py, pw, ph = places[name, i]
+            w, h = pw / scale, ph / scale
+            atlas += f'<svg x="{px}" y="{py}" width="{pw}" height="{ph}" viewBox="{x} {y} {w} {h}">{drawing}</svg>'
+            build += struct.pack("<iii", i, 1, 0) + struct.pack("<ffff", x + w / 2, y + h / 2, w, h)
+            build += struct.pack("<ffff", px / width, py / height, (px + pw) / width, (py + ph) / height)
     build += table(list(building.symbols))
     render(svg(width, height, f"0 0 {width} {height}", atlas), folder / f"{building.name}_0.png")
     (folder / f"{building.name}_build.bytes").write_bytes(build)
@@ -326,34 +426,43 @@ def write(building, root):
         for frame in anim:
             data += struct.pack("<ffffi", 0, -total / 2, 208, total, len(frame))
             for symbol, matrix, alpha in frame:
-                data += struct.pack("<iiii", sdbm(symbol), 0, sdbm(symbol), 0)
+                symbol, picture = symbol if isinstance(symbol, tuple) else (symbol, 0)
+                data += struct.pack("<iiii", sdbm(symbol), picture, sdbm(symbol), 0)
                 data += struct.pack("<ffff", alpha, 1, 1, 1) + struct.pack("<ffffff", *matrix) + struct.pack("<f", 0)
     data += struct.pack("<i", max(map(len, frames))) + table([building.name, *anims, *building.symbols])
     (folder / f"{building.name}_anim.bytes").write_bytes(data)
+
+
+def compose(b, frame, hide=()):
+    out = ""
+    for symbol, m, alpha in reversed(frame):
+        symbol, picture = symbol if isinstance(symbol, tuple) else (symbol, None)
+        if symbol not in hide and not symbol.endswith("_target"):
+            x, y, w, h, drawing = b.symbols[symbol][:5]
+            if picture is not None:
+                drawing = f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{x} {y} {w} {h}">{drawing[picture]}</svg>'
+            out += f'<g transform="matrix({" ".join(map(str, m))})" opacity="{alpha}">{drawing}</g>'
+    return out
 
 
 def preview(buildings, folder):
     """Alone, joined with its own kind and mixed; below it some frames of the delivery animation."""
     folder.mkdir(parents=True, exist_ok=True)
 
-    def draw(b, frame, hide=()):
-        out = ""
-        for symbol, m, alpha in reversed(frame):
-            if symbol not in hide and symbol != "meter_target":
-                out += f'<g transform="matrix({" ".join(map(str, m))})" opacity="{alpha}">{b.symbols[symbol][4]}</g>'
-        return out
+    def draw(b, i, hide=(), frame=None):
+        return compose(b, b.inside_frames()[i % b.loop], hide) + compose(b, frame or b.frame(), hide)
 
     basin, chamber = buildings
     layout = [(basin, 0, ("goods",)), (basin, 260, ()), (chamber, 520, ("goods",)), (chamber, 780, ()),
               (basin, 1080, ("cap_right",)), (basin, 1280, ("cap_left", "cap_right")), (chamber, 1480, ("cap_right",)),
               (chamber, 1680, ("cap_left", "goods"))]
-    body = "".join(f'<g transform="translate({x} 0)">{draw(b, b.frame(), hide)}</g>' for b, x, hide in layout)
+    body = "".join(f'<g transform="translate({x} 0)">{draw(b, 0, hide)}</g>' for b, x, hide in layout)
     sky = '<rect x="-150" y="-650" width="1980" height="650" fill="#8fa3a0"/><rect x="-150" y="0" width="1980" height="50" fill="#5b4a3a"/>'
     render(svg(1440, 509, "-150 -650 1980 700", body, sky), folder / "joined.png")
     body = ""
     for row, b in enumerate(buildings):
         for column, i in enumerate((0, 6, 12, 18, 24, 32, 40)):
-            body += f'<g transform="translate({column * 250} {row * 700})">{draw(b, b.working()[i])}</g>'
+            body += f'<g transform="translate({column * 250} {row * 700})">{draw(b, i * 4, (), b.working()[i])}</g>'
     render(svg(1440, 1120, "-150 -650 1800 1400", body, '<rect x="-150" y="-650" width="1800" height="1400" fill="#8fa3a0"/>'),
            folder / "working.png")
 
@@ -369,7 +478,7 @@ def logo():
         return stroke(d, LINE, 36), stroke(d, colour, 22), stroke(f"M{side * 34} -193Q{side * 44} -199 {side * 58} -196", light, 6)
 
     s = path("M-100 -116H100V-3H-100Z", METAL_DARK)
-    s += window(-90, "-66 -170 132 145", basin_back() + rocks() + basin_front()) + window(6, "-80 -382 146 160", chamber_back() + food() + chamber_front())
+    s += window(-90, "-66 -170 132 145", basin_back() + basin_deep(0) + rocks() + basin_tint() + basin_surface(0) + basin_glass()) + window(6, "-80 -382 146 160", chamber_back() + food() + "".join(fog_rest(b) + fog_top(b, 0) for b in FOG) + chamber_glass())
     s += stroke("M-90 -104V-12M-6 -104V-12M6 -104V-12M90 -104V-12", LINE, 5)
     s += path("M-100 -124H100V-98H-100Z", METAL) + plain("M-96 -120H96V-113H-96Z", METAL_LIGHT)
     s += path("M-100 -18H100V-3H-100Z", METAL)
@@ -385,13 +494,27 @@ def logo():
             f'{backdrop}<g transform="translate(128 234) scale(1.02)">{s}</g></svg>\n')
 
 
+def both(bubble="", fog=""):
+    basin = Building("solids_infinite_basin", 2, basin_back(), rocks(), basin_glass(), "#c8773a", "#eaa869", bubble,
+                     moving=[("deep", -98, -42, 45, SCALE, basin_deep), ("surface", -162, -106, 90, SCALE, basin_surface)],
+                     rest=[("tint", basin_tint())], loop=180,
+                     rising=((-60, 0.0, 0.45, (-44, -136), 0.55), (-14, 0.3, 0.5, (-70, -137), 0.42), (30, 0.55, 0.4, (-50, -136), 0.62),
+                             (66, 0.15, 0.5, (-66, -137), 0.42), (8, 0.8, 0.45, (-40, -136), 0.5)))
+    chamber = Building("solids_infinite_food", 3, chamber_back(), food(), chamber_glass(), "#4f8fa8", "#9ccbdc", fog,
+                       moving=[(bank[0], bank[1] - 32, bank[1] + 2 + FADE if bank[1] < -60 else -16, 100, 0.5, lambda time, bank=bank: fog_top(bank, time))
+                               for bank in FOG],
+                       rest=[(bank[0] + "_rest", fog_rest(bank)) for bank in FOG if fog_rest(bank)], loop=300,
+                       rising=((-58, 0.0, 0.5, (-190, -262), 2.6), (22, 0.35, 0.5, (-196, -280), 2.1), (62, 0.7, 0.45, (-188, -250), 2.4)))
+    return [basin, chamber]
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     bubble = '<circle cx="0" cy="0" r="9" fill="#d8f4fa" fill-opacity="0.6" stroke="#ffffff" stroke-width="3"/>'
-    fog = '<circle cx="0" cy="0" r="12" fill="#eef8fb" fill-opacity="0.75"/>'
-    buildings = [Building("solids_infinite_basin", 2, basin_back(), rocks(), basin_front(), "#c8773a", "#eaa869", bubble),
-                 Building("solids_infinite_food", 3, chamber_back(), food(), chamber_front(), "#4f8fa8", "#9ccbdc", fog)]
+    fog = ('<radialGradient id="puff"><stop offset="0" stop-color="#eef8fb" stop-opacity="0.4"/><stop offset="1" stop-color="#eef8fb" stop-opacity="0"/>'
+           '</radialGradient><circle cx="0" cy="0" r="14" fill="url(#puff)"/>')
+    buildings = both(bubble, fog)
     for building in buildings:
         write(building, pathlib.Path(sys.argv[1]))
     if len(sys.argv) > 2:

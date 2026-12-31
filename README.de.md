@@ -23,6 +23,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 - Jedes Gebäude funktioniert für sich allein. Nebeneinander gebaut verbinden sie sich zu einer Anlage, in beliebiger Reihenfolge und Anzahl. Inhalt, Filter und Grenze behält jedes für sich.
 - Jedes fasst 1.000.000 t (1.000.000.000 kg), kostet 400 kg veredeltes Metall und braucht keinen Strom. Flüssigkeit und Kohlendioxid gehören zum Gebäude.
 - Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme öffnet sich, wenn etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
+- Flüssigkeit und Kohlendioxid bewegen sich ständig, und die Oberfläche läuft durch verbundene Lager hindurch.
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.

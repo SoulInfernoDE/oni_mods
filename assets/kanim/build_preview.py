@@ -8,19 +8,14 @@ Contains no lettering on purpose, so it stays valid whatever the mod is called.
 import pathlib
 import sys
 
-from build_kanim import (LINE, METAL, METAL_DARK, METAL_LIGHT, Building, basin_back, basin_front, chamber_back,
-                         chamber_front, food, path, plain, rock, rocks, stroke)
+from build_kanim import LINE, METAL, METAL_DARK, METAL_LIGHT, both, compose, path, plain, rock, stroke
 
 SIZE = 1024
 FLOOR = 900
 
 
 def building(b, x, scale):
-    """The finished building without its outer walls towards the neighbour."""
-    out = ""
-    for symbol, m, alpha in reversed(b.frame()):
-        if symbol != "meter_target":
-            out += f'<g transform="matrix({" ".join(map(str, m))})" opacity="{alpha}">{b.symbols[symbol][4]}</g>'
+    out = compose(b, b.inside_frames()[0], ("puff",)) + compose(b, b.frame())
     return f'<g transform="translate({x} {FLOOR}) scale({scale})">{out}</g>'
 
 
@@ -79,8 +74,7 @@ def provisions(x, y):
 
 
 def preview():
-    basin = Building("basin", 2, basin_back(), rocks(), basin_front(), "#c8773a", "#eaa869", "")
-    chamber = Building("chamber", 3, chamber_back(), food(), chamber_front(), "#4f8fa8", "#9ccbdc", "")
+    basin, chamber = both()
     scale = 1.40
     light = ('<defs><radialGradient id="light" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#fff6dc" stop-opacity="0.75"/>'
              '<stop offset="0.55" stop-color="#d8cdb4" stop-opacity="0"/><stop offset="1" stop-color="#2e2a26" stop-opacity="0.62"/>'

@@ -1,0 +1,54 @@
+using UnityEngine;
+
+namespace SolidsInfiniteStorage
+{
+    /// <summary>
+    /// What can be seen behind the glass: the liquid or carbon dioxide, always moving, and the goods, only while
+    /// something is stored. It is a second animation behind the building, like the level of a tank in the game's own
+    /// buildings, so it keeps moving while the hatch opens and closes.
+    /// </summary>
+    [SkipSaveFileSerialization]
+    public sealed class Interior : KMonoBehaviour
+    {
+        private static readonly KAnimHashedString Goods = new KAnimHashedString("goods");
+
+        private KBatchedAnimController inside;
+
+        protected override void OnPrefabInit()
+        {
+            base.OnPrefabInit();
+            Subscribe((int)GameHashes.OnStorageChange, ShowGoods);
+        }
+
+        protected override void OnSpawn()
+        {
+            base.OnSpawn();
+            inside = new MeterController(GetComponent<KBatchedAnimController>(), "inside_target", "inside",
+                Meter.Offset.Behind, Grid.SceneLayer.NoLayer, "inside_target").meterController;
+            inside.Play("inside", KAnim.PlayMode.Loop);
+            inside.gameObject.Subscribe((int)GameHashes.ControllerVisibilityChanged, Synchronise);
+            Synchronise(null);
+            ShowGoods(null); // a loaded storage is already filled
+        }
+
+        /// <summary>
+        /// All storages show the same moment, so the surface runs on from one to the next without a step. Animations
+        /// stand still while they are out of view, that is why this is repeated whenever one comes back.
+        /// </summary>
+        private void Synchronise(object data)
+        {
+            if (inside != null && inside.CurrentAnim != null)
+            {
+                inside.SetElapsedTime(Time.time % inside.CurrentAnim.totalTime);
+            }
+        }
+
+        private void ShowGoods(object data)
+        {
+            if (inside != null)
+            {
+                inside.SetSymbolVisiblity(Goods, !GetComponent<Storage>().IsEmpty());
+            }
+        }
+    }
+}

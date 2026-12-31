@@ -23,6 +23,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - Each building works on its own. Placed side by side, they join into one block, in any order and number. Each one keeps its own contents, filters and limit.
 - Each holds 1,000,000 t (1,000,000,000 kg), costs 400 kg of refined metal and needs no power. The liquid and the carbon dioxide are part of the building.
 - Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake opens when something is brought or taken. The goods behind the glass only show while something is stored.
+- The liquid and the carbon dioxide move all the time, and the surface runs on through joined storages.
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.
