@@ -36,6 +36,7 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 23 | **Einstellungen kopieren:** Unendliches Lager mit Feststoffen und Flaschen auf einen normalen Behälter, normaler Behälter auf eine Kühlkammer | Der Behälter übernimmt nur die Feststoffe; die Kammer lässt sich nicht als Ziel wählen und behält ihre Nahrung |
 | 24 | **Umziehen:** ein gefülltes Lager verpacken, abreißen, woanders eines bauen und das Gefäß holen; zwischendurch speichern und laden | Ein Gefäß enthält alles, niemand benutzt den Inhalt, und nach dem Auspacken sind Masse, Temperatur und Frische unverändert |
 | 25 | **Eier:** ein Ei einige Zyklen im Unendlichen Lager und eines in einem normalen Behälter lagern, dann beide herausnehmen | Nur das im normalen Behälter verliert Lebensfähigkeit; das andere zeigt „Ruht“ und brütet draußen weiter |
+| 26 | **Klappe:** Duplikanten und ein Auto-Sweeper bringen etwas und holen einen Teil und einen ganzen Stapel, bei beiden Gebäuden; einen Auftrag mittendrin abbrechen | Alle zielen auf die Öffnung der Klappe; sie ist während der Arbeit offen, Waren fallen hinein oder fliegen heraus, danach schließt sie sich |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
 

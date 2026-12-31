@@ -1,6 +1,6 @@
 <h1 align="center">Infinite Storage &amp; Food Chamber</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: ein Unendlichzeichen über einem Becken mit Gestein und einer Kühlkammer mit Nahrung"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="assets/logo.svg" width="128" alt="Logo: ein Unendlichzeichen über einem Becken mit Gestein und einer Kühlkammer mit Nahrung"></a></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
@@ -22,7 +22,7 @@
 
 - Jedes Gebäude funktioniert für sich allein. Nebeneinander gebaut verbinden sie sich zu einer Anlage, in beliebiger Reihenfolge und Anzahl. Inhalt, Filter und Grenze behält jedes für sich.
 - Jedes fasst 1.000.000 t (1.000.000.000 kg), kostet 400 kg veredeltes Metall und braucht keinen Strom. Flüssigkeit und Kohlendioxid gehören zum Gebäude.
-- Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme öffnet sich, wenn etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
+- Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme bleibt offen, solange etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
 - Flüssigkeit und Kohlendioxid bewegen sich ständig, und die Oberfläche läuft durch verbundene Lager hindurch.
 - **Flaschen und Kanister** stehen im Filter unten in der Gruppe der besonderen Waren (englisch „Non-Standard“). Der oberste Haken für alle Standardwaren wählt sie nicht mit, und sie werden nie von selbst ausgewählt. Duplikanten bringen nur vorhandene Flaschen und füllen dafür keine neuen an der Pumpe ab. Nichts verdampft, gefriert oder läuft aus. Wie bei den Lagern des Spiels tragen Auto-Sweeper keine Flaschen.
 - **Eier** ruhen im Unendlichen Lager und im Transportgefäß, als wären sie verschüttet: Sie verlieren keine Lebensfähigkeit und schlüpfen nicht. Sobald du sie herausnimmst, brüten sie ganz normal weiter. In den Lagern des Spiels sterben sie innerhalb von zehn Zyklen ab.
@@ -103,7 +103,7 @@ Beide Gebäude zeichnet `assets/kanim/build_kanim.py`, das auch die Animationsda
 python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
 ```
 
-`assets/kanim/build_preview.py` zeichnet aus denselben Teilen das Vorschaubild für den Steam Workshop. Texte und Bildschirmfotos für die Workshop-Seite liegen in `workshop`.
+`assets/kanim/build_preview.py` zeichnet aus denselben Teilen ein stehendes Vorschaubild. Das animierte ist mit den Skripten in `assets/preview` im Spiel gefilmt. Texte und Bildschirmfotos für die Workshop-Seite liegen in `workshop`.
 
 ## Übersetzungen
 

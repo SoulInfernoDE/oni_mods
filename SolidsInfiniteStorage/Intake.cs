@@ -82,7 +82,10 @@ namespace SolidsInfiniteStorage
 
             if (pickupable.cachedCell != cell)
             {
-                item.transform.SetPosition(Grid.CellToPosCCC(cell, Grid.SceneLayer.Move));
+                // Whoever takes something aims at the item itself, so it lies where deliveries go in.
+                Vector3 hatch = Grid.CellToPosCBC(cell, Grid.SceneLayer.Move);
+                hatch.y += InfiniteBuilding.HatchHeight;
+                item.transform.SetPosition(hatch);
                 pickupable.UpdateCachedCell(cell);
             }
         }

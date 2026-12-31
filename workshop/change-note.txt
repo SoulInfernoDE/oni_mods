@@ -1,8 +1,16 @@
-Version 1.4.0
+Version 1.4.1
 
-- Critter eggs now rest in the Infinite Storage and in a transport container. They lose no viability and do not hatch there. As soon as you take them out, they simply keep incubating. This also applies to eggs you have already stored.
-- Easier names: the mod is now called "Infinite Storage & Food Chamber", and the "Infinite Storage Basin" is simply the "Infinite Storage". Storages in your saves take over the new name, unless you have renamed them yourself. Their contents and settings stay the same.
+- The hatch now opens as soon as a Duplicant, robot or Auto-Sweeper starts and closes when they are done. Before, it only moved after everything was over, and it stayed shut when a whole pile of food was taken out.
+- Things now go in and come out at the opening of the hatch. Before, everybody aimed too low, and lower for taking than for bringing.
+- You can see what happens: goods fall in when they are brought and fly out when they are taken.
+- Solids and bottles in the same storage can now both be seen. Before, the bottles hid the pile.
+
+Your storages, their contents and their settings stay as they are.
 
 Deutsch:
-- Eier ruhen jetzt im Unendlichen Lager und im Transportgefäß. Sie verlieren dort keine Lebensfähigkeit und schlüpfen nicht. Sobald du sie herausnimmst, brüten sie ganz normal weiter. Das gilt auch für bereits eingelagerte Eier.
-- Verständlichere Namen: Der Mod heißt jetzt „Infinite Storage & Food Chamber“ (Unendliches Lager & Kühlkammer), und das „Unendliche Lagerbecken“ heißt einfach „Unendliches Lager“. Lager in deinen Spielständen übernehmen den neuen Namen, außer du hast sie selbst umbenannt. Inhalt und Einstellungen bleiben gleich.
+- Die Klappe öffnet sich jetzt, sobald ein Duplikant, Roboter oder Auto-Sweeper beginnt, und schließt sich, wenn er fertig ist. Bisher bewegte sie sich erst, wenn alles vorbei war, und blieb zu, wenn ein ganzer Stapel Nahrung geholt wurde.
+- Alles geht jetzt an der Öffnung der Klappe hinein und hinaus. Bisher zielten alle zu tief, beim Holen noch tiefer als beim Bringen.
+- Man sieht, was geschieht: Waren fallen beim Bringen hinein und fliegen beim Holen heraus.
+- Liegen Feststoffe und Flaschen im selben Lager, ist jetzt beides zu sehen. Bisher verdeckten die Flaschen den Haufen.
+
+Deine Lager, ihr Inhalt und ihre Einstellungen bleiben, wie sie sind.

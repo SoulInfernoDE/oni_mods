@@ -36,6 +36,7 @@ The log helps when something goes wrong:
 | 23 | **Copy settings:** Infinite Storage with solids and bottles to a regular bin, regular bin to a food chamber | The bin takes over the solids only; the chamber cannot be chosen as a target and keeps its food |
 | 24 | **Moving:** pack a filled storage, demolish it, build another one elsewhere and fetch the container; save and load in between | One container holds everything, nobody uses its contents, and after unpacking mass, temperature and freshness are unchanged |
 | 25 | **Eggs:** store an egg in an Infinite Storage and one in a regular bin for some cycles, then take both out | Only the one in the regular bin loses viability; the other shows "Resting" and incubates again once it is out |
+| 26 | **Hatch:** let Duplicants and an Auto-Sweeper bring and take a part and the whole of a pile, for both buildings; cancel an errand halfway | Everybody aims at the opening of the hatch; it is open while they work, goods fall in or fly out, and it closes afterwards |
 
 With 9 and 12, also look for `FindNextChore found an entry` in the log. The author of another mod with very large bins reports this error in connection with Auto-Sweepers.
 

@@ -143,8 +143,8 @@ def basin_deep(time):
     return soft_end("deep", surface(waves(-84, DEEP, time)), "#236b8c", -58, time)
 
 
-def bottles():
-    """Two bottles and a gas canister, in front of the rocks if there are any."""
+def bottles(place=lambda x, drawing: drawing):
+    """Two bottles and a gas canister. place: puts the one at x somewhere else."""
     def bottle(x, colour, light):
         body = f"M{x - 8} -74V-64Q{x - 21} -58 {x - 21} -44V-26Q{x - 21} -19 {x - 14} -19H{x + 14}Q{x + 21} -19 {x + 21} -26V-44Q{x + 21} -58 {x + 8} -64V-74Z"
         s = path(body, "#d5e8ec", 5) + plain(f"M{x - 18} -46H{x + 18}V-27Q{x + 18} -22 {x + 13} -22H{x - 13}Q{x - 18} -22 {x - 18} -27Z", colour)
@@ -152,7 +152,13 @@ def bottles():
 
     canister = path("M-15 -66Q-15 -82 0 -82T15 -66V-19H-15Z", "#d9b44c", 5) + plain("M-10 -64Q-10 -76 -2 -77V-24H-10Z", "#f3dc92")
     canister += path("M-5 -92H5V-82H-5Z", METAL_DARK, 4) + stroke("M-13 -48H13M-13 -36H13", LINE, 4)
-    return bottle(-56, "#3f9fd0", "#bfe6f5") + canister + bottle(56, "#8fae4a", "#dbe8b0")
+    return place(-56, bottle(-56, "#3f9fd0", "#bfe6f5")) + place(0, canister) + place(56, bottle(56, "#8fae4a", "#dbe8b0"))
+
+
+def bottles_in_rocks():
+    """The same stuck in the pile, so that both can be seen. Any higher, the water surface would cover them."""
+    way = {-56: (4, -28, -10), 0: (22, -18, 6), 56: (0, -26, 12)}  # x, y, turn
+    return bottles(lambda x, drawing: f'<g transform="translate({way[x][0]} {way[x][1]}) rotate({way[x][2]} {x} -19)">{drawing}</g>')
 
 
 def basin_tint():
@@ -241,7 +247,7 @@ def drop():
 
 # ---------- buildings ----------
 
-BEHIND_GOODS = ("deep",)
+BEHIND_GOODS = ("deep", "bottles_in_goods")
 
 
 class Building:
@@ -321,7 +327,7 @@ class Building:
         items += [("flap_left", (c, -s, s, c, -80, y), 1.0), ("flap_right", (c, s, -s, c, 80, y), 1.0)]
         still = (1, 0, 0, 1, 0, 0)
         items += [(name, still, 1.0) for name in ("cap_left", "cap_right", "glass", "body")]
-        return items + [("drop", (1, 0, 0, 1, dx, dy), 1.0) for dx, dy in drops]
+        return items + [("drop", (1, 0, 0, 1, dx, dy), a) for dx, dy, a in drops]
 
     def inside_frames(self):
         """What moves behind the glass all the time. The game plays it as a second animation behind the building."""
@@ -340,27 +346,56 @@ class Building:
             front = [p for p in pictures if p[0][0] not in BEHIND_GOODS]
             behind = [p for p in pictures if p[0][0] in BEHIND_GOODS]
             items += front[::-1] + [(symbol, still, 1.0) for symbol, _ in self.rest[::-1]]
-            frames.append(items + [(symbol, still, 1.0) for symbol, _ in self.extra] + [("goods", still, 1.0)] + behind[::-1] + [("back", still, 1.0)])
+            further = [(symbol, still, 1.0) for symbol, _ in self.extra]
+            items += [e for e in further if e[0] not in BEHIND_GOODS] + [("goods", still, 1.0)] + [e for e in further if e[0] in BEHIND_GOODS]
+            frames.append(items + behind[::-1] + [("back", still, 1.0)])
+        return frames
+
+    OPEN = 1.25  # angle of the open hatch
+
+    def opening(self):
+        return [self.frame(self.OPEN * i / 8) for i in range(8)]
+
+    def closing(self):
+        return [self.frame(self.OPEN * (9 - i) / 10) for i in range(10)]
+
+    def passing(self, out):
+        """The hatch stays open while things fall in or fly out. Played over and over as long as somebody works."""
+        frames, length = [], 15
+        for i in range(length):
+            t = min(1, i / 11)
+            y = self.lid - 215 + 100 * (1 - t if out else t)
+            seen = min(1, (11 - i if out else i + 1) / 3)  # fades at the upper end
+            drops = [(0, y, seen)] if i < 11 else []
+            puffs = []
+            for x, start in ((-52, 0), (38, 0.35), (-8, 0.6)):
+                p = i / length - start
+                if p > 0:
+                    puffs.append((x + 5 * math.sin(p * 7 + x), -52 - 90 * p, 0.6 + 0.5 * p, min(1, p * 6) * min(1, (1 - start - p) * 5)))
+            frames.append(self.frame(self.OPEN, drops, puffs))
         return frames
 
     def working(self):
+        """Opens and closes once, for goods that nobody carries."""
         frames = []
         for i in range(45):
             opening = min(1.0, i / 8, max(0.0, (44 - i) / 10))
-            drops = [(0, self.lid - 215 + (i - 8) * 9)] if 8 <= i < 20 else []
+            drops = [(0, self.lid - 215 + (i - 8) * 9, 1.0)] if 8 <= i < 20 else []
             puffs = []
             for n, (x, start) in enumerate(((-52, 16), (-8, 20), (38, 18), (62, 24), (-28, 27))):
                 t = (i - start) / 17
                 if 0 <= t < 1:
                     rise = 78 if self.height == 2 else 170
                     puffs.append((x + 5 * math.sin(t * 7 + n), -52 - rise * t, 0.6 + 0.6 * t, 1 - t * t))
-            frames.append(self.frame(opening * 1.25, drops, puffs))
+            frames.append(self.frame(opening * self.OPEN, drops, puffs))
         return frames
 
     def anims(self):
         still = (1, 0, 0, 1, 0, 0)
         return {
-            "off": [self.frame()], "on": [self.frame()], "working": self.working(), "inside": self.inside_frames(),
+            "off": [self.frame()], "on": [self.frame()], "working": self.working(),
+            "working_pre": self.opening(), "working_in": self.passing(False), "working_out": self.passing(True), "working_pst": self.closing(),
+            "inside": self.inside_frames(),
             "ui": [[("ui", still, 1.0)]],
             "place": [[("cap_left_place", still, 1.0), ("cap_right_place", still, 1.0), ("place", still, 1.0)]],
             "meter": [[("meter_level", (1, 0, 0, max(0.02, i / 10), 0, 0), 1.0)] for i in range(11)],
@@ -500,8 +535,8 @@ def preview(buildings, folder):
         return compose(b, b.inside_frames()[i % b.loop], hide) + compose(b, frame or b.frame(), hide)
 
     basin, chamber = buildings
-    layout = [(basin, 0, ("goods", "bottles")), (basin, 260, ("bottles",)), (chamber, 520, ("goods",)), (chamber, 780, ()),
-              (basin, 1080, ("cap_right", "bottles")), (basin, 1280, ("cap_left", "cap_right", "goods")), (chamber, 1480, ("cap_right",)),
+    layout = [(basin, 0, ("goods", "bottles", "bottles_in_goods")), (basin, 260, ("bottles",)), (chamber, 520, ("goods",)), (chamber, 780, ()),
+              (basin, 1080, ("cap_right", "bottles", "bottles_in_goods")), (basin, 1280, ("cap_left", "cap_right", "goods", "bottles_in_goods")), (chamber, 1480, ("cap_right",)),
               (chamber, 1680, ("cap_left", "goods"))]
     body = "".join(f'<g transform="translate({x} 0)">{draw(b, 0, hide)}</g>' for b, x, hide in layout)
     sky = '<rect x="-150" y="-650" width="1980" height="650" fill="#8fa3a0"/><rect x="-150" y="0" width="1980" height="50" fill="#5b4a3a"/>'
@@ -509,7 +544,7 @@ def preview(buildings, folder):
     body = ""
     for row, b in enumerate(buildings):
         for column, i in enumerate((0, 6, 12, 18, 24, 32, 40)):
-            body += f'<g transform="translate({column * 250} {row * 700})">{draw(b, i * 4, ("bottles",), b.working()[i])}</g>'
+            body += f'<g transform="translate({column * 250} {row * 700})">{draw(b, i * 4, ("bottles", "bottles_in_goods"), b.working()[i])}</g>'
     render(svg(1440, 1120, "-150 -650 1800 1400", body, '<rect x="-150" y="-650" width="1800" height="1400" fill="#8fa3a0"/>'),
            folder / "working.png")
 
@@ -544,7 +579,7 @@ def logo():
 def both(bubble="", fog=""):
     basin = Building("solids_infinite_basin", 2, basin_back(), rocks(), basin_glass(), "#c8773a", "#eaa869", bubble,
                      moving=[("deep", -98, -42, 45, SCALE, basin_deep), ("surface", -162, -106, 90, SCALE, basin_surface)],
-                     rest=[("tint", basin_tint())], loop=180, extra=[("bottles", bottles())],
+                     rest=[("tint", basin_tint())], loop=180, extra=[("bottles", bottles()), ("bottles_in_goods", bottles_in_rocks())],
                      rising=((-60, 0.0, 0.45, (-44, -136), 0.55), (-14, 0.3, 0.5, (-70, -137), 0.42), (30, 0.55, 0.4, (-50, -136), 0.62),
                              (66, 0.15, 0.5, (-66, -137), 0.42), (8, 0.8, 0.45, (-40, -136), 0.5)))
     chamber = Building("solids_infinite_food", 3, chamber_back(), food(), chamber_glass(), "#4f8fa8", "#9ccbdc", fog,

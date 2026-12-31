@@ -12,6 +12,7 @@ namespace SolidsInfiniteStorage
     {
         private static readonly KAnimHashedString Goods = new KAnimHashedString("goods");
         private static readonly KAnimHashedString Bottles = new KAnimHashedString("bottles");
+        private static readonly KAnimHashedString BottlesInGoods = new KAnimHashedString("bottles_in_goods");
 
         private KBatchedAnimController inside;
 
@@ -69,7 +70,9 @@ namespace SolidsInfiniteStorage
             }
 
             inside.SetSymbolVisiblity(Goods, solids);
-            inside.SetSymbolVisiblity(Bottles, bottles);
+            // Together with solids they stick out of the pile, in front of it they would hide it.
+            inside.SetSymbolVisiblity(Bottles, bottles && !solids);
+            inside.SetSymbolVisiblity(BottlesInGoods, bottles && solids);
         }
     }
 }

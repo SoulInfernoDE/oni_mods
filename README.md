@@ -1,6 +1,6 @@
 <h1 align="center">Infinite Storage &amp; Food Chamber</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: an infinity sign above a basin with rocks and a cold chamber with food"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="assets/logo.svg" width="128" alt="Logo: an infinity sign above a basin with rocks and a cold chamber with food"></a></p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
@@ -22,7 +22,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 - Each building works on its own. Placed side by side, they join into one block, in any order and number. Each one keeps its own contents, filters and limit.
 - Each holds 1,000,000 t (1,000,000,000 kg), costs 400 kg of refined metal and needs no power. The liquid and the carbon dioxide are part of the building.
-- Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake opens when something is brought or taken. The goods behind the glass only show while something is stored.
+- Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake stays open while something is brought or taken. The goods behind the glass only show while something is stored.
 - The liquid and the carbon dioxide move all the time, and the surface runs on through joined storages.
 - **Bottles and canisters** are listed under *Non-Standard* in the filter. *All Standard* does not select them, and they are never selected on their own. Duplicants only bring existing bottles and never fill new ones at a pump for it. Nothing evaporates, freezes or leaks. As with the game's own storages, Auto-Sweepers do not carry bottles.
 - **Eggs** rest in the Infinite Storage and in a transport container, as if buried: they lose no viability and do not hatch. As soon as you take them out, they simply keep incubating. In the game's own storages they die within ten cycles.
@@ -103,7 +103,7 @@ Both buildings are drawn by `assets/kanim/build_kanim.py`, which also writes the
 python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
 ```
 
-`assets/kanim/build_preview.py` draws the preview image for the Steam Workshop from the same parts. The texts and screenshots for the Workshop page are in `workshop`.
+`assets/kanim/build_preview.py` draws a still preview image from the same parts. The animated one is filmed in the game with the scripts in `assets/preview`. The texts and screenshots for the Workshop page are in `workshop`.
 
 ## Translations
 

@@ -15,6 +15,14 @@ namespace SolidsInfiniteStorage
         /// </summary>
         internal const float CapacityKg = 1e9f;
 
+        /// <summary>
+        /// The opening of the hatch, in tiles above the lower edge of the top tile. Things go in and come out here.
+        /// </summary>
+        internal const float HatchHeight = 0.75f;
+
+        // Where the game aims at a storage without an offset, see Workable.GetTargetPoint.
+        private const float DefaultAimHeight = 0.65f;
+
         internal static readonly Tag Basin = new Tag(InfiniteStorageConfig.ID);
         internal static readonly Tag FoodChamber = new Tag(InfiniteFoodStorageConfig.ID);
 
@@ -82,8 +90,8 @@ namespace SolidsInfiniteStorage
             storage.showCapacityStatusItem = true;
             storage.showCapacityAsMainStatus = true;
             storage.SetDefaultStoredItemModifiers(protection);
-            // Duplicants aim at the intake instead of the bottom tile.
-            storage.gunTargetOffset = new Vector2(0f, height - 1);
+            // Duplicants aim at the open hatch instead of the bottom tile. See Intake for the way out.
+            storage.gunTargetOffset = new Vector2(0f, height - 1 + HatchHeight - DefaultAimHeight);
 
             go.AddOrGet<TreeFilterable>();
             // Same group as the regular bins, so settings can be copied between them.
@@ -94,6 +102,7 @@ namespace SolidsInfiniteStorage
 
             go.AddOrGet<Interior>();
             go.AddOrGet<Intake>();
+            go.AddOrGet<Hatch>();
             go.AddOrGet<PackContents>();
             go.AddOrGet<FetchContainer>();
             go.AddOrGet<AnimTileable>().tags = openTowards;

@@ -1,3 +1,6 @@
-# Usage: make_gif.sh <size> <step> <colours> <fps> <lossy> <tolerance>; the draft used: 480 3 224 10 60 12
+# Usage: make_gif.sh <size> <colours> <lossy> <tolerance> <step> <fps>; the published film used: 480 180 66 12 2 10
 # Needs ffmpeg, gifsicle, python3 with numpy and Pillow, and infinity.svg rendered to inf.png (rsvg-convert).
-D=o$1_$2; python3 cut.py $1 $2 $D inf.png $6 >/dev/null; ffmpeg -v error -y -framerate $4 -i $D/%03d.png -vf "split[a][b];[a]palettegen=max_colors=$3:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 t$1_$2.gif; gifsicle -O3 --lossy=$5 -o r_$1_$2_$3_$5.gif t$1_$2.gif 2>/dev/null; echo "size $1 step $2 colours $3 fps $4 lossy $5 tol $6: $(ls $D | wc -l) pictures, raw $(stat -c %s t$1_$2.gif), final $(stat -c %s r_$1_$2_$3_$5.gif)"
+# 4, 288 and 28: first picture, length and beginning of the loop; the ranges are pictures without the Duplicant.
+python3 cut.py "$1" 4 288 "$5" pictures inf.png "$4" 0-8,128-142,262-291 28
+ffmpeg -v error -y -framerate "$6" -i pictures/%03d.png -vf "split[a][b];[a]palettegen=max_colors=$2:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 raw.gif
+gifsicle -O3 --lossy="$3" -o preview.gif raw.gif
