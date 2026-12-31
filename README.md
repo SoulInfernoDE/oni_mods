@@ -39,7 +39,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 ## Requirements
 
-- Oxygen Not Included, build 763796 (November 2026) or newer
+- Oxygen Not Included, build 766861 or newer
 - To build it yourself: [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer and an installed copy of the game
 
 ## Build
