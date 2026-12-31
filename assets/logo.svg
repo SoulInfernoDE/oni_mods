@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="oni_mods">
+  <!-- tiled wall, as in the logos of the mods -->
+  <rect x="4" y="4" width="248" height="248" rx="46" fill="#cfc4ad"/>
+  <path d="M8 88H248M8 170H248M88 8V248M170 8V248" fill="none" stroke="#b3a78e" stroke-width="3"/>
+  <rect x="4" y="4" width="248" height="248" rx="46" fill="none" stroke="#231f20" stroke-width="8"/>
+  <!-- puzzle piece: a mod -->
+  <g transform="translate(-14 16)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M52 84H94C100 84 102 79 98 73A21 21 0 1 1 126 73C122 79 124 84 130 84H172V126C172 132 177 134 183 130A21 21 0 1 1 183 158C177 154 172 156 172 162V204H130C124 204 121 199 124 194A17 17 0 1 0 100 194C103 199 100 204 94 204H52V162C52 156 57 153 62 156A17 17 0 1 0 62 132C57 135 52 132 52 126Z" fill="#c8773a" stroke="#231f20" stroke-width="10"/>
+    <path d="M62 116V94H90M104 52Q108 47 115 47" fill="none" stroke="#eaa869" stroke-width="7"/>
+    <path d="M162 172V194H142" fill="none" stroke="#9a5626" stroke-width="7"/>
+  </g>
+  <!-- rising oxygen -->
+  <g fill="#4f8fa8" stroke="#231f20" stroke-width="8">
+    <circle cx="184" cy="72" r="28"/>
+    <circle cx="222" cy="112" r="13" stroke-width="7"/>
+    <circle cx="219" cy="38" r="10" stroke-width="6"/>
+  </g>
+  <path d="M169 68Q171 57 182 55M216 109Q217 105 221 104" fill="none" stroke="#c4edf6" stroke-width="6" stroke-linecap="round"/>
+</svg>
