@@ -537,7 +537,7 @@ def logo():
     frame = '<rect x="4" y="4" width="248" height="248" rx="46"'
     backdrop = (f'{frame} fill="#cfc4ad"/>' + stroke("M8 88H248M8 170H248M88 8V248M170 8V248", "#b3a78e", 3)
                 + f'{frame} fill="none" stroke="{LINE}" stroke-width="8"/>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Infinite Storage: Solids &amp; Food">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Infinite Storage &amp; Food Chamber">'
             f'{backdrop}<g transform="translate(128 234) scale(1.02)">{s}</g></svg>\n')
 
 

@@ -1,18 +1,18 @@
-<h1 align="center">Infinite Storage: Solids &amp; Food</h1>
+<h1 align="center">Infinite Storage &amp; Food Chamber</h1>
 
 <p align="center"><img src="assets/logo.svg" width="128" alt="Logo: ein Unendlichzeichen über einem Becken mit Gestein und einer Kühlkammer mit Nahrung"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
-Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
+**Unendliches Lager & Kühlkammer:** ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
 
 > **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, native Linux-Fassung und Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
-<p align="center"><img src="assets/buildings.png" width="720" alt="Becken und Kühlkammer, jeweils leer und gefüllt, sowie zwei Becken mit zwei Kühlkammern verbunden"></p>
+<p align="center"><img src="assets/buildings.png" width="720" alt="Unendliches Lager und Kühlkammer, jeweils leer und gefüllt, sowie zwei Lager mit zwei Kühlkammern verbunden"></p>
 
 ## Was der Mod macht
 
-| | Unendliches Lagerbecken | Unendliche Kühlkammer |
+| | Unendliches Lager | Unendliche Kühlkammer |
 | --- | --- | --- |
 | Lagert | alles, was der normale Lagerbehälter nimmt, dazu Flaschen mit Flüssigkeit und Gaskanister | alles, was der Kühlschrank nimmt |
 | Schutz | in der Flüssigkeit gast und schmilzt nichts | im kalten Kohlendioxid verdirbt nichts |
@@ -25,6 +25,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 - Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme öffnet sich, wenn etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
 - Flüssigkeit und Kohlendioxid bewegen sich ständig, und die Oberfläche läuft durch verbundene Lager hindurch.
 - **Flaschen und Kanister** stehen im Filter unten in der Gruppe der besonderen Waren (englisch „Non-Standard“). Der oberste Haken für alle Standardwaren wählt sie nicht mit, und sie werden nie von selbst ausgewählt. Duplikanten bringen nur vorhandene Flaschen und füllen dafür keine neuen an der Pumpe ab. Nichts verdampft, gefriert oder läuft aus. Wie bei den Lagern des Spiels tragen Auto-Sweeper keine Flaschen.
+- **Eier** ruhen im Unendlichen Lager und im Transportgefäß, als wären sie verschüttet: Sie verlieren keine Lebensfähigkeit und schlüpfen nicht. Herausgenommen machen sie dort weiter, wo sie stehen geblieben sind. In den Lagern des Spiels sterben sie innerhalb von zehn Zyklen ab.
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
@@ -40,7 +41,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 3. Ein anderes Lager derselben Art bauen oder auswählen und auf **Gefäß holen** klicken. Duplikanten bringen das Gefäß, und es wird sofort ausgepackt.
 
 - Bis dahin kann niemand etwas daraus entnehmen, essen oder verbauen. Der Inhalt bleibt geschützt wie im Lager.
-- Ein Gefäß wiegt immer 100 kg, egal wie viel darin ist. Für Becken und Kühlkammern gibt es je eine eigene Sorte.
+- Ein Gefäß wiegt immer 100 kg, egal wie viel darin ist. Für Unendliche Lager und Kühlkammern gibt es je eine eigene Sorte.
 - Es wandert nicht von selbst: Ohne Auftrag bleibt es liegen, wo es ist oder wohin du es verlegen lässt.
 - Beim Auspacken werden die Waren im Filter des neuen Lagers ausgewählt. Passen sie nicht hinein, bleibt das Gefäß zu.
 - Duplikanten tragen es, Auto-Sweeper nicht.
@@ -49,7 +50,7 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 
 - **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Flaschen und Kanister bleiben verschlossen. Im Test stockte das Spiel bei 65.000 t etwa eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Bei einem komplett vollen Lager (1.000.000 t in 10.000 Haufen) stockte es etwa zwei Sekunden. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
-- **Einstellungen kopieren** geht zwischen Becken und normalen Behältern sowie zwischen Kühlkammern. Ein normaler Behälter übernimmt dabei keine Flaschen. Es ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
+- **Einstellungen kopieren** geht zwischen Unendlichen Lagern und normalen Behältern sowie zwischen Kühlkammern. Ein normaler Behälter übernimmt dabei keine Flaschen. Es ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
 - **Mod entfernen:** Diese Lager vorher leeren und abreißen und alle Transportgefäße auspacken. Ohne den Mod verschwinden Gebäude und Gefäße samt Inhalt. Wird in diesem Zustand gespeichert, bleiben sie verloren, auch wenn der Mod später wieder eingeschaltet wird.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 
@@ -86,9 +87,13 @@ Oder den Ordner `dist/SolidsInfiniteStorage` selbst hierhin kopieren:
 | Windows | `%USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\Dev\` |
 | Linux | `~/.config/unity3d/Klei/Oxygen Not Included/mods/Dev/` |
 
-Fehlt der Ordner `Dev`, einfach anlegen. Danach das Spiel starten, **Infinite Storage: Solids &amp; Food** unter **Mods** einschalten und das Spiel neu starten.
+Fehlt der Ordner `Dev`, einfach anlegen. Danach das Spiel starten, **Infinite Storage &amp; Food Chamber** unter **Mods** einschalten und das Spiel neu starten.
 
 Anschließend die [Prüfliste](docs/TESTING.de.md) durchgehen.
+
+## Woher die Idee kommt
+
+Unendliche Lager sind nicht neu: Spieler bauen sie schon lange aus den Mitteln des Spiels, mit etwas Flüssigkeit oder kaltem Gas um die Waren. [Ethan Plays](https://www.youtube.com/@ethanplays-lag) zeigt das auf YouTube, zum Beispiel in [Infinite Solid, Liquid, Gas Storage](https://www.youtube.com/watch?v=jzGKBcs20PQ) und [Infinite Food Storage](https://www.youtube.com/watch?v=M-wGsI1-mFg) (beide auf Englisch). Dieser Mod macht aus der Idee zwei fertige Gebäude. Er steht in keiner Verbindung zu dem Kanal.
 
 ## Grafik
 

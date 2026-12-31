@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage: Solids & Food 1.3.0\n"
+"Project-Id-Version: Infinite Storage & Food Chamber 1.4.0\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -14,8 +14,8 @@ msgstr ""
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.NAME"
-msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage Basin</link>"
-msgstr "<link=\"SOLIDSINFINITESTORAGE\">Bassin de stockage infini</link>"
+msgid "<link=\"SOLIDSINFINITESTORAGE\">Infinite Storage</link>"
+msgstr "<link=\"SOLIDSINFINITESTORAGE\">Stockage infini</link>"
 
 #. SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC
 msgctxt "SolidsInfiniteStorage.STRINGS.BUILDINGS.PREFABS.SOLIDSINFINITESTORAGE.DESC"
@@ -74,13 +74,13 @@ msgstr "Conteneur de transport"
 #. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC
 msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC"
 msgid ""
-"Holds the entire contents of an infinite storage basin. Nobody asks how.\n"
+"Holds the entire contents of an infinite storage. Nobody asks how.\n"
 "\n"
-"Nothing in it can be used until it has been unpacked in an infinite storage basin."
+"Nothing in it can be used until it has been unpacked in an infinite storage."
 msgstr ""
-"Contient tout le contenu d'un bassin de stockage infini. Personne ne demande comment.\n"
+"Contient tout le contenu d'un stockage infini. Personne ne demande comment.\n"
 "\n"
-"Rien de ce qu'il contient n'est utilisable avant d'être déballé dans un bassin de stockage infini."
+"Rien de ce qu'il contient n'est utilisable avant d'être déballé dans un stockage infini."
 
 #. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME
 msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME"
@@ -143,3 +143,13 @@ msgstr "Annuler le transport"
 msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP"
 msgid "The transport container stays where it is."
 msgstr "Le conteneur de transport reste où il est."
+
+#. SolidsInfiniteStorage.STRINGS.CREATURES.MODIFIERS.SOLIDSINFINITESTORAGE.RESTING
+msgctxt "SolidsInfiniteStorage.STRINGS.CREATURES.MODIFIERS.SOLIDSINFINITESTORAGE.RESTING"
+msgid "Resting"
+msgstr "Au repos"
+
+#. SolidsInfiniteStorage.STRINGS.CREATURES.MODIFIERS.SOLIDSINFINITESTORAGE.RESTING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.CREATURES.MODIFIERS.SOLIDSINFINITESTORAGE.RESTING_TOOLTIP"
+msgid "This egg rests in an infinite storage. It loses no viability and does not hatch until it is taken out."
+msgstr "Cet œuf repose dans un stockage infini. Il ne perd pas de viabilité et n'éclôt pas tant qu'il n'en est pas sorti."

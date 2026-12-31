@@ -13,7 +13,7 @@ namespace SolidsInfiniteStorage
             {
                 public static LocString NAME = "Transport Container";
 
-                public static LocString DESC = "Holds the entire contents of an infinite storage basin. Nobody asks how.\n\nNothing in it can be used until it has been unpacked in an infinite storage basin.";
+                public static LocString DESC = "Holds the entire contents of an infinite storage. Nobody asks how.\n\nNothing in it can be used until it has been unpacked in an infinite storage.";
             }
 
             public static class SOLIDSINFINITESTORAGEFOODCONTAINER
@@ -21,6 +21,19 @@ namespace SolidsInfiniteStorage
                 public static LocString NAME = "Food Transport Container";
 
                 public static LocString DESC = "Holds the entire contents of an infinite food chamber, still chilled.\n\nNothing in it can be used until it has been unpacked in an infinite food chamber.";
+            }
+        }
+
+        public static class CREATURES
+        {
+            public static class MODIFIERS
+            {
+                public static class SOLIDSINFINITESTORAGE
+                {
+                    public static LocString RESTING = "Resting";
+
+                    public static LocString RESTING_TOOLTIP = "This egg rests in an infinite storage. It loses no viability and does not hatch until it is taken out.";
+                }
             }
         }
 
@@ -55,7 +68,7 @@ namespace SolidsInfiniteStorage
             {
                 public static class SOLIDSINFINITESTORAGE
                 {
-                    public static LocString NAME = global::STRINGS.UI.FormatAsLink("Infinite Storage Basin", InfiniteStorageConfig.ID);
+                    public static LocString NAME = global::STRINGS.UI.FormatAsLink("Infinite Storage", InfiniteStorageConfig.ID);
 
                     public static LocString DESC = "There is always room for one more boulder. Nobody has ever found the bottom.";
 

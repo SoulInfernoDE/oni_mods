@@ -1,4 +1,4 @@
-<h1 align="center">Infinite Storage: Solids &amp; Food</h1>
+<h1 align="center">Infinite Storage &amp; Food Chamber</h1>
 
 <p align="center"><img src="assets/logo.svg" width="128" alt="Logo: an infinity sign above a basin with rocks and a cold chamber with food"></p>
 
@@ -8,11 +8,11 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 > **Status:** passed automated tests in the running game (build 766861, native Linux version and Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
-<p align="center"><img src="assets/buildings.png" width="720" alt="Basin and food chamber, each empty and filled, and two basins joined with two chambers"></p>
+<p align="center"><img src="assets/buildings.png" width="720" alt="Infinite Storage and food chamber, each empty and filled, and two of them joined with two chambers"></p>
 
 ## What it does
 
-| | Infinite Storage Basin | Infinite Food Chamber |
+| | Infinite Storage | Infinite Food Chamber |
 | --- | --- | --- |
 | Stores | everything the regular Storage Bin takes, plus bottled liquids and gases | everything the Refrigerator takes |
 | Protection | nothing gives off gas or melts in the liquid | nothing spoils in the cold carbon dioxide |
@@ -25,6 +25,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake opens when something is brought or taken. The goods behind the glass only show while something is stored.
 - The liquid and the carbon dioxide move all the time, and the surface runs on through joined storages.
 - **Bottles and canisters** are listed under *Non-Standard* in the filter. *All Standard* does not select them, and they are never selected on their own. Duplicants only bring existing bottles and never fill new ones at a pump for it. Nothing evaporates, freezes or leaks. As with the game's own storages, Auto-Sweepers do not carry bottles.
+- **Eggs** rest in the Infinite Storage and in a transport container, as if buried: they lose no viability and do not hatch, and go on where they stopped once taken out. In the game's own storages they die within ten cycles.
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.
@@ -40,7 +41,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 3. Build or select another storage of the same kind and click **Fetch Container**. Duplicants bring the container, and it is unpacked right away.
 
 - Until then, nobody can take, eat or build with what is inside. It stays protected as in the storage.
-- A container always weighs 100 kg, however much it holds. Basins and food chambers have their own kind.
+- A container always weighs 100 kg, however much it holds. Infinite Storages and food chambers have their own kind.
 - It does not move on its own: without an order it stays where it is, or where you have it relocated to.
 - Unpacking selects the goods in the filter of the new storage. It does not start if they do not fit.
 - Duplicants carry it, Auto-Sweepers do not.
@@ -49,7 +50,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 - **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. Bottles and canisters stay closed. In tests the game paused for about a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. With a completely full storage (1,000,000 t in 10,000 piles) it paused for about two seconds. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
-- **Copy Settings** works between basins and regular bins, and between food chambers. A regular bin does not take over bottles. It never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
+- **Copy Settings** works between Infinite Storages and regular bins, and between food chambers. A regular bin does not take over bottles. It never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
 - **Removing the mod:** empty and demolish these storages first and unpack all transport containers. Without the mod, buildings and containers disappear together with everything in them. Once you save in that state, they stay lost, even if you enable the mod again.
 - **Changing the language** takes effect after restarting the game.
 
@@ -86,9 +87,13 @@ Or copy the folder `dist/SolidsInfiniteStorage` yourself to:
 | Windows | `%USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\Dev\` |
 | Linux | `~/.config/unity3d/Klei/Oxygen Not Included/mods/Dev/` |
 
-Create the `Dev` folder if it does not exist. Then start the game, enable **Infinite Storage: Solids &amp; Food** under **Mods** and restart the game.
+Create the `Dev` folder if it does not exist. Then start the game, enable **Infinite Storage &amp; Food Chamber** under **Mods** and restart the game.
 
 Then go through the [test checklist](docs/TESTING.md).
+
+## Where the idea comes from
+
+Infinite storage is not new: players have long been building it from the game's own parts, with a drop of liquid or a cold gas around the goods. [Ethan Plays](https://www.youtube.com/@ethanplays-lag) shows this on YouTube, for example in [Infinite solid, liquid, gas storage](https://www.youtube.com/watch?v=jzGKBcs20PQ) and [Infinite food storage](https://www.youtube.com/watch?v=M-wGsI1-mFg). This mod turns that idea into two finished buildings. It is not affiliated with the channel.
 
 ## Graphics
 

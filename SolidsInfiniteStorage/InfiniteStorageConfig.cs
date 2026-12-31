@@ -27,6 +27,7 @@ namespace SolidsInfiniteStorage
             InfiniteBuilding.AddStorage(go, Height, Bottles.AddTo(STORAGEFILTERS.STORAGE_LOCKERS_STANDARD), Storage.StandardInsulatedStorage,
                 InfiniteBuilding.Basin, InfiniteBuilding.FoodChamber);
             go.AddOrGet<Bottles>();
+            go.AddOrGet<FormerName>();
         }
 
         public override void DoPostConfigureComplete(GameObject go)

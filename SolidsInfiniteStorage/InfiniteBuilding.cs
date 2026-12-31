@@ -33,6 +33,12 @@ namespace SolidsInfiniteStorage
             return prefab == Basin || prefab == FoodChamber;
         }
 
+        /// <summary>One of the two storages or a transport container.</summary>
+        internal static bool Protects(Storage storage)
+        {
+            return Is(storage) || storage.TryGetComponent(out TransportContainer _);
+        }
+
         internal static BuildingDef CreateDef(string id, int height, string anim)
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(

@@ -1,6 +1,8 @@
-Version 1.3.0
+Version 1.4.0
 
-- Move a storage with everything in it: "Pack Contents" puts it all into one transport container, "Fetch Container" on another storage of the same kind brings and unpacks it.
+- Critter eggs now rest in the Infinite Storage and in a transport container. They lose no viability and do not hatch there, and go on where they stopped once taken out. This also applies to eggs you have already stored.
+- Easier names: the mod is now called "Infinite Storage & Food Chamber", and the "Infinite Storage Basin" is simply the "Infinite Storage". Storages in your saves take over the new name, unless you have renamed them yourself. Their contents and settings stay the same.
 
 Deutsch:
-- Ein Lager mit seinem ganzen Inhalt umziehen: „Inhalt verpacken“ steckt alles in ein einziges Transportgefäß, „Gefäß holen“ bei einem anderen Lager derselben Art bringt es dorthin und packt es aus.
+- Eier ruhen jetzt im Unendlichen Lager und im Transportgefäß. Sie verlieren dort keine Lebensfähigkeit und schlüpfen nicht. Herausgenommen machen sie dort weiter, wo sie stehen geblieben sind. Das gilt auch für bereits eingelagerte Eier.
+- Verständlichere Namen: Der Mod heißt jetzt „Infinite Storage & Food Chamber“ (Unendliches Lager & Kühlkammer), und das „Unendliche Lagerbecken“ heißt einfach „Unendliches Lager“. Lager in deinen Spielständen übernehmen den neuen Namen, außer du hast sie selbst umbenannt. Inhalt und Einstellungen bleiben gleich.

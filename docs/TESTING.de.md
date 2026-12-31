@@ -12,12 +12,12 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | Nr. | Prüfung | Erwartet |
 | --- | --- | --- |
 | 1 | Spiel mit eingeschaltetem Mod starten | Kein Absturz; im Protokoll kein Fehler mit `SolidsInfiniteStorage` |
-| 2 | **Baumenü:** „Basis“ öffnen, Bereich Lager | Unendliches Lagerbecken neben dem normalen, mit Symbol, Name, Beschreibung und Kosten |
+| 2 | **Baumenü:** „Basis“ öffnen, Bereich Lager | Unendliches Lager neben dem normalen, mit Symbol, Name, Beschreibung und Kosten |
 | 3 | **Forschung:** Forschungsbaum öffnen | Das Gebäude gehört zu der Technologie, die den intelligenten Lagerbehälter freischaltet |
-| 4 | Gebäude bauen | Zeigt ein Becken mit Gestein in Flüssigkeit und oben eine Annahme; Duplikanten bauen es |
+| 4 | Gebäude bauen | Zeigt ein Lager mit Gestein in Flüssigkeit und oben eine Annahme; Duplikanten bauen es |
 | 5 | **Filter:** ein Material auswählen | Duplikanten bringen nur dieses Material; nach dem Abwählen fällt es heraus |
 | 6 | Kapazitätsfeld ansehen, dann eine Grenze eintippen | Es zeigt zuerst `1000000000` und nicht `1E+09`; Lieferungen enden an der Grenze |
-| 7 | Umbenennen, Priorität ändern, Einstellungen auf einen normalen Behälter kopieren und zurück | Filter und Priorität werden in beide Richtungen kopiert; das Unendliche Lagerbecken behält seine eigene Kapazitätsgrenze |
+| 7 | Umbenennen, Priorität ändern, Einstellungen auf einen normalen Behälter kopieren und zurück | Filter und Priorität werden in beide Richtungen kopiert; das Unendliche Lager behält seine eigene Kapazitätsgrenze |
 | 8 | **Auto-Sweeper:** mit Strom in Reichweite aufstellen | Er füllt den Behälter; mit einem Förderbandlader entnimmt er auch Material |
 | 9 | **Große Massen:** mehr als 2.200 t eines Materials einlagern (Sandbox) | Die angezeigte Masse stimmt und ist nie negativ; Lieferungen laufen weiter |
 | 10 | **Speichern/Laden:** speichern, Spiel beenden, laden | Inhalt, Masse, Filter, Grenze, Name und Priorität sind unverändert |
@@ -27,35 +27,36 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 14 | 1, 2 und 10 mit eingeschaltetem Mod **Mod Updater** (Steam-Workshop 2018291283) wiederholen | Gleiche Ergebnisse; beide Mods stehen in der Mod-Liste. Er aktualisiert nur Mods aus dem Steam-Workshop und lässt diesen in `mods/Dev` in Ruhe |
 | 15 | **Gleichzeitige Nutzung:** siehe [unten](#gleichzeitiges-ein--und-auslagern) | Gesamtmasse vorher und nachher gleich; alle Aufträge laufen weiter |
 | 16 | **Kühlkammer:** aus dem Menü „Nahrung“ bauen, Nahrung auswählen | Duplikanten und Auto-Sweeper füllen sie; hungrige Duplikanten essen daraus; die Frische der Nahrung sinkt nicht |
-| 17 | **Verbinden:** Becken und Kammern nebeneinander bauen, eines in der Mitte abreißen | Wände zwischen gleichen Nachbarn verschwinden und kommen wieder, zwischen Becken und Kammer bleibt eine Wand; jedes Gebäude behält eigenen Inhalt und eigene Filter |
-| 18 | **Schutz:** Schleim und Eis in einem warmen Raum im Becken lagern | Der Schleim verliert keine Masse, das Eis schmilzt nicht |
+| 17 | **Verbinden:** Unendliches Lager und Kammern nebeneinander bauen, eines in der Mitte abreißen | Wände zwischen gleichen Nachbarn verschwinden und kommen wieder, zwischen Unendlichem Lager und Kammer bleibt eine Wand; jedes Gebäude behält eigenen Inhalt und eigene Filter |
+| 18 | **Schutz:** Schleim und Eis in einem warmen Raum im Unendlichen Lager lagern | Der Schleim verliert keine Masse, das Eis schmilzt nicht |
 | 19 | **Warenanzeige:** ein leeres Lager ansehen, füllen, leeren, speichern und laden | Gestein bzw. Nahrung hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist |
-| 20 | **Annahme:** Becken und Kammer im Boden versenken, einen Auto-Sweeper aufstellen, der nur die obersten Felder erreicht | Duplikanten und Auto-Sweeper füllen und leeren beide über die Annahme |
+| 20 | **Annahme:** Unendliches Lager und Kammer im Boden versenken, einen Auto-Sweeper aufstellen, der nur die obersten Felder erreicht | Duplikanten und Auto-Sweeper füllen und leeren beide über die Annahme |
 | 21 | **Bewegter Innenraum:** drei Lager zu verschiedenen Zeiten nebeneinander bauen, wegschauen und zurück, das Spiel anhalten | Flüssigkeit und Nebel bewegen sich auch ohne Lieferung, an den Übergängen im Gleichschritt, und stehen bei Pause still |
-| 22 | **Flaschen:** in einem Becken eine Flüssigkeit und ein Gas auswählen, eine Flasche und einen Kanister in die Nähe legen, eine Handpumpe in Reichweite; danach das Becken abreißen | Duplikanten bringen Vorhandenes und holen nichts an der Pumpe; hinter dem Glas sind Flaschen zu sehen; nach dem Abriss liegen sie verschlossen auf einem Feld |
-| 23 | **Einstellungen kopieren:** Becken mit Feststoffen und Flaschen auf einen normalen Behälter, normaler Behälter auf eine Kühlkammer | Der Behälter übernimmt nur die Feststoffe; die Kammer lässt sich nicht als Ziel wählen und behält ihre Nahrung |
+| 22 | **Flaschen:** in einem Unendlichen Lager eine Flüssigkeit und ein Gas auswählen, eine Flasche und einen Kanister in die Nähe legen, eine Handpumpe in Reichweite; danach das Unendliche Lager abreißen | Duplikanten bringen Vorhandenes und holen nichts an der Pumpe; hinter dem Glas sind Flaschen zu sehen; nach dem Abriss liegen sie verschlossen auf einem Feld |
+| 23 | **Einstellungen kopieren:** Unendliches Lager mit Feststoffen und Flaschen auf einen normalen Behälter, normaler Behälter auf eine Kühlkammer | Der Behälter übernimmt nur die Feststoffe; die Kammer lässt sich nicht als Ziel wählen und behält ihre Nahrung |
 | 24 | **Umziehen:** ein gefülltes Lager verpacken, abreißen, woanders eines bauen und das Gefäß holen; zwischendurch speichern und laden | Ein Gefäß enthält alles, niemand benutzt den Inhalt, und nach dem Auspacken sind Masse, Temperatur und Frische unverändert |
+| 25 | **Eier:** ein Ei einige Zyklen im Unendlichen Lager und eines in einem normalen Behälter lagern, dann beide herausnehmen | Nur das im normalen Behälter verliert Lebensfähigkeit; das andere zeigt „Ruht“ und brütet draußen weiter |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
 
 ## Gleichzeitiges Ein- und Auslagern
 
-Mehrere Duplikanten und Auto-Sweeper füllen und leeren gleichzeitig ein Unendliches Lagerbecken, und zwischendurch wechselt der Filter.
+Mehrere Duplikanten und Auto-Sweeper füllen und leeren gleichzeitig ein Unendliches Lager, und zwischendurch wechselt der Filter.
 
 **Aufbau** (Sandbox, geschlossener Raum, mit Strom)
 
-- Ein Unendliches Lagerbecken, Priorität 5, nur Obsidian ausgewählt. Nichts anderes in der Kolonie verbraucht Obsidian.
-- Zwei normale Lagerbehälter, Priorität 7, nur Obsidian ausgewählt. Sie holen Material aus dem Unendlichen Lagerbecken.
+- Ein Unendliches Lager, Priorität 5, nur Obsidian ausgewählt. Nichts anderes in der Kolonie verbraucht Obsidian.
+- Zwei normale Lagerbehälter, Priorität 7, nur Obsidian ausgewählt. Sie holen Material aus dem Unendlichen Lager.
 - Ein Förderbandlader, Priorität 7, nur Obsidian ausgewählt. Seine Schiene endet in einer Förderbandrutsche, die das Material wieder in den Raum fallen lässt.
-- Zwei Auto-Sweeper. Beide erreichen das Unendliche Lagerbecken, einer zusätzlich den Förderbandlader, der andere die Stelle unter der Rutsche.
+- Zwei Auto-Sweeper. Beide erreichen das Unendliche Lager, einer zusätzlich den Förderbandlader, der andere die Stelle unter der Rutsche.
 - Mindestens vier Duplikanten mit sehr hoher Priorität für *Lagern*.
-- Mindestens 300 t Obsidian: 250 t im Unendlichen Lagerbecken, der Rest auf dem Boden.
+- Mindestens 300 t Obsidian: 250 t im Unendlichen Lager, der Rest auf dem Boden.
 
 **Ablauf**
 
 1. Pausieren. Das gesamte Obsidian zusammenzählen: alle Behälter, Förderbandlader, Schiene und Boden. Spiel speichern.
 2. Zwei Zyklen mit dreifacher Geschwindigkeit laufen lassen. Duplikanten und beide Auto-Sweeper müssen dabei sichtbar gleichzeitig ein- und auslagern.
-3. Während Lieferungen unterwegs sind, Obsidian am Unendlichen Lagerbecken abwählen, zehn Sekunden warten und wieder auswählen. Das fünfmal wiederholen.
+3. Während Lieferungen unterwegs sind, Obsidian am Unendlichen Lager abwählen, zehn Sekunden warten und wieder auswählen. Das fünfmal wiederholen.
 4. Während laufender Lieferungen speichern, das Spiel beenden, laden und einen weiteren Zyklus laufen lassen.
 5. Den Strom der Auto-Sweeper trennen, Obsidian überall abwählen und warten, bis niemand mehr etwas trägt. Pausieren und das gesamte Obsidian erneut zusammenzählen.
 

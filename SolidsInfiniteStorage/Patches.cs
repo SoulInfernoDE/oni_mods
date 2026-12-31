@@ -83,7 +83,7 @@ namespace SolidsInfiniteStorage
         {
             // Runs very often, so all regular storages leave here after one comparison. The
             // result itself is no reliable sign of an overflow, that depends on the processor.
-            if (__instance.capacityKg < MaxRoundableKg || !(InfiniteBuilding.Is(__instance) || __instance.TryGetComponent(out TransportContainer _)))
+            if (__instance.capacityKg < MaxRoundableKg || !InfiniteBuilding.Protects(__instance))
             {
                 return;
             }
