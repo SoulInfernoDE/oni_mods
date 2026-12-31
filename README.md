@@ -1,12 +1,12 @@
 <h1 align="center">SoundSwitch</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: a speaker with sound waves, a switch and a mouse pointer"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="assets/logo.svg" width="128" alt="Logo: a speaker with sound waves, a switch and a mouse pointer"></a></p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
 A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that turns off the sound you hear whenever the mouse pointer moves over an object. In a large base, that sound plays almost constantly.
 
-<p align="center"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Preview: hover sound off, click sound on"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Preview: hover sound off, click sound on"></a></p>
 
 > **Status:** version 1.2.0 is in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). It passed automated tests in the game, build 766861, with the Windows version under Proton and with the native Linux version.
 

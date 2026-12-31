@@ -1,12 +1,12 @@
 <h1 align="center">SoundSwitch</h1>
 
-<p align="center"><img src="assets/logo.svg" width="128" alt="Logo: ein Lautsprecher mit Schallwellen, ein Schalter und ein Mauszeiger"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="assets/logo.svg" width="128" alt="Logo: ein Lautsprecher mit Schallwellen, ein Schalter und ein Mauszeiger"></a></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
 Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der das Geräusch ausschaltet, das immer dann ertönt, wenn der Mauszeiger über ein Objekt fährt. In einer großen Basis ist es fast ununterbrochen zu hören.
 
-<p align="center"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Vorschau: Hover-Geräusch aus, Klick-Geräusch an"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Vorschau: Hover-Geräusch aus, Klick-Geräusch an"></a></p>
 
 > **Stand:** Version 1.2.0 ist im [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). Sie hat automatische Tests im Spiel bestanden, Build 766861, mit der Windows-Fassung unter Proton und mit der nativen Linux-Fassung.
 
