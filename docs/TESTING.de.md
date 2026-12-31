@@ -34,6 +34,7 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 21 | **Bewegter Innenraum:** drei Lager zu verschiedenen Zeiten nebeneinander bauen, wegschauen und zurück, das Spiel anhalten | Flüssigkeit und Nebel bewegen sich auch ohne Lieferung, an den Übergängen im Gleichschritt, und stehen bei Pause still |
 | 22 | **Flaschen:** in einem Becken eine Flüssigkeit und ein Gas auswählen, eine Flasche und einen Kanister in die Nähe legen, eine Handpumpe in Reichweite; danach das Becken abreißen | Duplikanten bringen Vorhandenes und holen nichts an der Pumpe; hinter dem Glas sind Flaschen zu sehen; nach dem Abriss liegen sie verschlossen auf einem Feld |
 | 23 | **Einstellungen kopieren:** Becken mit Feststoffen und Flaschen auf einen normalen Behälter, normaler Behälter auf eine Kühlkammer | Der Behälter übernimmt nur die Feststoffe; die Kammer lässt sich nicht als Ziel wählen und behält ihre Nahrung |
+| 24 | **Umziehen:** ein gefülltes Lager verpacken, abreißen, woanders eines bauen und das Gefäß holen; zwischendurch speichern und laden | Ein Gefäß enthält alles, niemand benutzt den Inhalt, und nach dem Auspacken sind Masse, Temperatur und Frische unverändert |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
 

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage: Solids & Food 1.2.0\n"
+"Project-Id-Version: Infinite Storage: Solids & Food 1.3.0\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -65,3 +65,81 @@ msgstr ""
 "冷たい二酸化炭素が腐敗を防ぎます。電力は不要です。\n"
 "\n"
 "隣接する無限収納と連結します。"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.NAME"
+msgid "Transport Container"
+msgstr "輸送コンテナ"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC"
+msgid ""
+"Holds the entire contents of an infinite storage basin. Nobody asks how.\n"
+"\n"
+"Nothing in it can be used until it has been unpacked in an infinite storage basin."
+msgstr ""
+"無限収納水槽の中身をすべて収めます。仕組みは誰も聞きません。\n"
+"\n"
+"無限収納水槽で開封するまで、中身は使えません。"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME"
+msgid "Food Transport Container"
+msgstr "食料輸送コンテナ"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.DESC"
+msgid ""
+"Holds the entire contents of an infinite food chamber, still chilled.\n"
+"\n"
+"Nothing in it can be used until it has been unpacked in an infinite food chamber."
+msgstr ""
+"無限食料保管庫の中身をすべて、冷えたまま収めます。\n"
+"\n"
+"無限食料保管庫で開封するまで、中身は使えません。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"
+msgid "Pack Contents"
+msgstr "中身を梱包"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK_TOOLTIP"
+msgid ""
+"A Duplicant packs everything in here into one transport container. Then this storage can be demolished without losing anything.\n"
+"\n"
+"Nothing in the container can be used until it has been unpacked in another infinite storage of the same kind."
+msgstr ""
+"複製人間がここにあるものをすべて1つの輸送コンテナに梱包します。その後は、何も失わずにこの収納を解体できます。\n"
+"\n"
+"同じ種類の別の無限収納で開封するまで、コンテナの中身は使えません。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING"
+msgid "Cancel Packing"
+msgstr "梱包をキャンセル"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING_TOOLTIP"
+msgid "The contents stay in this storage."
+msgstr "中身はこの収納に残ります。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH"
+msgid "Fetch Container"
+msgstr "コンテナを運ぶ"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH_TOOLTIP"
+msgid "Duplicants bring a transport container here. It is unpacked right away, and its goods are selected in the filter."
+msgstr "複製人間が輸送コンテナをここへ運びます。すぐに開封され、中身はフィルターで選択されます。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING"
+msgid "Cancel Fetching"
+msgstr "運搬をキャンセル"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP"
+msgid "The transport container stays where it is."
+msgstr "輸送コンテナは今の場所に残ります。"

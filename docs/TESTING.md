@@ -34,6 +34,7 @@ The log helps when something goes wrong:
 | 21 | **Moving interior:** build three storages next to each other at different times, look elsewhere and back, pause the game | Liquid and fog move without deliveries, in step across the joints, and stand still while paused |
 | 22 | **Bottles:** select a liquid and a gas in a basin, put a bottle and a canister nearby, have a Pitcher Pump in reach; then demolish the basin | Duplicants bring what is there and take nothing from the pump; bottles show behind the glass; after demolishing they lie closed on one tile |
 | 23 | **Copy settings:** basin with solids and bottles to a regular bin, regular bin to a food chamber | The bin takes over the solids only; the chamber cannot be chosen as a target and keeps its food |
+| 24 | **Moving:** pack a filled storage, demolish it, build another one elsewhere and fetch the container; save and load in between | One container holds everything, nobody uses its contents, and after unpacking mass, temperature and freshness are unchanged |
 
 With 9 and 12, also look for `FindNextChore found an entry` in the log. The author of another mod with very large bins reports this error in connection with Auto-Sweepers.
 

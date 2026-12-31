@@ -367,6 +367,39 @@ class Building:
         }
 
 
+class Container:
+    """The transport container: a capsule with a window and the infinity sign, a little smaller than a tile."""
+    height = 1
+
+    def __init__(self, name, accent, light, inside):
+        self.name = name
+        s = path("M-62 -20H62V-4H-62Z", METAL_DARK) + path("M-70 -132H70V-18H-70Z", METAL)
+        s += plain("M-65 -127H65V-118H-65Z", METAL_LIGHT) + plain("M-65 -32H65V-23H-65Z", METAL_DARK)
+        s += path("M-50 -108H50V-42H-50Z", "#15303f") + f'<svg x="-47" y="-105" width="94" height="60" viewBox="-47 -105 94 60">{inside}</svg>'
+        s += stroke("M-38 -100L-46 -78M-26 -102L-44 -62", "#ffffff", 5, 0.35) + path("M-50 -108H50V-42H-50Z", "none", 5)
+        for x in (-70, 52):
+            s += path(f"M{x} -136H{x + 18}V-14H{x}Z", accent, 5) + rivet(x + 9, -118) + rivet(x + 9, -32)
+        s += path("M-34 -152H34V-132H-34Z", accent) + plain("M-30 -148H30V-142H-30Z", light)
+        s += path("M-20 -152Q-20 -170 0 -170T20 -152", "none", 7)
+        # infinity sign on the window
+        eight = "M0 -75C10 -90 18 -94 26 -94A19 19 0 0 1 26 -56C18 -56 10 -60 0 -75C-10 -90 -18 -94 -26 -94A19 19 0 0 0 -26 -56C-18 -56 -10 -60 0 -75"
+        s += stroke(eight, LINE, 15) + stroke(eight, light, 7)
+        # Loose items are placed by their centre, which is 80 units above the ground for this one.
+        self.symbols = {"object": (-80, -100, 160, 182, f'<g transform="translate(0 80)">{s}</g>'),
+                        "ui": (-100, -200, 200, 200, f'<g transform="translate(0 -6) scale(1.1)">{s}</g>')}
+
+    def anims(self):
+        still = (1, 0, 0, 1, 0, 0)
+        return {name: [[(name, still, 1.0)]] for name in ("object", "ui")}
+
+
+def containers():
+    ore = plain("M-60 -92H60V-40H-60Z", "#2f86a8") + "".join(rock(x, y, 0.8, c, l) for x, y, c, l in (
+        (-34, -54, "#75685e", "#a29384"), (0, -52, "#8b5a3c", "#c08558"), (34, -54, "#c99a35", "#f0cd70")))
+    cold = plain("M-60 -120H60V-40H-60Z", "#2b4a5c") + plain("M-60 -70Q-40 -86 -20 -72T20 -72T60 -72V-40H-60Z", "#dceef3", 0.55)
+    return [Container("solids_infinite_container", "#c8773a", "#eaa869", ore), Container("solids_infinite_food_container", "#4f8fa8", "#9ccbdc", cold)]
+
+
 # ---------- file format ----------
 
 def sdbm(text):
@@ -529,10 +562,13 @@ def main():
     fog = ('<radialGradient id="puff"><stop offset="0" stop-color="#eef8fb" stop-opacity="0.4"/><stop offset="1" stop-color="#eef8fb" stop-opacity="0"/>'
            '</radialGradient><circle cx="0" cy="0" r="14" fill="url(#puff)"/>')
     buildings = both(bubble, fog)
-    for building in buildings:
+    for building in buildings + containers():
         write(building, pathlib.Path(sys.argv[1]))
     if len(sys.argv) > 2:
         preview(buildings, pathlib.Path(sys.argv[2]))
+        both_kinds = "".join(f'<g transform="translate({x} -80)">{c.symbols["object"][4]}</g>' for x, c in zip((0, 220), containers()))
+        render(svg(400, 200, "-90 -190 400 200", both_kinds, '<rect x="-90" y="-190" width="400" height="200" fill="#8fa3a0"/>'),
+               pathlib.Path(sys.argv[2]) / "containers.png")
         (pathlib.Path(sys.argv[2]) / "logo.svg").write_text(logo())
 
 

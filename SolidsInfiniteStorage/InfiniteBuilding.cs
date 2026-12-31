@@ -18,6 +18,15 @@ namespace SolidsInfiniteStorage
         internal static readonly Tag Basin = new Tag(InfiniteStorageConfig.ID);
         internal static readonly Tag FoodChamber = new Tag(InfiniteFoodStorageConfig.ID);
 
+        /// <summary>Food does not spoil, nothing gives off gas, melts or changes its temperature.</summary>
+        internal static readonly List<Storage.StoredItemModifier> FullProtection = new List<Storage.StoredItemModifier>
+        {
+            Storage.StoredItemModifier.Hide,
+            Storage.StoredItemModifier.Seal,
+            Storage.StoredItemModifier.Insulate,
+            Storage.StoredItemModifier.Preserve
+        };
+
         internal static bool Is(Component component)
         {
             Tag prefab = component.PrefabID();
@@ -79,6 +88,8 @@ namespace SolidsInfiniteStorage
 
             go.AddOrGet<Interior>();
             go.AddOrGet<Intake>();
+            go.AddOrGet<PackContents>();
+            go.AddOrGet<FetchContainer>();
             go.AddOrGet<AnimTileable>().tags = openTowards;
         }
     }

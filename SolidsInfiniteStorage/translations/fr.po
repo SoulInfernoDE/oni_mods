@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage: Solids & Food 1.2.0\n"
+"Project-Id-Version: Infinite Storage: Solids & Food 1.3.0\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -65,3 +65,81 @@ msgstr ""
 "Le dioxyde de carbone froid l'empêche de s'avarier. Ne consomme pas d'électricité.\n"
 "\n"
 "Se raccorde aux stockages infinis voisins."
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.NAME"
+msgid "Transport Container"
+msgstr "Conteneur de transport"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC"
+msgid ""
+"Holds the entire contents of an infinite storage basin. Nobody asks how.\n"
+"\n"
+"Nothing in it can be used until it has been unpacked in an infinite storage basin."
+msgstr ""
+"Contient tout le contenu d'un bassin de stockage infini. Personne ne demande comment.\n"
+"\n"
+"Rien de ce qu'il contient n'est utilisable avant d'être déballé dans un bassin de stockage infini."
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME"
+msgid "Food Transport Container"
+msgstr "Conteneur de transport alimentaire"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.DESC"
+msgid ""
+"Holds the entire contents of an infinite food chamber, still chilled.\n"
+"\n"
+"Nothing in it can be used until it has been unpacked in an infinite food chamber."
+msgstr ""
+"Contient tout le contenu d'une chambre froide infinie, toujours au frais.\n"
+"\n"
+"Rien de ce qu'il contient n'est utilisable avant d'être déballé dans une chambre froide infinie."
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"
+msgid "Pack Contents"
+msgstr "Emballer le contenu"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK_TOOLTIP"
+msgid ""
+"A Duplicant packs everything in here into one transport container. Then this storage can be demolished without losing anything.\n"
+"\n"
+"Nothing in the container can be used until it has been unpacked in another infinite storage of the same kind."
+msgstr ""
+"Un Réplicant emballe tout ce qui se trouve ici dans un seul conteneur de transport. Le stockage peut ensuite être démoli sans rien perdre.\n"
+"\n"
+"Rien de ce que contient le conteneur n'est utilisable avant d'être déballé dans un autre stockage infini du même type."
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING"
+msgid "Cancel Packing"
+msgstr "Annuler l'emballage"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING_TOOLTIP"
+msgid "The contents stay in this storage."
+msgstr "Le contenu reste dans ce stockage."
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH"
+msgid "Fetch Container"
+msgstr "Apporter un conteneur"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH_TOOLTIP"
+msgid "Duplicants bring a transport container here. It is unpacked right away, and its goods are selected in the filter."
+msgstr "Les Réplicants apportent ici un conteneur de transport. Il est déballé aussitôt et son contenu est sélectionné dans le filtre."
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING"
+msgid "Cancel Fetching"
+msgstr "Annuler le transport"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP"
+msgid "The transport container stays where it is."
+msgstr "Le conteneur de transport reste où il est."

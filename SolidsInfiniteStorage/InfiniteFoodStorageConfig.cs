@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TUNING;
 using UnityEngine;
 
@@ -16,14 +15,6 @@ namespace SolidsInfiniteStorage
 
         private const int Height = 3;
 
-        private static readonly List<Storage.StoredItemModifier> Protection = new List<Storage.StoredItemModifier>
-        {
-            Storage.StoredItemModifier.Hide,
-            Storage.StoredItemModifier.Seal,
-            Storage.StoredItemModifier.Insulate,
-            Storage.StoredItemModifier.Preserve // stops food from spoiling
-        };
-
         public override BuildingDef CreateBuildingDef()
         {
             BuildingDef def = InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_food_kanim");
@@ -35,7 +26,7 @@ namespace SolidsInfiniteStorage
         {
             // The chamber is higher than the basin, so it keeps its wall there and only opens
             // towards other chambers.
-            InfiniteBuilding.AddStorage(go, Height, STORAGEFILTERS.FOOD, Protection, InfiniteBuilding.FoodChamber);
+            InfiniteBuilding.AddStorage(go, Height, STORAGEFILTERS.FOOD, InfiniteBuilding.FullProtection, InfiniteBuilding.FoodChamber);
             // Only between chambers: the filter of a bin with solids would make this one throw out its food.
             go.AddOrGet<CopyBuildingSettings>().copyGroupTag = InfiniteBuilding.FoodChamber;
             go.AddOrGet<TreeFilterable>().allResourceFilterLabelString =

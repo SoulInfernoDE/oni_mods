@@ -31,12 +31,26 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 - Läuft im Basisspiel und mit Spaced Out!.
 - Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianisches Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.
 
+## Ein Lager mit Inhalt umziehen
+
+<p align="center"><img src="assets/containers.png" width="280" alt="Zwei Transportgefäße, orange für Feststoffe und blau für Nahrung"></p>
+
+1. Das Lager auswählen und auf **Inhalt verpacken** klicken. Ein Duplikant verpackt alles in ein einziges Transportgefäß.
+2. Das leere Lager abreißen oder weiter benutzen.
+3. Ein anderes Lager derselben Art bauen oder auswählen und auf **Gefäß holen** klicken. Duplikanten bringen das Gefäß, und es wird sofort ausgepackt.
+
+- Bis dahin kann niemand etwas daraus entnehmen, essen oder verbauen. Der Inhalt bleibt geschützt wie im Lager.
+- Ein Gefäß wiegt immer 100 kg, egal wie viel darin ist. Für Becken und Kühlkammern gibt es je eine eigene Sorte.
+- Es wandert nicht von selbst: Ohne Auftrag bleibt es liegen, wo es ist oder wohin du es verlegen lässt.
+- Beim Auspacken werden die Waren im Filter des neuen Lagers ausgewählt. Passen sie nicht hinein, bleibt das Gefäß zu.
+- Duplikanten tragen es, Auto-Sweeper nicht.
+
 ## Gut zu wissen
 
 - **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Flaschen und Kanister bleiben verschlossen. Im Test stockte das Spiel bei 65.000 t etwa eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Bei einem komplett vollen Lager (1.000.000 t in 10.000 Haufen) stockte es etwa zwei Sekunden. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
 - **Einstellungen kopieren** geht zwischen Becken und normalen Behältern sowie zwischen Kühlkammern. Ein normaler Behälter übernimmt dabei keine Flaschen. Es ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
-- **Mod entfernen:** Diese Lager vorher leeren und abreißen. Ohne den Mod verschwinden beide Gebäude samt Inhalt. Wird in diesem Zustand gespeichert, bleiben sie verloren, auch wenn der Mod später wieder eingeschaltet wird.
+- **Mod entfernen:** Diese Lager vorher leeren und abreißen und alle Transportgefäße auspacken. Ohne den Mod verschwinden Gebäude und Gefäße samt Inhalt. Wird in diesem Zustand gespeichert, bleiben sie verloren, auch wenn der Mod später wieder eingeschaltet wird.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 
 ## Voraussetzungen

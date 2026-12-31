@@ -31,12 +31,26 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - Runs in the base game and with Spaced Out!.
 - Languages: English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.
 
+## Moving a storage with its contents
+
+<p align="center"><img src="assets/containers.png" width="280" alt="Two transport containers, orange for solid materials and blue for food"></p>
+
+1. Select the storage and click **Pack Contents**. A Duplicant packs everything into one transport container.
+2. Demolish the empty storage or keep using it.
+3. Build or select another storage of the same kind and click **Fetch Container**. Duplicants bring the container, and it is unpacked right away.
+
+- Until then, nobody can take, eat or build with what is inside. It stays protected as in the storage.
+- A container always weighs 100 kg, however much it holds. Basins and food chambers have their own kind.
+- It does not move on its own: without an order it stays where it is, or where you have it relocated to.
+- Unpacking selects the goods in the filter of the new storage. It does not start if they do not fit.
+- Duplicants carry it, Auto-Sweepers do not.
+
 ## Good to know
 
 - **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. Bottles and canisters stay closed. In tests the game paused for about a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. With a completely full storage (1,000,000 t in 10,000 piles) it paused for about two seconds. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
 - **Copy Settings** works between basins and regular bins, and between food chambers. A regular bin does not take over bottles. It never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
-- **Removing the mod:** empty and demolish these storages first. Without the mod, both buildings disappear together with everything in them. Once you save in that state, they stay lost, even if you enable the mod again.
+- **Removing the mod:** empty and demolish these storages first and unpack all transport containers. Without the mod, buildings and containers disappear together with everything in them. Once you save in that state, they stay lost, even if you enable the mod again.
 - **Changing the language** takes effect after restarting the game.
 
 ## Requirements

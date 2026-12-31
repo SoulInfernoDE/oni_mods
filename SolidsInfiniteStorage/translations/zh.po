@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage: Solids & Food 1.2.0\n"
+"Project-Id-Version: Infinite Storage: Solids & Food 1.3.0\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -65,3 +65,81 @@ msgstr ""
 "低温二氧化碳使其不会变质。无需电力。\n"
 "\n"
 "可与相邻的无限存储设施相连。"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.NAME"
+msgid "Transport Container"
+msgstr "运输容器"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGECONTAINER.DESC"
+msgid ""
+"Holds the entire contents of an infinite storage basin. Nobody asks how.\n"
+"\n"
+"Nothing in it can be used until it has been unpacked in an infinite storage basin."
+msgstr ""
+"可装下一个无限存储池的全部物品。没人问是怎么做到的。\n"
+"\n"
+"在无限存储池中拆包之前，里面的物品无法使用。"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.NAME"
+msgid "Food Transport Container"
+msgstr "食物运输容器"
+
+#. SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.DESC
+msgctxt "SolidsInfiniteStorage.STRINGS.ITEMS.SOLIDSINFINITESTORAGEFOODCONTAINER.DESC"
+msgid ""
+"Holds the entire contents of an infinite food chamber, still chilled.\n"
+"\n"
+"Nothing in it can be used until it has been unpacked in an infinite food chamber."
+msgstr ""
+"可装下一个无限食物冷藏室的全部食物，并保持低温。\n"
+"\n"
+"在无限食物冷藏室中拆包之前，里面的食物无法使用。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"
+msgid "Pack Contents"
+msgstr "打包物品"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK_TOOLTIP"
+msgid ""
+"A Duplicant packs everything in here into one transport container. Then this storage can be demolished without losing anything.\n"
+"\n"
+"Nothing in the container can be used until it has been unpacked in another infinite storage of the same kind."
+msgstr ""
+"复制人会把这里的所有物品装进一个运输容器。之后即可拆除此存储设施，不会损失任何东西。\n"
+"\n"
+"在另一个同类无限存储设施中拆包之前，容器里的物品无法使用。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING"
+msgid "Cancel Packing"
+msgstr "取消打包"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELPACKING_TOOLTIP"
+msgid "The contents stay in this storage."
+msgstr "物品会留在此存储设施中。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH"
+msgid "Fetch Container"
+msgstr "搬来容器"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.FETCH_TOOLTIP"
+msgid "Duplicants bring a transport container here. It is unpacked right away, and its goods are selected in the filter."
+msgstr "复制人会把一个运输容器搬到这里。容器会立即拆包，其中的物品会在筛选器中被选中。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING"
+msgid "Cancel Fetching"
+msgstr "取消搬运"
+
+#. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.CANCELFETCHING_TOOLTIP"
+msgid "The transport container stays where it is."
+msgstr "运输容器会留在原处。"

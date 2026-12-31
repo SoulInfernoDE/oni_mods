@@ -83,7 +83,7 @@ namespace SolidsInfiniteStorage
         {
             // Runs very often, so all regular storages leave here after one comparison. The
             // result itself is no reliable sign of an overflow, that depends on the processor.
-            if (__instance.capacityKg < MaxRoundableKg || !InfiniteBuilding.Is(__instance))
+            if (__instance.capacityKg < MaxRoundableKg || !(InfiniteBuilding.Is(__instance) || __instance.TryGetComponent(out TransportContainer _)))
             {
                 return;
             }
@@ -129,7 +129,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(Workable __instance, ref int __result)
         {
-            if (__instance is Storage && Intake.TryGetCell(__instance, out int cell))
+            if ((__instance is Storage || __instance is PackContents) && Intake.TryGetCell(__instance, out int cell))
             {
                 __result = cell;
             }
@@ -144,7 +144,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(Workable __instance, ref IReadOnlyList<CellOffset> __result)
         {
-            if (__instance is Storage && Intake.TryGetCell(__instance, out int cell))
+            if ((__instance is Storage || __instance is PackContents) && Intake.TryGetCell(__instance, out int cell))
             {
                 __result = __instance.GetOffsets(cell);
             }

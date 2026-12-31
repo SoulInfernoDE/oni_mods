@@ -7,6 +7,48 @@ namespace SolidsInfiniteStorage
     /// </summary>
     public static class STRINGS
     {
+        public static class ITEMS
+        {
+            public static class SOLIDSINFINITESTORAGECONTAINER
+            {
+                public static LocString NAME = "Transport Container";
+
+                public static LocString DESC = "Holds the entire contents of an infinite storage basin. Nobody asks how.\n\nNothing in it can be used until it has been unpacked in an infinite storage basin.";
+            }
+
+            public static class SOLIDSINFINITESTORAGEFOODCONTAINER
+            {
+                public static LocString NAME = "Food Transport Container";
+
+                public static LocString DESC = "Holds the entire contents of an infinite food chamber, still chilled.\n\nNothing in it can be used until it has been unpacked in an infinite food chamber.";
+            }
+        }
+
+        public static class UI
+        {
+            public static class USERMENUACTIONS
+            {
+                public static class SOLIDSINFINITESTORAGE
+                {
+                    public static LocString PACK = "Pack Contents";
+
+                    public static LocString PACK_TOOLTIP = "A Duplicant packs everything in here into one transport container. Then this storage can be demolished without losing anything.\n\nNothing in the container can be used until it has been unpacked in another infinite storage of the same kind.";
+
+                    public static LocString CANCELPACKING = "Cancel Packing";
+
+                    public static LocString CANCELPACKING_TOOLTIP = "The contents stay in this storage.";
+
+                    public static LocString FETCH = "Fetch Container";
+
+                    public static LocString FETCH_TOOLTIP = "Duplicants bring a transport container here. It is unpacked right away, and its goods are selected in the filter.";
+
+                    public static LocString CANCELFETCHING = "Cancel Fetching";
+
+                    public static LocString CANCELFETCHING_TOOLTIP = "The transport container stays where it is.";
+                }
+            }
+        }
+
         public static class BUILDINGS
         {
             public static class PREFABS

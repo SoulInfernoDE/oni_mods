@@ -14,6 +14,7 @@ namespace SolidsInfiniteStorage
         private static readonly Dictionary<Workable, int> Cells = new Dictionary<Workable, int>();
 
         private Storage storage;
+        private PackContents packing;
         private int cell;
 
         internal static bool TryGetCell(Workable workable, out int cell)
@@ -34,23 +35,31 @@ namespace SolidsInfiniteStorage
             storage = GetComponent<Storage>();
             cell = Grid.OffsetCell(Grid.PosToCell(this), 0, GetComponent<Building>().Def.HeightInCells - 1);
             Cells[storage] = cell;
+            packing = GetComponent<PackContents>();
+            Cells[packing] = cell;
             // Contents of a loaded save spawn after the building and return to the bottom tile then.
             GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.Intake", MoveAll);
         }
 
         protected override void OnCleanUp()
         {
-            Cells.Remove(storage);
+            Forget();
             base.OnCleanUp();
         }
 
         protected override void OnLoadLevel()
         {
-            Cells.Remove(storage);
+            Forget();
             base.OnLoadLevel();
         }
 
-        private void MoveAll(object data)
+        private void Forget()
+        {
+            Cells.Remove(storage);
+            Cells.Remove(packing);
+        }
+
+        internal void MoveAll(object data)
         {
             if (this == null || storage == null)
             {
