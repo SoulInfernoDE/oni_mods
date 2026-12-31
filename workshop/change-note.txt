@@ -1,0 +1,16 @@
+Version 1.2.0
+
+- Changed options now take effect at once, without restarting the game.
+- Fixed: selecting the same object again no longer plays the replacement sound.
+- Fixed: with the click sound turned off or replaced, the hover sound no longer plays right after a click.
+- The options are now in English and translated into German, French, Spanish, Brazilian Portuguese, Russian, Chinese, Japanese and Korean.
+- PLib is now built in, which avoids conflicts with other mods.
+- Built for and tested with game build 766861. Your settings are kept.
+
+Deutsch:
+- Geänderte Optionen wirken sofort, ohne Neustart des Spiels.
+- Behoben: Wird dasselbe Objekt noch einmal ausgewählt, ertönt das Ersatzgeräusch nicht mehr.
+- Behoben: Ist das Klick-Geräusch ausgeschaltet oder ersetzt, folgt auf den Klick kein Hover-Geräusch mehr.
+- Die Optionen gibt es jetzt auf Englisch, Deutsch und in sieben weiteren Sprachen.
+- PLib ist jetzt eingebaut, das vermeidet Konflikte mit anderen Mods.
+- Gebaut für und getestet mit Spiel-Build 766861. Die Einstellungen bleiben erhalten.
