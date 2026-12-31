@@ -47,7 +47,7 @@ namespace SolidsInfiniteStorage
             return Is(storage) || storage.TryGetComponent(out TransportContainer _);
         }
 
-        internal static BuildingDef CreateDef(string id, int height, string anim)
+        internal static BuildingDef CreateDef(string id, int height, string anim, EffectorValues decor)
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(
                 id: id,
@@ -60,7 +60,7 @@ namespace SolidsInfiniteStorage
                 construction_materials: MATERIALS.REFINED_METALS,
                 melting_point: 1600f,
                 build_location_rule: BuildLocationRule.OnFloor,
-                decor: BUILDINGS.DECOR.PENALTY.TIER1,
+                decor: decor,
                 noise: NOISE_POLLUTION.NONE);
             def.Floodable = false;
             def.Overheatable = false;

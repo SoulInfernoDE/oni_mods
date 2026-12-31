@@ -1,16 +1,14 @@
-Version 1.4.1
+Version 1.4.2
 
-- The hatch now opens as soon as a Duplicant, robot or Auto-Sweeper starts and closes when they are done. Before, it only moved after everything was over, and it stayed shut when a whole pile of food was taken out.
-- Things now go in and come out at the opening of the hatch. Before, everybody aimed too low, and lower for taking than for bringing.
-- You can see what happens: goods fall in when they are brought and fly out when they are taken.
-- Solids and bottles in the same storage can now both be seen. Before, the bottles hid the pile.
-
-Your storages, their contents and their settings stay as they are.
+- The Infinite Food Chamber now really cools: like the Refrigerator, it brings everything down to −20 °C over time, but without power. Up to 100 kg take a few seconds, 100 t about one cycle. Nothing spoils in the meantime. Before, food kept its temperature in there.
+- Food you take out is still cold and spoils more slowly at first.
+- The build menu, the database and the window of the chamber show the temperature under "Effects", as for the Refrigerator.
+- The chamber now has the same decor as the Refrigerator: +10 instead of −10.
+- All this also applies to the chambers in your existing saves.
 
 Deutsch:
-- Die Klappe öffnet sich jetzt, sobald ein Duplikant, Roboter oder Auto-Sweeper beginnt, und schließt sich, wenn er fertig ist. Bisher bewegte sie sich erst, wenn alles vorbei war, und blieb zu, wenn ein ganzer Stapel Nahrung geholt wurde.
-- Alles geht jetzt an der Öffnung der Klappe hinein und hinaus. Bisher zielten alle zu tief, beim Holen noch tiefer als beim Bringen.
-- Man sieht, was geschieht: Waren fallen beim Bringen hinein und fliegen beim Holen heraus.
-- Liegen Feststoffe und Flaschen im selben Lager, ist jetzt beides zu sehen. Bisher verdeckten die Flaschen den Haufen.
-
-Deine Lager, ihr Inhalt und ihre Einstellungen bleiben, wie sie sind.
+- Die Unendliche Kühlkammer kühlt jetzt wirklich: Wie der Kühlschrank bringt sie alles mit der Zeit auf −20 °C, aber ohne Strom. Bis 100 kg dauert das wenige Sekunden, bei 100 t etwa einen Zyklus. Währenddessen verdirbt nichts. Bisher behielt Nahrung darin ihre Temperatur.
+- Herausgenommene Nahrung ist noch kalt und verdirbt anfangs langsamer.
+- Baumenü, Datenbank und Fenster der Kammer zeigen die Temperatur unter „Effekte“, wie beim Kühlschrank.
+- Die Kammer hat jetzt denselben Dekorwert wie der Kühlschrank: +10 statt −10.
+- Das alles gilt auch für Kammern in deinen vorhandenen Spielständen.

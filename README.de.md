@@ -15,7 +15,7 @@
 | | Unendliches Lager | Unendliche Kühlkammer |
 | --- | --- | --- |
 | Lagert | alles, was der normale Lagerbehälter nimmt, dazu Flaschen mit Flüssigkeit und Gaskanister | alles, was der Kühlschrank nimmt |
-| Schutz | in der Flüssigkeit gast und schmilzt nichts | im kalten Kohlendioxid verdirbt nichts |
+| Schutz | in der Flüssigkeit gast und schmilzt nichts | kühlt auf −20 °C, nichts verdirbt |
 | Größe | 1 × 2 Felder | 1 × 3 Felder |
 | Baumenü | „Basis“, neben dem Lagerbehälter | „Nahrung“, neben dem Kühlschrank |
 | Erforscht mit | dem intelligenten Lagerbehälter | dem Kühlschrank |
@@ -27,7 +27,8 @@
 - **Flaschen und Kanister** stehen im Filter unten in der Gruppe der besonderen Waren (englisch „Non-Standard“). Der oberste Haken für alle Standardwaren wählt sie nicht mit, und sie werden nie von selbst ausgewählt. Duplikanten bringen nur vorhandene Flaschen und füllen dafür keine neuen an der Pumpe ab. Nichts verdampft, gefriert oder läuft aus. Wie bei den Lagern des Spiels tragen Auto-Sweeper keine Flaschen.
 - **Eier** ruhen im Unendlichen Lager und im Transportgefäß, als wären sie verschüttet: Sie verlieren keine Lebensfähigkeit und schlüpfen nicht. Sobald du sie herausnimmst, brüten sie ganz normal weiter. In den Lagern des Spiels sterben sie innerhalb von zehn Zyklen ab.
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
-- Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
+- **Die Kühlkammer kühlt** alles mit der Zeit auf −20 °C, ohne Strom und ohne die Temperatur der Umgebung zu verändern. Wie im Kühlschrank dauert das bis 100 kg wenige Sekunden und bei 1 t etwa 20 Sekunden; 100 t brauchen etwa einen Zyklus. Währenddessen verdirbt nichts. Herausgenommene Nahrung ist noch kalt und verdirbt anfangs langsamer: In einem Test bei 20 °C verloren 5 kg in einem halben Zyklus etwa halb so viel Frische wie warme Nahrung. Das Unendliche Lager lässt Temperaturen, wie sie sind.
+- Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht, und hat wie dieser Dekor +10.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
 - Läuft im Basisspiel und mit Spaced Out!.
 - Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianisches Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.

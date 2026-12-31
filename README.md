@@ -15,7 +15,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 | | Infinite Storage | Infinite Food Chamber |
 | --- | --- | --- |
 | Stores | everything the regular Storage Bin takes, plus bottled liquids and gases | everything the Refrigerator takes |
-| Protection | nothing gives off gas or melts in the liquid | nothing spoils in the cold carbon dioxide |
+| Protection | nothing gives off gas or melts in the liquid | cools down to −20 °C, nothing spoils |
 | Size | 1 × 2 tiles | 1 × 3 tiles |
 | Build menu | **Base**, next to the Storage Bin | **Food**, next to the Refrigerator |
 | Unlocked with | the Smart Storage Bin | the Refrigerator |
@@ -27,7 +27,8 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - **Bottles and canisters** are listed under *Non-Standard* in the filter. *All Standard* does not select them, and they are never selected on their own. Duplicants only bring existing bottles and never fill new ones at a pump for it. Nothing evaporates, freezes or leaks. As with the game's own storages, Auto-Sweepers do not carry bottles.
 - **Eggs** rest in the Infinite Storage and in a transport container, as if buried: they lose no viability and do not hatch. As soon as you take them out, they simply keep incubating. In the game's own storages they die within ten cycles.
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
-- The food chamber counts as the refrigerator that a Kitchen needs.
+- **The food chamber cools** everything down to −20 °C over time, without power and without changing the temperature around it. As in the refrigerator, up to 100 kg take a few seconds and 1 t about 20 seconds; 100 t take about one cycle. Nothing spoils in the meantime. Food that is taken out is still cold and spoils more slowly at first: in a test at 20 °C, 5 kg lost about half as much freshness in half a cycle as warm food. The Infinite Storage leaves temperatures as they are.
+- The food chamber counts as the refrigerator that a Kitchen needs and has the same decor, +10.
 - Changes no existing building and needs no other mod.
 - Runs in the base game and with Spaced Out!.
 - Languages: English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.

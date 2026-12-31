@@ -18,7 +18,7 @@ namespace SolidsInfiniteStorage
 
         public override BuildingDef CreateBuildingDef()
         {
-            return InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_basin_kanim");
+            return InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_basin_kanim", BUILDINGS.DECOR.PENALTY.TIER1);
         }
 
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
