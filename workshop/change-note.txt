@@ -1,8 +1,8 @@
 Version 1.4.0
 
-- Critter eggs now rest in the Infinite Storage and in a transport container. They lose no viability and do not hatch there, and go on where they stopped once taken out. This also applies to eggs you have already stored.
+- Critter eggs now rest in the Infinite Storage and in a transport container. They lose no viability and do not hatch there. As soon as you take them out, they simply keep incubating. This also applies to eggs you have already stored.
 - Easier names: the mod is now called "Infinite Storage & Food Chamber", and the "Infinite Storage Basin" is simply the "Infinite Storage". Storages in your saves take over the new name, unless you have renamed them yourself. Their contents and settings stay the same.
 
 Deutsch:
-- Eier ruhen jetzt im Unendlichen Lager und im Transportgefäß. Sie verlieren dort keine Lebensfähigkeit und schlüpfen nicht. Herausgenommen machen sie dort weiter, wo sie stehen geblieben sind. Das gilt auch für bereits eingelagerte Eier.
+- Eier ruhen jetzt im Unendlichen Lager und im Transportgefäß. Sie verlieren dort keine Lebensfähigkeit und schlüpfen nicht. Sobald du sie herausnimmst, brüten sie ganz normal weiter. Das gilt auch für bereits eingelagerte Eier.
 - Verständlichere Namen: Der Mod heißt jetzt „Infinite Storage & Food Chamber“ (Unendliches Lager & Kühlkammer), und das „Unendliche Lagerbecken“ heißt einfach „Unendliches Lager“. Lager in deinen Spielständen übernehmen den neuen Namen, außer du hast sie selbst umbenannt. Inhalt und Einstellungen bleiben gleich.

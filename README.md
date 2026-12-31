@@ -25,7 +25,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - Duplicants and Auto-Sweepers deliver and pick up at the intake on the top tile. A storage can therefore be sunk into the floor so that only its intake sticks out. The intake opens when something is brought or taken. The goods behind the glass only show while something is stored.
 - The liquid and the carbon dioxide move all the time, and the surface runs on through joined storages.
 - **Bottles and canisters** are listed under *Non-Standard* in the filter. *All Standard* does not select them, and they are never selected on their own. Duplicants only bring existing bottles and never fill new ones at a pump for it. Nothing evaporates, freezes or leaks. As with the game's own storages, Auto-Sweepers do not carry bottles.
-- **Eggs** rest in the Infinite Storage and in a transport container, as if buried: they lose no viability and do not hatch, and go on where they stopped once taken out. In the game's own storages they die within ten cycles.
+- **Eggs** rest in the Infinite Storage and in a transport container, as if buried: they lose no viability and do not hatch. As soon as you take them out, they simply keep incubating. In the game's own storages they die within ten cycles.
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.

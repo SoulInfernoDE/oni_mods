@@ -25,7 +25,7 @@
 - Duplikanten und Auto-Sweeper geben an der Annahme auf dem obersten Feld ab und holen dort auch ab. Ein Lager lässt sich deshalb im Boden versenken, sodass nur die Annahme herausschaut. Die Annahme öffnet sich, wenn etwas gebracht oder geholt wird. Ware hinter dem Glas ist nur zu sehen, solange etwas eingelagert ist.
 - Flüssigkeit und Kohlendioxid bewegen sich ständig, und die Oberfläche läuft durch verbundene Lager hindurch.
 - **Flaschen und Kanister** stehen im Filter unten in der Gruppe der besonderen Waren (englisch „Non-Standard“). Der oberste Haken für alle Standardwaren wählt sie nicht mit, und sie werden nie von selbst ausgewählt. Duplikanten bringen nur vorhandene Flaschen und füllen dafür keine neuen an der Pumpe ab. Nichts verdampft, gefriert oder läuft aus. Wie bei den Lagern des Spiels tragen Auto-Sweeper keine Flaschen.
-- **Eier** ruhen im Unendlichen Lager und im Transportgefäß, als wären sie verschüttet: Sie verlieren keine Lebensfähigkeit und schlüpfen nicht. Herausgenommen machen sie dort weiter, wo sie stehen geblieben sind. In den Lagern des Spiels sterben sie innerhalb von zehn Zyklen ab.
+- **Eier** ruhen im Unendlichen Lager und im Transportgefäß, als wären sie verschüttet: Sie verlieren keine Lebensfähigkeit und schlüpfen nicht. Sobald du sie herausnimmst, brüten sie ganz normal weiter. In den Lagern des Spiels sterben sie innerhalb von zehn Zyklen ab.
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
