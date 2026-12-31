@@ -26,15 +26,15 @@ Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-include
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht.
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
-- Läuft mit und ohne DLCs.
+- Läuft im Basisspiel und mit Spaced Out!.
 - Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianisches Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.
 
 ## Gut zu wissen
 
-- **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t weniger als eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Nur ein komplett voller Behälter (10.000 Haufen) hält es etwa eine Minute an. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
+- **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Im Test stockte das Spiel bei 65.000 t etwa eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Bei einem komplett vollen Lager (1.000.000 t in 10.000 Haufen) stockte es etwa zwei Sekunden. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
 - **Einstellungen kopieren** ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
-- **Mod entfernen:** Die Behälter vorher leeren und abreißen. Ohne den Mod kennt das Spiel das Gebäude nicht, und der Inhalt geht verloren.
+- **Mod entfernen:** Diese Lager vorher leeren und abreißen. Ohne den Mod verschwinden beide Gebäude samt Inhalt. Wird in diesem Zustand gespeichert, bleiben sie verloren, auch wenn der Mod später wieder eingeschaltet wird.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 
 ## Voraussetzungen
@@ -79,6 +79,8 @@ Beide Gebäude zeichnet `assets/kanim/build_kanim.py`, das auch die Animationsda
 ```bash
 python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
 ```
+
+`assets/kanim/build_preview.py` zeichnet aus denselben Teilen das Vorschaubild für den Steam Workshop. Texte und Bildschirmfotos für die Workshop-Seite liegen in `workshop`.
 
 ## Übersetzungen
 

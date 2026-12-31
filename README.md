@@ -26,15 +26,15 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - The food chamber counts as the refrigerator that a Kitchen needs.
 - Changes no existing building and needs no other mod.
-- Runs with or without DLCs.
+- Runs in the base game and with Spaced Out!.
 - Languages: English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.
 
 ## Good to know
 
-- **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. In tests the game paused for less than a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. Only a completely full bin (10,000 piles) freezes it for about a minute. Auto-Sweepers next to many loose piles slow the game down.
+- **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. In tests the game paused for about a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. With a completely full storage (1,000,000 t in 10,000 piles) it paused for about two seconds. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
 - **Copy Settings** never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
-- **Removing the mod:** empty and demolish the bins first. Without the mod, the game does not know the building, and its contents are lost.
+- **Removing the mod:** empty and demolish these storages first. Without the mod, both buildings disappear together with everything in them. Once you save in that state, they stay lost, even if you enable the mod again.
 - **Changing the language** takes effect after restarting the game.
 
 ## Requirements
@@ -79,6 +79,8 @@ Both buildings are drawn by `assets/kanim/build_kanim.py`, which also writes the
 ```bash
 python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
 ```
+
+`assets/kanim/build_preview.py` draws the preview image for the Steam Workshop from the same parts. The texts and screenshots for the Workshop page are in `workshop`.
 
 ## Translations
 
