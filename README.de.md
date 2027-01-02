@@ -2,13 +2,15 @@
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="assets/logo.svg" width="128" alt="Logo: ein Unendlichzeichen über einem Becken mit Gestein und einer Kühlkammer mit Nahrung"></a></p>
 
-<p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
+<p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
 **Unendliches Lager & Kühlkammer:** ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
 
 > **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, native Linux-Fassung und Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
 <p align="center"><img src="assets/buildings.png" width="720" alt="Unendliches Lager und Kühlkammer, jeweils leer und gefüllt, sowie zwei Lager mit zwei Kühlkammern verbunden"></p>
+
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/workshop-de.svg" height="36" alt="Steam Workshop"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/releases?q=%22Food+Chamber%22&amp;expanded=true"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/release-de.svg" height="36" alt="Neuestes Release"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/issues"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/issue-de.svg" height="36" alt="Fehler und Ideen"></a> <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/mods-de.svg" height="36" alt="Alle meine Mods"></a></p>
 
 ## Was der Mod macht
 
@@ -90,7 +92,9 @@ Oder den Ordner `dist/SolidsInfiniteStorage` selbst hierhin kopieren:
 
 Fehlt der Ordner `Dev`, einfach anlegen. Danach das Spiel starten, **Infinite Storage &amp; Food Chamber** unter **Mods** einschalten und das Spiel neu starten.
 
-Anschließend die [Prüfliste](docs/TESTING.de.md) durchgehen.
+Anschließend die Prüfliste durchgehen.
+
+<a href="docs/TESTING.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/testing-de.svg" height="36" alt="Prüfliste"></a>
 
 ## Woher die Idee kommt
 
@@ -112,6 +116,8 @@ Die Texte liegen in `SolidsInfiniteStorage/translations`. Für eine neue Sprache
 
 ## Lizenz
 
-[MIT](LICENSE). Bitte diesen Mod nicht in anderen Mods weiterverwenden, ohne auf das [ursprüngliche Repository](https://github.com/SoulInfernoDE/oni_mods) hinzuweisen.
+Bitte diesen Mod nicht in anderen Mods weiterverwenden, ohne auf das [ursprüngliche Repository](https://github.com/SoulInfernoDE/oni_mods) hinzuweisen.
+
+<a href="LICENSE"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/license-de.svg" height="36" alt="MIT-Lizenz"></a>
 
 Dies ist ein inoffizieller Mod. Oxygen Not Included ist eine Marke von Klei Entertainment.

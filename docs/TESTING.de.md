@@ -1,4 +1,4 @@
-<p align="center"><a href="TESTING.md">English</a> · <b>Deutsch</b></p>
+<p align="center"><a href="TESTING.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="TESTING.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
 # Prüfliste
 
