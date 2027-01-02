@@ -10,7 +10,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/workshop-en.svg" height="36" alt="Steam Workshop"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/releases?q=SoundSwitch&amp;expanded=true"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/release-en.svg" height="36" alt="Latest release"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/issues"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/issue-en.svg" height="36" alt="Bugs and ideas"></a> <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/mods-en.svg" height="36" alt="All my mods"></a></p>
 
-> **Status:** the mod is in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). Every version is tested in the game before it is released.
+> **Status:** the mod is in the Steam Workshop. Every version is tested in the game before it is released.
 
 ## Options
 
@@ -36,7 +36,11 @@ Oxygen Not Included, build 766861 (December 2026) or newer.
 
 ## Install
 
-The easiest way is to subscribe in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). To install the mod by hand, copy the folder `SoundSwitch` to the game's folder for local mods. If you have an older version there, delete it first; your options are kept.
+The easiest way is to subscribe in the Steam Workshop:
+
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/workshop-en.svg" height="36" alt="Steam Workshop"></a>
+
+To install the mod by hand, copy the folder `SoundSwitch` to the game's folder for local mods. If you have an older version there, delete it first; your options are kept.
 
 | System | Folder |
 | --- | --- |
@@ -52,7 +56,9 @@ English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish 
 
 ## License
 
-[MIT](LICENSE). Please don't reuse this mod in other mods without pointing to the [original repository](https://github.com/SoulInfernoDE/oni_mods).
+Please don't reuse this mod in other mods without pointing to the [original repository](https://github.com/SoulInfernoDE/oni_mods).
+
+<a href="LICENSE"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/license-en.svg" height="36" alt="MIT License"></a>
 
 This is an unofficial mod. Oxygen Not Included is a trademark of Klei Entertainment.
 

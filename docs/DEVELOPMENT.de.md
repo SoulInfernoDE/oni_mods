@@ -1,8 +1,10 @@
 <h1 align="center">SoundSwitch: Entwicklung</h1>
 
-<p align="center"><a href="DEVELOPMENT.md">English</a> · <b>Deutsch</b></p>
+<p align="center"><a href="DEVELOPMENT.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="DEVELOPMENT.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
-Für Spieler gibt es die [README](../README.de.md).
+Hier geht es um das Bauen und Übersetzen des Mods. Alles für Spieler steht in der Anleitung:
+
+<a href="../README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/guide-de.svg" height="36" alt="Anleitung"></a>
 
 ## Voraussetzungen
 
@@ -29,7 +31,9 @@ Die Optionen liegen in `mods/config/SoundSwitch/config.json`. Fehlt die Datei od
 
 ## Tests
 
-Jede Version durchläuft vor der Veröffentlichung automatische Tests im Spiel, mit der Windows-Fassung unter Proton und mit der nativen Linux-Fassung. Wer einen Build von Hand prüfen will, geht die [Prüfliste](TESTING.de.md) durch.
+Jede Version durchläuft vor der Veröffentlichung automatische Tests im Spiel, mit der Windows-Fassung unter Proton und mit der nativen Linux-Fassung. Wer einen Build von Hand prüfen will, geht die Prüfliste durch:
+
+<a href="TESTING.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/testing-de.svg" height="36" alt="Prüfliste"></a>
 
 ## PLib
 
