@@ -2,11 +2,13 @@
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="assets/logo.svg" width="128" alt="Logo: a speaker with sound waves, a switch and a mouse pointer"></a></p>
 
-<p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en-active.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de.svg" height="32" alt="Deutsch"></a></p>
 
 A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that turns off the sound you hear whenever the mouse pointer moves over an object. In a large base, that sound plays almost constantly.
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Preview: hover sound off, click sound on"></a></p>
+
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/workshop-en.svg" height="36" alt="Steam Workshop"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/releases?q=SoundSwitch&amp;expanded=true"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/release-en.svg" height="36" alt="Latest release"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/issues"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/issue-en.svg" height="36" alt="Bugs and ideas"></a> <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/mods-en.svg" height="36" alt="All my mods"></a></p>
 
 > **Status:** the mod is in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493). Every version is tested in the game before it is released.
 
@@ -54,4 +56,6 @@ English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish 
 
 This is an unofficial mod. Oxygen Not Included is a trademark of Klei Entertainment.
 
-Building, translation files and tests: [Development](docs/DEVELOPMENT.md)
+Want to build or translate the mod yourself?
+
+<a href="docs/DEVELOPMENT.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/development-en.svg" height="36" alt="Development"></a>
