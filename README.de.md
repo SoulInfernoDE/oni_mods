@@ -6,7 +6,9 @@
 
 <p align="center">Meine Mods für <a href="https://www.klei.com/games/oxygen-not-included"><img src="assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a></p>
 
-<p align="center">Sie laufen unter Windows und Linux, mit und ohne DLCs.</p>
+<p align="center">Sie laufen mit und ohne DLCs unter:</p>
+
+<p align="center"><picture><img src="assets/buttons/os-windows.svg" height="48" alt="Windows" title="Windows"></picture> &nbsp; <picture><img src="assets/buttons/os-linux.svg" height="48" alt="Linux" title="Linux"></picture></p>
 
 ## Mods
 
