@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md"><img src="assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
-Meine Mods für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included). Sie laufen unter Windows und Linux, mit und ohne DLCs.
+Meine Mods für <a href="https://www.klei.com/games/oxygen-not-included"><img src="assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a>. Sie laufen unter Windows und Linux, mit und ohne DLCs.
 
 ## Mods
 
@@ -51,4 +51,4 @@ Wer einen dieser Mods in einem eigenen verwendet, verlinkt bitte zusätzlich die
 
 <a href="LICENSE"><img src="assets/buttons/license-de.svg" height="34" alt="MIT-Lizenz"></a>
 
-Dies ist ein Fanprojekt ohne Verbindung zu Klei Entertainment.
+Dies ist ein Fanprojekt ohne Verbindung zu Klei Entertainment. Die Symbole aus dem Spiel gehören Klei Entertainment und fallen nicht unter die MIT-Lizenz.
