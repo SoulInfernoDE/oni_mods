@@ -8,7 +8,7 @@ This page is for building and translating the mod. Everything for players is in 
 
 ## Requirements
 
-[.NET SDK](https://dotnet.microsoft.com/download) 8 or newer and an installed copy of the game.
+<a href="https://dotnet.microsoft.com/download"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-dotnet.svg" height="24" align="absmiddle" alt=".NET SDK"></a> 8 or newer and an installed copy of the game.
 
 ## Build
 
@@ -37,6 +37,6 @@ Before a release, every version passes automated tests in the game, with the Win
 
 ## PLib
 
-SoundSwitch contains [PLib](https://github.com/peterhaneve/ONIMods) by Peter Han, also under the [MIT license](../SoundSwitch/PLib-LICENSE.txt).
+SoundSwitch contains <a href="https://github.com/peterhaneve/ONIMods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-plib.svg" height="24" align="absmiddle" alt="PLib"></a> by Peter Han, also under the <a href="../SoundSwitch/PLib-LICENSE.txt"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-license-en.svg" height="24" align="absmiddle" alt="MIT license"></a>.
 
 The build merges it into `SoundSwitch.dll`, so players need no second mod.

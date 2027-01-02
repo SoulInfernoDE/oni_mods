@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
-Ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der das Geräusch ausschaltet, das immer dann ertönt, wenn der Mauszeiger über ein Objekt fährt. In einer großen Basis ist es fast ununterbrochen zu hören.
+Ein Mod für <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a>, der das Geräusch ausschaltet, das immer dann ertönt, wenn der Mauszeiger über ein Objekt fährt. In einer großen Basis ist es fast ununterbrochen zu hören.
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Vorschau: Hover-Geräusch aus, Klick-Geräusch an"></a></p>
 
@@ -56,7 +56,7 @@ Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Fr
 
 ## Lizenz
 
-Bitte diesen Mod nicht in anderen Mods weiterverwenden, ohne auf das [ursprüngliche Repository](https://github.com/SoulInfernoDE/oni_mods) hinzuweisen.
+Bitte diesen Mod nicht in anderen Mods weiterverwenden, ohne auf das <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-repository-de.svg" height="24" align="absmiddle" alt="ursprüngliche Repository"></a> hinzuweisen.
 
 <a href="LICENSE"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/license-de.svg" height="36" alt="MIT-Lizenz"></a>
 

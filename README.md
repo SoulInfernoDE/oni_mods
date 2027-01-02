@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en-active.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de.svg" height="32" alt="Deutsch"></a></p>
 
-A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that turns off the sound you hear whenever the mouse pointer moves over an object. In a large base, that sound plays almost constantly.
+A mod for <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a> that turns off the sound you hear whenever the mouse pointer moves over an object. In a large base, that sound plays almost constantly.
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3758626493"><img src="https://github.com/user-attachments/assets/f54cfb67-c145-4b59-bd80-2d7cc850dc7f" width="640" alt="Preview: hover sound off, click sound on"></a></p>
 
@@ -56,7 +56,7 @@ English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish 
 
 ## License
 
-Please don't reuse this mod in other mods without pointing to the [original repository](https://github.com/SoulInfernoDE/oni_mods).
+Please don't reuse this mod in other mods without pointing to the <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-repository-en.svg" height="24" align="absmiddle" alt="original repository"></a>.
 
 <a href="LICENSE"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/license-en.svg" height="36" alt="MIT License"></a>
 
