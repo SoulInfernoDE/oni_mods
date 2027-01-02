@@ -40,7 +40,6 @@ BUTTONS = {
 
 # Small ones for links within a sentence. One label: the same in both languages.
 INLINE = {
-    "game": ("oxygen", "#4f8fa8", "Oxygen Not Included"),
     "workshop": ("hat", "#4f8fa8", "Steam Workshop"),
     "ethan-plays": ("television", "#5f6b76", "Ethan Plays"),
     "video-storage": ("sandstone", "#c8773a", "Infinite solid, liquid, gas storage", "Infinite Solid, Liquid, Gas Storage"),
@@ -110,6 +109,23 @@ def inline(icon, color, label):
     return svg(width, label, body, 26)
 
 
+def game():
+    """The lettering of the game's logo, its two lines side by side so that it stays readable at the height of a line of text."""
+    source = (Path(__file__).parent / "icons" / "logo.svg").read_text(encoding="utf-8")
+    x, drawn = 7, ""
+    for box, shapes in re.findall(r'<g id="\w+" data-box="([^"]+)">(.*?)</g>(?=<g id|</svg>)', source, re.S):
+        left, top, width, height = map(int, box.split())
+        scale = 17 / height
+        drawn += f'<g transform="translate({x - left * scale:.2f} {4.5 - top * scale:.2f}) scale({scale:.5f})">{shapes}</g>'
+        x += width * scale + 5
+    width = round(x + 2)
+    body = (
+        f'<clipPath id="c"><rect x="1" y="1" width="{width - 2}" height="24" rx="6"/></clipPath><g clip-path="url(#c)"><path d="M0 0H{width}V26H0Z" fill="#4f8fa8"/>'
+        f'<path d="M0 0H{width}V4H0Z" fill="#7fb8cc"/><path d="M0 23H{width}V26H0Z" fill="{OUTLINE}" fill-opacity="0.25"/></g>'
+        f'<rect x="1" y="1" width="{width - 2}" height="24" rx="6" fill="none" stroke="{OUTLINE}" stroke-width="2"/>{drawn}')
+    return svg(width, "Oxygen Not Included", body, 26)
+
+
 def language(label, active):
     fill, light, ink = ("#c8773a", "#eaa869", LIGHT) if active else (PLATE, PLATE_LIGHT, "#6b5f4a")
     _, end = text(label, 20, 18, ink)
@@ -125,6 +141,7 @@ folder = Path(__file__).parent
 for name, (icon, color, light, english, german) in BUTTONS.items():
     for code, label in (("en", english), ("de", german)):
         (folder / f"{name}-{code}.svg").write_text(button(icon, color, light, label), encoding="utf-8")
+(folder / "inline-game.svg").write_text(game(), encoding="utf-8")
 for name, (icon, color, *labels) in INLINE.items():
     for suffix, label in zip(("-en", "-de") if len(labels) == 2 else ("",), labels):
         (folder / f"inline-{name}{suffix}.svg").write_text(inline(icon, color, label), encoding="utf-8")
