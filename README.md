@@ -6,6 +6,8 @@
 
 <p align="center">My mods for <a href="https://www.klei.com/games/oxygen-not-included"><img src="assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a></p>
 
+<br>
+
 <p align="center">They run with or without DLCs on:</p>
 
 <p align="center"><picture><img src="assets/buttons/runs-on-windows.svg" height="40" alt="Windows" title="Windows"></picture> &nbsp; <picture><img src="assets/buttons/runs-on-linux.svg" height="40" alt="Linux" title="Linux"></picture></p>
