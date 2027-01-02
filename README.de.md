@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
-**Unendliches Lager & Kühlkammer:** ein Mod für [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included), der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
+**Unendliches Lager & Kühlkammer:** ein Mod für <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a>, der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
 
 > **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, native Linux-Fassung und Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
@@ -60,7 +60,7 @@
 ## Voraussetzungen
 
 - Oxygen Not Included ab Build 766861
-- Zum Selberbauen: [.NET SDK](https://dotnet.microsoft.com/download) ab Version 8 und ein installiertes Spiel
+- Zum Selberbauen: <a href="https://dotnet.microsoft.com/download"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-dotnet.svg" height="24" align="absmiddle" alt=".NET SDK"></a> ab Version 8 und ein installiertes Spiel
 
 ## Bauen
 
@@ -75,7 +75,7 @@ Die DLLs des Spiels sind urheberrechtlich geschützt. Sie werden nur aus der eig
 
 ## Installieren
 
-Den Mod im [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575) abonnieren, unter **Mods** einschalten und das Spiel neu starten. Nur eine Fassung einschalten: Eine lokale vorher entfernen.
+Den Mod im <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-workshop.svg" height="24" align="absmiddle" alt="Steam Workshop"></a> abonnieren, unter **Mods** einschalten und das Spiel neu starten. Nur eine Fassung einschalten: Eine lokale vorher entfernen.
 
 Oder selbst in einem Schritt bauen und installieren:
 
@@ -98,7 +98,7 @@ Anschließend die Prüfliste durchgehen.
 
 ## Woher die Idee kommt
 
-Unendliche Lager sind nicht neu: Spieler bauen sie schon lange aus den Mitteln des Spiels, mit etwas Flüssigkeit oder kaltem Gas um die Waren. [Ethan Plays](https://www.youtube.com/@ethanplays-lag) zeigt das auf YouTube, zum Beispiel in [Infinite Solid, Liquid, Gas Storage](https://www.youtube.com/watch?v=jzGKBcs20PQ) und [Infinite Food Storage](https://www.youtube.com/watch?v=M-wGsI1-mFg) (beide auf Englisch). Dieser Mod macht aus der Idee zwei fertige Gebäude. Er steht in keiner Verbindung zu dem Kanal.
+Unendliche Lager sind nicht neu: Spieler bauen sie schon lange aus den Mitteln des Spiels, mit etwas Flüssigkeit oder kaltem Gas um die Waren. <a href="https://www.youtube.com/@ethanplays-lag"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-ethan-plays.svg" height="24" align="absmiddle" alt="Ethan Plays"></a> zeigt das auf YouTube, zum Beispiel in <a href="https://www.youtube.com/watch?v=jzGKBcs20PQ"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-storage-de.svg" height="24" align="absmiddle" alt="Infinite Solid, Liquid, Gas Storage"></a> und <a href="https://www.youtube.com/watch?v=M-wGsI1-mFg"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-food-de.svg" height="24" align="absmiddle" alt="Infinite Food Storage"></a> (beide auf Englisch). Dieser Mod macht aus der Idee zwei fertige Gebäude. Er steht in keiner Verbindung zu dem Kanal.
 
 ## Grafik
 
@@ -116,7 +116,7 @@ Die Texte liegen in `SolidsInfiniteStorage/translations`. Für eine neue Sprache
 
 ## Lizenz
 
-Bitte diesen Mod nicht in anderen Mods weiterverwenden, ohne auf das [ursprüngliche Repository](https://github.com/SoulInfernoDE/oni_mods) hinzuweisen.
+Bitte diesen Mod nicht in anderen Mods weiterverwenden, ohne auf das <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-repository-de.svg" height="24" align="absmiddle" alt="ursprüngliche Repository"></a> hinzuweisen.
 
 <a href="LICENSE"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/license-de.svg" height="36" alt="MIT-Lizenz"></a>
 

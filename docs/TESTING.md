@@ -25,7 +25,7 @@ The log helps when something goes wrong:
 | 12 | **Demolish:** demolish a bin with more than 2,200 t | No crash; the dropped piles add up to the stored mass |
 | 13 | Repeat 1, 2 and 10 with and without DLCs | Same results |
 | 14 | Repeat 1, 2 and 10 with the mod **Mod Updater** (Steam Workshop 2018291283) enabled | Same results; both mods appear in the mod list. It only updates mods from the Steam Workshop and ignores this one in `mods/Dev` |
-| 15 | **Parallel use:** see [below](#parallel-deliveries-and-removals) | Total mass is the same before and after; all errands keep running |
+| 15 | **Parallel use:** see <a href="#parallel-deliveries-and-removals"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-below-en.svg" height="24" align="absmiddle" alt="below"></a> | Total mass is the same before and after; all errands keep running |
 | 16 | **Food chamber:** build it from the Food menu, select some food | Duplicants and Auto-Sweepers fill it; hungry Duplicants eat from it; the freshness of the food does not drop |
 | 17 | **Joining:** build Infinite Storages and chambers side by side, demolish one in the middle | Walls between equal neighbours disappear and come back, one wall stays between an Infinite Storage and a chamber; each building keeps its own contents and filters |
 | 18 | **Protection:** store slime and ice in the Infinite Storage in a warm room | The slime loses no mass, the ice does not melt |

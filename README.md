@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en-active.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de.svg" height="32" alt="Deutsch"></a></p>
 
-A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) that adds two storages with practically unlimited room: one for solid materials, one for food.
+A mod for <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a> that adds two storages with practically unlimited room: one for solid materials, one for food.
 
 > **Status:** passed automated tests in the running game (build 766861, native Linux version and Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
@@ -60,7 +60,7 @@ A mod for [Oxygen Not Included](https://www.klei.com/games/oxygen-not-included) 
 ## Requirements
 
 - Oxygen Not Included, build 766861 or newer
-- To build it yourself: [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer and an installed copy of the game
+- To build it yourself: <a href="https://dotnet.microsoft.com/download"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-dotnet.svg" height="24" align="absmiddle" alt=".NET SDK"></a> 8 or newer and an installed copy of the game
 
 ## Build
 
@@ -75,7 +75,7 @@ The game's DLLs are copyrighted. They are only read from your installation and d
 
 ## Install
 
-Subscribe to the mod in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575), enable it under **Mods** and restart the game. Enable only one copy: remove a local one first.
+Subscribe to the mod in the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-workshop.svg" height="24" align="absmiddle" alt="Steam Workshop"></a>, enable it under **Mods** and restart the game. Enable only one copy: remove a local one first.
 
 Or build and install it yourself in one step:
 
@@ -98,7 +98,7 @@ Then go through the test checklist.
 
 ## Where the idea comes from
 
-Infinite storage is not new: players have long been building it from the game's own parts, with a drop of liquid or a cold gas around the goods. [Ethan Plays](https://www.youtube.com/@ethanplays-lag) shows this on YouTube, for example in [Infinite solid, liquid, gas storage](https://www.youtube.com/watch?v=jzGKBcs20PQ) and [Infinite food storage](https://www.youtube.com/watch?v=M-wGsI1-mFg). This mod turns that idea into two finished buildings. It is not affiliated with the channel.
+Infinite storage is not new: players have long been building it from the game's own parts, with a drop of liquid or a cold gas around the goods. <a href="https://www.youtube.com/@ethanplays-lag"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-ethan-plays.svg" height="24" align="absmiddle" alt="Ethan Plays"></a> shows this on YouTube, for example in <a href="https://www.youtube.com/watch?v=jzGKBcs20PQ"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-storage-en.svg" height="24" align="absmiddle" alt="Infinite solid, liquid, gas storage"></a> and <a href="https://www.youtube.com/watch?v=M-wGsI1-mFg"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-food-en.svg" height="24" align="absmiddle" alt="Infinite food storage"></a>. This mod turns that idea into two finished buildings. It is not affiliated with the channel.
 
 ## Graphics
 
@@ -116,7 +116,7 @@ The texts are in `SolidsInfiniteStorage/translations`. For a new language, copy 
 
 ## License
 
-Please don't reuse this mod in other mods without pointing to the [original repository](https://github.com/SoulInfernoDE/oni_mods).
+Please don't reuse this mod in other mods without pointing to the <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-repository-en.svg" height="24" align="absmiddle" alt="original repository"></a>.
 
 <a href="LICENSE"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/license-en.svg" height="36" alt="MIT License"></a>
 

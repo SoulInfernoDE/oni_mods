@@ -25,7 +25,7 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 12 | **Zerlegen:** einen Behälter mit mehr als 2.200 t abreißen | Kein Absturz; die Haufen ergeben zusammen die gelagerte Masse |
 | 13 | 1, 2 und 10 mit und ohne DLCs wiederholen | Gleiche Ergebnisse |
 | 14 | 1, 2 und 10 mit eingeschaltetem Mod **Mod Updater** (Steam-Workshop 2018291283) wiederholen | Gleiche Ergebnisse; beide Mods stehen in der Mod-Liste. Er aktualisiert nur Mods aus dem Steam-Workshop und lässt diesen in `mods/Dev` in Ruhe |
-| 15 | **Gleichzeitige Nutzung:** siehe [unten](#gleichzeitiges-ein--und-auslagern) | Gesamtmasse vorher und nachher gleich; alle Aufträge laufen weiter |
+| 15 | **Gleichzeitige Nutzung:** siehe <a href="#gleichzeitiges-ein--und-auslagern"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-below-de.svg" height="24" align="absmiddle" alt="unten"></a> | Gesamtmasse vorher und nachher gleich; alle Aufträge laufen weiter |
 | 16 | **Kühlkammer:** aus dem Menü „Nahrung“ bauen, Nahrung auswählen | Duplikanten und Auto-Sweeper füllen sie; hungrige Duplikanten essen daraus; die Frische der Nahrung sinkt nicht |
 | 17 | **Verbinden:** Unendliches Lager und Kammern nebeneinander bauen, eines in der Mitte abreißen | Wände zwischen gleichen Nachbarn verschwinden und kommen wieder, zwischen Unendlichem Lager und Kammer bleibt eine Wand; jedes Gebäude behält eigenen Inhalt und eigene Filter |
 | 18 | **Schutz:** Schleim und Eis in einem warmen Raum im Unendlichen Lager lagern | Der Schleim verliert keine Masse, das Eis schmilzt nicht |
