@@ -35,7 +35,9 @@ Subscribe to a mod in the Steam Workshop, enable it under **Mods** in the main m
 
 ## How this repository is organized
 
-Each mod has a branch of its own with its source code, guide and test checklist. The `main` branch only holds this overview. The [releases](https://github.com/SoulInfernoDE/oni_mods/releases) of all mods share one list; the links above show only those of one mod.
+Each mod has a branch of its own with its source code, guide and test checklist. The `main` branch only holds this overview. The releases of all mods share one list; the buttons above show only those of one mod.
+
+<a href="https://github.com/SoulInfernoDE/oni_mods/releases"><img src="assets/buttons/releases-en.svg" height="34" alt="All releases"></a>
 
 ## Bugs and ideas
 
@@ -45,6 +47,8 @@ Please name the mod, the game build and your operating system. If something went
 
 ## License
 
-[MIT](LICENSE). If you use one of these mods in your own, please also link to this repository.
+If you use one of these mods in your own, please also link to this repository.
+
+<a href="LICENSE"><img src="assets/buttons/license-en.svg" height="34" alt="MIT License"></a>
 
 This is a fan project. It is not affiliated with Klei Entertainment.

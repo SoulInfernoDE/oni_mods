@@ -24,6 +24,9 @@ ICONS = {
     "box": "M3.5 7.8L12 3.2L20.5 7.8V16.4L12 21L3.5 16.4ZM3.5 7.8L12 12.4L20.5 7.8M12 12.4V21",
     "speech": "M3.5 4H20.5V16H12.5L7.5 20.5V16H3.5ZM12 7V10.6M12 13V13.1",
     "wrench": "M14.9 4.2A5 5 0 0 0 10.2 10.8L3.9 17.1A2.1 2.1 0 0 0 6.9 20.1L13.2 13.8A5 5 0 0 0 19.8 9.1L16.8 12L13.3 10.7L12 7.2Z",
+    "boxes": "M8.5 3.5H15.5V10.5H8.5ZM3.5 13H10.5V20H3.5ZM13.5 13H20.5V20H13.5Z",
+    "scales": "M12 3.5V20M7.5 20.5H16.5M4.5 6.5H19.5M4.5 6.5L2 13.5H7ZM19.5 6.5L17 13.5H22Z",
+    "checklist": "M3.5 6.5L5.5 8.5L9 4.5M3.5 15.5L5.5 17.5L9 13.5M13 6.5H20.5M13 15.5H20.5",
     "puzzle": "M4 8.5H7.8A2.7 2.7 0 1 1 12.7 8.5H16V12A2.7 2.7 0 1 1 16 17V20.5H4Z",
 }
 BUTTONS = {
@@ -33,6 +36,9 @@ BUTTONS = {
     "release": ("box", "#c8773a", "#eaa869", "Latest release", "Neuestes Release"),
     "issue": ("speech", "#b8394c", "#e0707f", "Bugs and ideas", "Fehler und Ideen"),
     "development": ("wrench", "#83745a", "#b0a080", "Development", "Entwicklung"),
+    "releases": ("boxes", "#c8773a", "#eaa869", "All releases", "Alle Releases"),
+    "license": ("scales", "#7a5a8c", "#a98bbb", "MIT License", "MIT-Lizenz"),
+    "testing": ("checklist", "#4f8fa8", "#7fb8cc", "Test checklist", "Prüfliste"),
     "mods": ("puzzle", "#c8773a", "#eaa869", "All my mods", "Alle meine Mods"),
 }
 

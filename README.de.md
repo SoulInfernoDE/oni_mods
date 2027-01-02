@@ -35,7 +35,9 @@ Den Mod im Steam Workshop abonnieren, im Hauptmenü unter **Mods** einschalten u
 
 ## So ist das Repo aufgebaut
 
-Jeder Mod hat einen eigenen Branch mit Quellcode, Anleitung und Prüfliste. Im Branch `main` liegt nur diese Übersicht. Die [Releases](https://github.com/SoulInfernoDE/oni_mods/releases) aller Mods stehen in einer gemeinsamen Liste; die Links oben zeigen nur die eines Mods.
+Jeder Mod hat einen eigenen Branch mit Quellcode, Anleitung und Prüfliste. Im Branch `main` liegt nur diese Übersicht. Die Releases aller Mods stehen in einer gemeinsamen Liste; die Knöpfe oben zeigen nur die eines Mods.
+
+<a href="https://github.com/SoulInfernoDE/oni_mods/releases"><img src="assets/buttons/releases-de.svg" height="34" alt="Alle Releases"></a>
 
 ## Fehler und Ideen
 
@@ -45,6 +47,8 @@ Bitte immer den Mod, den Spiel-Build und das Betriebssystem nennen. Ist im Spiel
 
 ## Lizenz
 
-[MIT](LICENSE). Wer einen dieser Mods in einem eigenen verwendet, verlinkt bitte zusätzlich dieses Repo.
+Wer einen dieser Mods in einem eigenen verwendet, verlinkt bitte zusätzlich dieses Repo.
+
+<a href="LICENSE"><img src="assets/buttons/license-de.svg" height="34" alt="MIT-Lizenz"></a>
 
 Dies ist ein Fanprojekt ohne Verbindung zu Klei Entertainment.
