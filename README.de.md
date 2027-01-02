@@ -8,11 +8,13 @@
 
 > **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, native Linux-Fassung und Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 
-<p align="center"><img src="assets/buildings.png" width="720" alt="Unendliches Lager und Kühlkammer, jeweils leer und gefüllt, sowie zwei Lager mit zwei Kühlkammern verbunden"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="workshop/preview.gif" width="480" alt="Animierte Vorschau: Ein Duplikant füllt das Unendliche Lager und die Kühlkammer mit den daneben liegenden Waren und leert sie wieder"></a></p>
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/workshop-de.svg" height="36" alt="Steam Workshop"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/releases?q=%22Food+Chamber%22&amp;expanded=true"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/release-de.svg" height="36" alt="Neuestes Release"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/issues"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/issue-de.svg" height="36" alt="Fehler und Ideen"></a> <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/mods-de.svg" height="36" alt="Alle meine Mods"></a></p>
 
 ## Was der Mod macht
+
+<p align="center"><img src="assets/buildings.png" width="720" alt="Unendliches Lager und Kühlkammer, jeweils leer und gefüllt, sowie zwei Lager mit zwei Kühlkammern verbunden"></p>
 
 | | Unendliches Lager | Unendliche Kühlkammer |
 | --- | --- | --- |
@@ -34,6 +36,17 @@
 - Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
 - Läuft im Basisspiel und mit Spaced Out!.
 - Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianisches Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.
+
+## Bilder
+
+<p align="center"><a href="workshop/screenshots/2-many-storages.jpg"><img src="workshop/screenshots/2-many-storages.jpg" width="720" alt="Lager und Kühlkammern im Boden versenkt: Duplikanten und Auto-Sweeper brauchen nur die Annahme oben."></a><br>Lager und Kühlkammern im Boden versenkt: Duplikanten und Auto-Sweeper brauchen nur die Annahme oben.</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="workshop/screenshots/3-filter-and-capacity.jpg"><img src="workshop/screenshots/3-filter-and-capacity.jpg" alt="Filter und Grenze wie beim normalen Lagerbehälter"></a><br>Filter und Grenze wie beim normalen Lagerbehälter</td>
+    <td width="50%" align="center"><a href="workshop/screenshots/4-build-menu.jpg"><img src="workshop/screenshots/4-build-menu.jpg" alt="Im Baumenü neben dem Lagerbehälter"></a><br>Im Baumenü neben dem Lagerbehälter</td>
+  </tr>
+</table>
 
 ## Ein Lager mit Inhalt umziehen
 

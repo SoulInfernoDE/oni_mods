@@ -8,11 +8,13 @@ A mod for <a href="https://www.klei.com/games/oxygen-not-included"><img src="htt
 
 > **Status:** passed automated tests in the running game (build 766861, native Linux version and Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
-<p align="center"><img src="assets/buildings.png" width="720" alt="Infinite Storage and food chamber, each empty and filled, and two of them joined with two chambers"></p>
+<p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="workshop/preview.gif" width="480" alt="Animated preview: a Duplicant fills the Infinite Storage and the food chamber with the goods lying next to them and empties them again"></a></p>
 
 <p align="center"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/workshop-en.svg" height="36" alt="Steam Workshop"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/releases?q=%22Food+Chamber%22&amp;expanded=true"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/release-en.svg" height="36" alt="Latest release"></a> <a href="https://github.com/SoulInfernoDE/oni_mods/issues"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/issue-en.svg" height="36" alt="Bugs and ideas"></a> <a href="https://github.com/SoulInfernoDE/oni_mods"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/mods-en.svg" height="36" alt="All my mods"></a></p>
 
 ## What it does
+
+<p align="center"><img src="assets/buildings.png" width="720" alt="Infinite Storage and food chamber, each empty and filled, and two of them joined with two chambers"></p>
 
 | | Infinite Storage | Infinite Food Chamber |
 | --- | --- | --- |
@@ -34,6 +36,17 @@ A mod for <a href="https://www.klei.com/games/oxygen-not-included"><img src="htt
 - Changes no existing building and needs no other mod.
 - Runs in the base game and with Spaced Out!.
 - Languages: English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.
+
+## Pictures
+
+<p align="center"><a href="workshop/screenshots/2-many-storages.jpg"><img src="workshop/screenshots/2-many-storages.jpg" width="720" alt="Storages and chambers sunk into the floor: Duplicants and Auto-Sweepers only need the intake on top."></a><br>Storages and chambers sunk into the floor: Duplicants and Auto-Sweepers only need the intake on top.</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="workshop/screenshots/3-filter-and-capacity.jpg"><img src="workshop/screenshots/3-filter-and-capacity.jpg" alt="Filter and limit, as in the regular Storage Bin"></a><br>Filter and limit, as in the regular Storage Bin</td>
+    <td width="50%" align="center"><a href="workshop/screenshots/4-build-menu.jpg"><img src="workshop/screenshots/4-build-menu.jpg" alt="In the build menu, next to the Storage Bin"></a><br>In the build menu, next to the Storage Bin</td>
+  </tr>
+</table>
 
 ## Moving a storage with its contents
 
