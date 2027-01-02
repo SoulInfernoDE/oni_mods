@@ -4,7 +4,11 @@
 
 <p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de-active.svg" height="32" alt="Deutsch"></a></p>
 
-**Unendliches Lager & Kühlkammer:** ein Mod für <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a>, der zwei Lager mit praktisch unbegrenztem Platz hinzufügt: eines für feste Materialien, eines für Nahrung.
+<p align="center"><b>Unendliches Lager &amp; Kühlkammer</b></p>
+
+<p align="center">Ein Mod für <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a></p>
+
+<p align="center">Fügt zwei Lager mit praktisch unbegrenztem Platz hinzu: eines für feste Materialien, eines für Nahrung.</p>
 
 > **Stand:** automatische Tests im laufenden Spiel bestanden (Build 766861, native Linux-Fassung und Windows-Fassung unter Proton). In einer lange laufenden Kolonie noch nicht erprobt, deshalb bitte eine Kopie des Spielstands behalten.
 

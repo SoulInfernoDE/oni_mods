@@ -4,7 +4,9 @@
 
 <p align="center"><a href="README.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-en-active.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/language-de.svg" height="32" alt="Deutsch"></a></p>
 
-A mod for <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a> that adds two storages with practically unlimited room: one for solid materials, one for food.
+<p align="center">A mod for <a href="https://www.klei.com/games/oxygen-not-included"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a></p>
+
+<p align="center">Adds two storages with practically unlimited room: one for solid materials, one for food.</p>
 
 > **Status:** passed automated tests in the running game (build 766861, native Linux version and Windows version under Proton). Not yet proven in a long-running colony, so please keep a copy of your save.
 
