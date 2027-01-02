@@ -4,7 +4,9 @@
 
 <p align="center"><a href="README.md"><img src="assets/buttons/language-en-active.svg" height="32" alt="English"></a> <a href="README.de.md"><img src="assets/buttons/language-de.svg" height="32" alt="Deutsch"></a></p>
 
-My mods for <a href="https://www.klei.com/games/oxygen-not-included"><img src="assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a>. They run on Windows and Linux, with or without DLCs.
+<p align="center">My mods for <a href="https://www.klei.com/games/oxygen-not-included"><img src="assets/buttons/inline-game.svg" height="24" align="absmiddle" alt="Oxygen Not Included"></a></p>
+
+<p align="center">They run on Windows and Linux, with or without DLCs.</p>
 
 ## Mods
 
