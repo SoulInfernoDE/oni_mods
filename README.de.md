@@ -31,7 +31,7 @@ Im laufenden Spiel: Escape drücken und **Optionen → Audio** öffnen. Die drei
 
 ## Voraussetzungen
 
-- Oxygen Not Included ab Build 766861 (Dezember 2026)
+- Oxygen Not Included ab Build 766861 (Dezember 2026); funktioniert zusammen mit dem Mod Updater
 - Zum Selberbauen: [.NET SDK](https://dotnet.microsoft.com/download) ab Version 8 und ein installiertes Spiel
 
 ## Installieren
