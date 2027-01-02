@@ -126,6 +126,26 @@ def game():
     return svg(width, "Oxygen Not Included", body, 26)
 
 
+def runs_on(label, left, right, logo):
+    """A tile with the logo of an operating system in color, its name and a check mark."""
+    height, panel = 88, 92
+    drawn, end = text(label, panel + 20, 34, "#ffffff", height)
+    check = end + 36
+    width = round(check + 34)
+    body = (
+        f'<defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{left}"/><stop offset="1" stop-color="{right}"/></linearGradient>'
+        f'<clipPath id="c"><rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="20"/></clipPath></defs>'
+        f'<g clip-path="url(#c)"><path d="M0 0H{width}V{height}H0Z" fill="url(#r)"/><path d="M0 0H{panel}V{height}H0Z" fill="#ffffff"/></g>'
+        f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="20" fill="none" stroke="{left}" stroke-width="4"/>{logo}{drawn}'
+        f'<circle cx="{check:.1f}" cy="44" r="17" fill="#2fb344" stroke="#ffffff" stroke-width="3.500"/>'
+        f'<path d="M{check - 7.5:.1f} 44.500L{check - 2:.1f} 50L{check + 8:.1f} 38.500" fill="none" stroke="#ffffff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(width, label, body, height)
+
+
+WINDOWS = ('<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="22" y1="18" x2="74" y2="70"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#0067c0"/></linearGradient></defs>'
+           '<path d="M21 18H46V43H21ZM49 18H74V43H49ZM21 46H46V71H21ZM49 46H74V71H49Z" fill="url(#w)"/>')
+
+
 def language(label, active):
     fill, light, ink = ("#c8773a", "#eaa869", LIGHT) if active else (PLATE, PLATE_LIGHT, "#6b5f4a")
     _, end = text(label, 20, 18, ink)
@@ -148,3 +168,6 @@ for name, (icon, color, *labels) in INLINE.items():
 for code, label in (("en", "English"), ("de", "Deutsch")):
     for state in (True, False):
         (folder / f"language-{code}{'-active' if state else ''}.svg").write_text(language(label, state), encoding="utf-8")
+tux = re.search(r"<svg[^>]*>(.*)</svg>", (folder / "icons" / "tux.svg").read_text(encoding="utf-8"), re.S).group(1)
+(folder / "runs-on-windows.svg").write_text(runs_on("Windows", "#0067c0", "#1b93e8", WINDOWS), encoding="utf-8")
+(folder / "runs-on-linux.svg").write_text(runs_on("Linux", "#2b3138", "#56606c", f'<g transform="translate(18 9) scale(0.6)">{tux}</g>'), encoding="utf-8")

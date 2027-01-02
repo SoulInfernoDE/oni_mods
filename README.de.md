@@ -8,7 +8,7 @@
 
 <p align="center">Sie laufen mit und ohne DLCs unter:</p>
 
-<p align="center"><picture><img src="assets/buttons/os-windows.svg" height="48" alt="Windows" title="Windows"></picture> &nbsp; <picture><img src="assets/buttons/os-linux.svg" height="48" alt="Linux" title="Linux"></picture></p>
+<p align="center"><picture><img src="assets/buttons/runs-on-windows.svg" height="64" alt="Windows" title="Windows"></picture> &nbsp; <picture><img src="assets/buttons/runs-on-linux.svg" height="64" alt="Linux" title="Linux"></picture></p>
 
 ## Mods
 
