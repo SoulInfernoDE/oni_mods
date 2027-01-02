@@ -15,7 +15,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix()
         {
-            ModLocalization.Load();
+            Compatibility.Run("Texts", ModLocalization.Load);
         }
     }
 
@@ -29,12 +29,17 @@ namespace SolidsInfiniteStorage
 
         private static void Postfix()
         {
-            Add("Base", InfiniteStorageConfig.ID, StorageLockerConfig.ID);
-            Add("Food", InfiniteFoodStorageConfig.ID, RefrigeratorConfig.ID);
+            Compatibility.Run("Build menu", () => Add("Base", InfiniteStorageConfig.ID, StorageLockerConfig.ID));
+            Compatibility.Run("Build menu", () => Add("Food", InfiniteFoodStorageConfig.ID, RefrigeratorConfig.ID));
         }
 
         private static void Add(string category, string id, string behind)
         {
+            if (Assets.GetBuildingDef(id) == null)
+            {
+                return; // an entry without a building would keep every colony from loading
+            }
+
             ModUtil.AddBuildingToPlanScreen(category, id, Subcategory, behind);
             // The build menu looks up the subcategory name here and logs a warning without it.
             BUILDINGS.PLANSUBCATEGORYSORTING[id] = Subcategory;
@@ -49,8 +54,8 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(Db __instance)
         {
-            UnlockWith(__instance.Techs, InfiniteStorageConfig.ID, StorageLockerSmartConfig.ID);
-            UnlockWith(__instance.Techs, InfiniteFoodStorageConfig.ID, RefrigeratorConfig.ID);
+            Compatibility.Run("Research", () => UnlockWith(__instance.Techs, InfiniteStorageConfig.ID, StorageLockerSmartConfig.ID));
+            Compatibility.Run("Research", () => UnlockWith(__instance.Techs, InfiniteFoodStorageConfig.ID, RefrigeratorConfig.ID));
         }
 
         private static void UnlockWith(Database.Techs techs, string id, string similar)
@@ -83,7 +88,7 @@ namespace SolidsInfiniteStorage
         {
             // Runs very often, so all regular storages leave here after one comparison. The
             // result itself is no reliable sign of an overflow, that depends on the processor.
-            if (__instance.capacityKg < MaxRoundableKg || !InfiniteBuilding.Protects(__instance))
+            if (__instance.capacityKg < MaxRoundableKg || !Ours.Protects(__instance))
             {
                 return;
             }
@@ -113,7 +118,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(IUserControlledCapacity ___target, KNumberInputField ___numberInput)
         {
-            if (___target is StorageLocker locker && InfiniteBuilding.Is(locker))
+            if (___target is StorageLocker locker && Ours.Is(locker))
             {
                 // Formatting a double keeps all digits, a float would be cut after seven.
                 ___numberInput.SetDisplayValue(((double)___target.UserMaxCapacity).ToString("0.#"));
@@ -183,17 +188,6 @@ namespace SolidsInfiniteStorage
         {
             // A lambda, so its own name is not reliable. The game keeps it in this field.
             return (AccessTools.Field(typeof(ChoreConsumer), "FindNextChoreEvaluateEntryHelper")?.GetValue(null) as System.Delegate)?.Method;
-        }
-
-        private static bool Prepare()
-        {
-            if (TargetMethod() != null)
-            {
-                return true;
-            }
-
-            Debug.LogWarning("[SolidsInfiniteStorage] The game's delivery search has changed. Auto-Sweepers must reach the bottom tile of the infinite storages.");
-            return false;
         }
 
         private static void Postfix(object __0, ChoreConsumer __1)

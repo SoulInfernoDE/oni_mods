@@ -16,12 +16,6 @@ namespace SolidsInfiniteStorage
     {
         private static readonly HashSet<Tag> Categories = new HashSet<Tag>(STORAGEFILTERS.LIQUIDS.Concat(STORAGEFILTERS.GASES));
 
-        /// <summary>Everything the regular bin takes, followed by bottles.</summary>
-        internal static List<Tag> AddTo(List<Tag> filters)
-        {
-            return filters.Concat(Categories).ToList();
-        }
-
         internal static bool IsCategory(Tag tag)
         {
             return Categories.Contains(tag);
@@ -30,10 +24,13 @@ namespace SolidsInfiniteStorage
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            StorageLocker locker = GetComponent<StorageLocker>();
-            // The game's parameter means the opposite of its name: false adds the tag to the forbidden ones.
-            locker.UpdateForbiddenTag(GameTags.LiquidSource, false);
-            locker.UpdateForbiddenTag(GameTags.GasSource, false);
+            Compatibility.Run(nameof(Bottles), () =>
+            {
+                StorageLocker locker = GetComponent<StorageLocker>();
+                // The game's parameter means the opposite of its name: false adds the tag to the forbidden ones.
+                locker.UpdateForbiddenTag(GameTags.LiquidSource, false);
+                locker.UpdateForbiddenTag(GameTags.GasSource, false);
+            });
         }
     }
 
@@ -46,7 +43,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(Tag rowTag, TreeFilterable ___targetFilterable, TreeFilterableSideScreenRow __result)
         {
-            if (Bottles.IsCategory(rowTag) && ___targetFilterable != null && InfiniteBuilding.Is(___targetFilterable))
+            if (Bottles.IsCategory(rowTag) && ___targetFilterable != null && Ours.Is(___targetFilterable))
             {
                 __result.standardCommodity = false;
             }
@@ -63,7 +60,7 @@ namespace SolidsInfiniteStorage
         private static void Prefix(Storage ___storage, out List<Tag> __state)
         {
             __state = null;
-            if (___storage != null && InfiniteBuilding.Is(___storage))
+            if (___storage != null && Ours.Is(___storage))
             {
                 __state = ___storage.storageFilters;
                 ___storage.storageFilters = __state.Where(tag => !Bottles.IsCategory(tag)).ToList();
@@ -91,7 +88,7 @@ namespace SolidsInfiniteStorage
 
         private static void Postfix(TreeFilterable __instance, object data)
         {
-            if (data is GameObject source && source.TryGetComponent(out TreeFilterable other) && InfiniteBuilding.Is(other))
+            if (data is GameObject source && source.TryGetComponent(out TreeFilterable other) && Ours.Is(other))
             {
                 RemoveIncorrectAcceptedTags(__instance);
             }

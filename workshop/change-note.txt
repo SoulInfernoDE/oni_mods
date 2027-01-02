@@ -1,14 +1,12 @@
-Version 1.4.2
+Version 1.4.3
 
-- The Infinite Food Chamber now really cools: like the Refrigerator, it brings everything down to −20 °C over time, but without power. Up to 100 kg take a few seconds, 100 t about one cycle. Nothing spoils in the meantime. Before, food kept its temperature in there.
-- Food you take out is still cold and spoils more slowly at first.
-- The build menu, the database and the window of the chamber show the temperature under "Effects", as for the Refrigerator.
-- The chamber now has the same decor as the Refrigerator: +10 instead of −10.
-- All this also applies to the chambers in your existing saves.
+- Better protection for your goods: if a game update changes something this mod needs, only that part stays off until the mod is updated. Your storages and everything in them remain. Before, the game could switch off the whole mod, and the storages would be gone.
+- If that happens, a message tells you.
+
+Nothing changes in normal play, and your saves stay as they are.
 
 Deutsch:
-- Die Unendliche Kühlkammer kühlt jetzt wirklich: Wie der Kühlschrank bringt sie alles mit der Zeit auf −20 °C, aber ohne Strom. Bis 100 kg dauert das wenige Sekunden, bei 100 t etwa einen Zyklus. Währenddessen verdirbt nichts. Bisher behielt Nahrung darin ihre Temperatur.
-- Herausgenommene Nahrung ist noch kalt und verdirbt anfangs langsamer.
-- Baumenü, Datenbank und Fenster der Kammer zeigen die Temperatur unter „Effekte“, wie beim Kühlschrank.
-- Die Kammer hat jetzt denselben Dekorwert wie der Kühlschrank: +10 statt −10.
-- Das alles gilt auch für Kammern in deinen vorhandenen Spielständen.
+- Besserer Schutz für deine Vorräte: Ändert ein Spiel-Update etwas, das dieser Mod braucht, bleibt nur dieser Teil aus, bis der Mod aktualisiert ist. Deine Lager und alles darin bleiben erhalten. Bisher konnte das Spiel den ganzen Mod abschalten, und die Lager wären verschwunden.
+- Falls das passiert, sagt es dir eine Meldung.
+
+Im normalen Spiel ändert sich nichts, und deine Spielstände bleiben, wie sie sind.

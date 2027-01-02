@@ -19,18 +19,21 @@ namespace SolidsInfiniteStorage
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
-            Subscribe((int)GameHashes.OnStorageChange, ShowGoods);
+            Subscribe((int)GameHashes.OnStorageChange, Compatibility.Guard(nameof(Interior), ShowGoods));
         }
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            inside = new MeterController(GetComponent<KBatchedAnimController>(), "inside_target", "inside",
-                Meter.Offset.Behind, Grid.SceneLayer.NoLayer, "inside_target").meterController;
-            inside.Play("inside", KAnim.PlayMode.Loop);
-            inside.gameObject.Subscribe((int)GameHashes.ControllerVisibilityChanged, Synchronise);
-            Synchronise(null);
-            ShowGoods(null); // a loaded storage is already filled
+            Compatibility.Run(nameof(Interior), () =>
+            {
+                inside = new MeterController(GetComponent<KBatchedAnimController>(), "inside_target", "inside",
+                    Meter.Offset.Behind, Grid.SceneLayer.NoLayer, "inside_target").meterController;
+                inside.Play("inside", KAnim.PlayMode.Loop);
+                inside.gameObject.Subscribe((int)GameHashes.ControllerVisibilityChanged, Compatibility.Guard(nameof(Interior), Synchronise));
+                Synchronise(null);
+                ShowGoods(null); // a loaded storage is already filled
+            });
         }
 
         /// <summary>

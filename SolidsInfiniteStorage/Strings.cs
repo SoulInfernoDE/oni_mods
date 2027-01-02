@@ -39,6 +39,13 @@ namespace SolidsInfiniteStorage
 
         public static class UI
         {
+            public static class SOLIDSINFINITESTORAGE
+            {
+                public static LocString LIMITED = "This version of the mod does not fully fit this build of the game. What does not fit is switched off until the mod is updated.\n\nYour storages and everything in them are still there. You can keep playing and saving. Please do not turn off the mod.";
+
+                public static LocString LOST = "This version of the mod does not fit this build of the game. Some of its storages or containers are missing.\n\nDo not save: what is in them would be lost for good. Quit the game before the next cycle begins, because it saves on its own then, and wait until the mod is updated.";
+            }
+
             public static class USERMENUACTIONS
             {
                 public static class SOLIDSINFINITESTORAGE

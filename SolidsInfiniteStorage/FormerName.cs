@@ -18,11 +18,14 @@ namespace SolidsInfiniteStorage
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            UserNameable nameable = GetComponent<UserNameable>();
-            if (!string.IsNullOrEmpty(nameable.savedName) && Names.Contains(global::STRINGS.UI.StripLinkFormatting(nameable.savedName)))
+            Compatibility.Run(nameof(FormerName), () =>
             {
-                nameable.SetName(GetComponent<Building>().Def.Name);
-            }
+                UserNameable nameable = GetComponent<UserNameable>();
+                if (!string.IsNullOrEmpty(nameable.savedName) && Names.Contains(global::STRINGS.UI.StripLinkFormatting(nameable.savedName)))
+                {
+                    nameable.SetName(GetComponent<Building>().Def.Name);
+                }
+            });
         }
     }
 }

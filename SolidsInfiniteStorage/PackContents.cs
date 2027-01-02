@@ -19,20 +19,26 @@ namespace SolidsInfiniteStorage
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
-            SetOffsetTable(OffsetGroups.InvertedStandardTable);
-            workerStatusItem = Db.Get().DuplicantStatusItems.Emptying;
-            synchronizeAnims = false;
-            SetWorkTime(Seconds);
-            Subscribe((int)GameHashes.RefreshUserMenu, AddButton);
+            Compatibility.Run(nameof(PackContents), () =>
+            {
+                SetOffsetTable(OffsetGroups.InvertedStandardTable);
+                workerStatusItem = Db.Get().DuplicantStatusItems.Emptying;
+                synchronizeAnims = false;
+                SetWorkTime(Seconds);
+                Subscribe((int)GameHashes.RefreshUserMenu, Compatibility.Guard(nameof(PackContents), AddButton));
+            });
         }
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            if (ordered)
+            Compatibility.Run(nameof(PackContents), () =>
             {
-                Order();
-            }
+                if (ordered)
+                {
+                    Order();
+                }
+            });
         }
 
         public override Vector3 GetTargetPoint()
@@ -54,7 +60,7 @@ namespace SolidsInfiniteStorage
 
         private void Add(string text, string tooltip, System.Action onClick)
         {
-            Game.Instance.userMenu.AddButton(gameObject, new KIconButtonMenu.ButtonInfo("action_empty_contents", text, onClick, tooltipText: tooltip));
+            Game.Instance.userMenu.AddButton(gameObject, new KIconButtonMenu.ButtonInfo("action_empty_contents", text, () => Compatibility.Run(nameof(PackContents), onClick), tooltipText: tooltip));
         }
 
         internal void Order()
@@ -74,6 +80,11 @@ namespace SolidsInfiniteStorage
         protected override void OnCompleteWork(WorkerBase worker)
         {
             base.OnCompleteWork(worker);
+            Compatibility.Run(nameof(PackContents), Pack);
+        }
+
+        private void Pack()
+        {
             ordered = false;
             chore = null;
             Storage storage = GetComponent<Storage>();

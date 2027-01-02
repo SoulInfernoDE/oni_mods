@@ -32,14 +32,17 @@ namespace SolidsInfiniteStorage
         {
             base.OnPrefabInit();
             storage = GetComponent<Storage>();
-            Subscribe((int)GameHashes.OnStorageChange, Changed);
+            Subscribe((int)GameHashes.OnStorageChange, Compatibility.Guard(nameof(Cooling), Changed));
         }
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            // Contents of a loaded save spawn after the building. They go on from the temperature they had.
-            GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.Cooling", CheckAll);
+            Compatibility.Run(nameof(Cooling), () =>
+            {
+                // Contents of a loaded save spawn after the building. They go on from the temperature they had.
+                GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.Cooling", Compatibility.Guard(nameof(Cooling), CheckAll));
+            });
         }
 
         protected override void OnCleanUp()
@@ -105,7 +108,7 @@ namespace SolidsInfiniteStorage
             if (Mathf.Abs(pile.Temperature - Temperature) > CloseEnough && warm.Add(pile) && warm.Count == 1)
             {
                 lastStep = GameClock.Instance.GetTime();
-                next = GameScheduler.Instance.Schedule("SolidsInfiniteStorage.Cooling", Interval, Step);
+                next = GameScheduler.Instance.Schedule("SolidsInfiniteStorage.Cooling", Interval, Compatibility.Guard(nameof(Cooling), Step));
             }
         }
 
@@ -118,7 +121,7 @@ namespace SolidsInfiniteStorage
             warm.RemoveWhere(pile => !IsStillWarm(pile, seconds));
             if (warm.Count > 0)
             {
-                next = GameScheduler.Instance.Schedule("SolidsInfiniteStorage.Cooling", Interval, Step);
+                next = GameScheduler.Instance.Schedule("SolidsInfiniteStorage.Cooling", Interval, Compatibility.Guard(nameof(Cooling), Step));
             }
         }
 

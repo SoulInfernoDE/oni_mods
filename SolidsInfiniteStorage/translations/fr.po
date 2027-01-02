@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage & Food Chamber 1.4.2\n"
+"Project-Id-Version: Infinite Storage & Food Chamber 1.4.3\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -97,6 +97,28 @@ msgstr ""
 "Contient tout le contenu d'une chambre froide infinie, toujours au frais.\n"
 "\n"
 "Rien de ce qu'il contient n'est utilisable avant d'être déballé dans une chambre froide infinie."
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED"
+msgid ""
+"This version of the mod does not fully fit this build of the game. What does not fit is switched off until the mod is updated.\n"
+"\n"
+"Your storages and everything in them are still there. You can keep playing and saving. Please do not turn off the mod."
+msgstr ""
+"Cette version du mod ne correspond pas tout à fait à cette version du jeu. Ce qui ne fonctionne pas reste désactivé jusqu'à la mise à jour du mod.\n"
+"\n"
+"Vos espaces de stockage et tout leur contenu sont toujours là. Vous pouvez continuer à jouer et à sauvegarder. Veuillez ne pas désactiver le mod."
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST"
+msgid ""
+"This version of the mod does not fit this build of the game. Some of its storages or containers are missing.\n"
+"\n"
+"Do not save: what is in them would be lost for good. Quit the game before the next cycle begins, because it saves on its own then, and wait until the mod is updated."
+msgstr ""
+"Cette version du mod n'est pas compatible avec cette version du jeu. Certains de ses stockages ou conteneurs sont absents.\n"
+"\n"
+"Ne sauvegardez pas : leur contenu serait définitivement perdu. Quittez le jeu avant le début du prochain cycle, car il sauvegarde alors automatiquement, et attendez la mise à jour du mod."
 
 #. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
 msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"

@@ -38,6 +38,7 @@ The log helps when something goes wrong:
 | 25 | **Eggs:** store an egg in an Infinite Storage and one in a regular bin for some cycles, then take both out | Only the one in the regular bin loses viability; the other shows "Resting" and incubates again once it is out |
 | 26 | **Hatch:** let Duplicants and an Auto-Sweeper bring and take a part and the whole of a pile, for both buildings; cancel an errand halfway | Everybody aims at the opening of the hatch; it is open while they work, goods fall in or fly out, and it closes afterwards |
 | 27 | **Cooling:** store warm food in a chamber, take a part out, leave some of it outside; load a save of an older version | The window shows "Stored Temperature: -20 °C"; everything in there reaches it over time, large piles later, and keeps it, also in a hot room; the room keeps its temperature; outside, food is still cold and spoils more slowly at first |
+| 28 | **Game changes:** load a colony with full storages with a copy of the mod from which something was removed (see Development) | The colony loads, everything is in its storage, a message appears, and after saving it loads with the intact mod again |
 
 With 9 and 12, also look for `FindNextChore found an entry` in the log. The author of another mod with very large bins reports this error in connection with Auto-Sweepers.
 

@@ -16,7 +16,7 @@ namespace SolidsInfiniteStorage
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
-            Subscribe((int)GameHashes.QueueDestroyObject, DropPiles);
+            Subscribe((int)GameHashes.QueueDestroyObject, Compatibility.Guard(nameof(PileDropper), DropPiles));
         }
 
         private void DropPiles(object data)

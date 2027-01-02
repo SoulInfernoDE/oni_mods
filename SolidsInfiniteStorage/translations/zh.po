@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage & Food Chamber 1.4.2\n"
+"Project-Id-Version: Infinite Storage & Food Chamber 1.4.3\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -97,6 +97,28 @@ msgstr ""
 "可装下一个无限食物冷藏室的全部食物，并保持低温。\n"
 "\n"
 "在无限食物冷藏室中拆包之前，里面的食物无法使用。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED"
+msgid ""
+"This version of the mod does not fully fit this build of the game. What does not fit is switched off until the mod is updated.\n"
+"\n"
+"Your storages and everything in them are still there. You can keep playing and saving. Please do not turn off the mod."
+msgstr ""
+"此版本的模组与当前游戏版本不完全兼容。不兼容的部分会停用，直到模组更新。\n"
+"\n"
+"你的存储设施及其中的所有物品都还在。你可以继续游戏和存档。请不要关闭此模组。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST"
+msgid ""
+"This version of the mod does not fit this build of the game. Some of its storages or containers are missing.\n"
+"\n"
+"Do not save: what is in them would be lost for good. Quit the game before the next cycle begins, because it saves on its own then, and wait until the mod is updated."
+msgstr ""
+"此版本的模组与当前游戏版本不兼容，部分储存设施或容器缺失。\n"
+"\n"
+"请不要存档，否则其中的物品将永久丢失。游戏会在下一周期开始时自动存档，请在此之前退出游戏，并等待模组更新。"
 
 #. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
 msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"

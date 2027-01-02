@@ -35,9 +35,8 @@
 - Uses the game's own storage components: filters, priorities, user capacity limit, naming and *Copy Settings* work as with the regular bin.
 - **The food chamber cools** everything down to −20 °C over time, without power and without changing the temperature around it. As in the refrigerator, up to 100 kg take a few seconds and 1 t about 20 seconds; 100 t take about one cycle. Nothing spoils in the meantime. Food that is taken out is still cold and spoils more slowly at first: in a test at 20 °C, 5 kg lost about half as much freshness in half a cycle as warm food. The Infinite Storage leaves temperatures as they are.
 - The food chamber counts as the refrigerator that a Kitchen needs and has the same decor, +10.
-- Changes no existing building and needs no other mod.
+- Changes no existing building, needs no other mod and works together with Mod Updater.
 - Runs in the base game and with Spaced Out!.
-- Languages: English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.
 
 ## Pictures
 
@@ -69,65 +68,29 @@
 - **Demolishing** drops everything the storage holds onto one tile, in piles of up to 100 t. Bottles and canisters stay closed. In tests the game paused for about a tenth of a second with 65,000 t, more than all solid tiles of a whole Spaced Out! cluster. With a completely full storage (1,000,000 t in 10,000 piles) it paused for about two seconds. Auto-Sweepers next to many loose piles slow the game down.
 - **Capacity slider:** with this range, one step of the slider covers many tonnes. Type the value into the field next to it instead.
 - **Copy Settings** works between Infinite Storages and regular bins, and between food chambers. A regular bin does not take over bottles. It never changes the capacity limit of an infinite storage, so copying from a regular bin does not limit it to 20 t. In the other direction, the limit is copied as usual.
+- **After a game update:** if the mod fits the new build only in part, what does not fit stays off and a message tells you. Your storages and everything in them remain. If the storages are missing altogether: do not save, quit the game and wait for an update of the mod.
 - **Removing the mod:** empty and demolish these storages first and unpack all transport containers. Without the mod, buildings and containers disappear together with everything in them. Once you save in that state, they stay lost, even if you enable the mod again.
 - **Changing the language** takes effect after restarting the game.
 
 ## Requirements
 
 - Oxygen Not Included, build 766861 or newer
-- To build it yourself: <a href="https://dotnet.microsoft.com/download"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-dotnet.svg" height="24" align="absmiddle" alt=".NET SDK"></a> 8 or newer and an installed copy of the game
-
-## Build
-
-```bash
-cd SolidsInfiniteStorage
-dotnet build -c Release
-```
-
-The finished mod is in `dist/SolidsInfiniteStorage`. The build looks for the game in the usual Steam folders on Windows and Linux. If yours is elsewhere, copy `GamePath.props.example` to `GamePath.props` and set `OniManagedDir` to the folder that contains `Assembly-CSharp.dll`.
-
-The game's DLLs are copyrighted. They are only read from your installation and do not belong in this repository.
 
 ## Install
 
 Subscribe to the mod in the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-workshop.svg" height="24" align="absmiddle" alt="Steam Workshop"></a>, enable it under **Mods** and restart the game. Enable only one copy: remove a local one first.
 
-Or build and install it yourself in one step:
-
-```bash
-dotnet build -c Release -p:InstallMod=true
-```
-
-Or copy the folder `dist/SolidsInfiniteStorage` yourself to:
-
-| System | Folder |
-| --- | --- |
-| Windows | `%USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\Dev\` |
-| Linux | `~/.config/unity3d/Klei/Oxygen Not Included/mods/Dev/` |
-
-Create the `Dev` folder if it does not exist. Then start the game, enable **Infinite Storage &amp; Food Chamber** under **Mods** and restart the game.
-
-Then go through the test checklist.
-
-<a href="docs/TESTING.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/testing-en.svg" height="36" alt="Test checklist"></a>
-
 ## Where the idea comes from
 
 Infinite storage is not new: players have long been building it from the game's own parts, with a drop of liquid or a cold gas around the goods. <a href="https://www.youtube.com/@ethanplays-lag"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-ethan-plays.svg" height="24" align="absmiddle" alt="Ethan Plays"></a> shows this on YouTube, for example in <a href="https://www.youtube.com/watch?v=jzGKBcs20PQ"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-storage-en.svg" height="24" align="absmiddle" alt="Infinite solid, liquid, gas storage"></a> and <a href="https://www.youtube.com/watch?v=M-wGsI1-mFg"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-food-en.svg" height="24" align="absmiddle" alt="Infinite food storage"></a>. This mod turns that idea into two finished buildings. It is not affiliated with the channel.
 
-## Graphics
-
-Both buildings are drawn by `assets/kanim/build_kanim.py`, which also writes the animation files. It needs Python and `rsvg-convert`:
-
-```bash
-python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
-```
-
-`assets/kanim/build_preview.py` draws a still preview image from the same parts. The animated one is filmed in the game with the scripts in `assets/preview`. The texts and screenshots for the Workshop page are in `workshop`.
-
 ## Translations
 
-The texts are in `SolidsInfiniteStorage/translations`. For a new language, copy `templates.pot` to `<language code>.po`, fill in the `msgstr` lines and check the file with `msgfmt --check`. Leave the `<link="…">` tags as they are and translate only the text between them.
+The mod speaks English, German, Simplified Chinese, Russian, Korean, Japanese, French, Spanish and Brazilian Portuguese. The translations have not been checked by native speakers; corrections are welcome.
+
+## Build it yourself or contribute
+
+<a href="docs/DEVELOPMENT.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/development-en.svg" height="36" alt="Development"></a>
 
 ## License
 

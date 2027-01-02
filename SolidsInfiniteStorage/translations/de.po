@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage & Food Chamber 1.4.2\n"
+"Project-Id-Version: Infinite Storage & Food Chamber 1.4.3\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -97,6 +97,28 @@ msgstr ""
 "Fasst den gesamten Inhalt einer unendlichen Kühlkammer, immer noch gekühlt.\n"
 "\n"
 "Nichts darin ist nutzbar, bis es in einer unendlichen Kühlkammer ausgepackt wurde."
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED"
+msgid ""
+"This version of the mod does not fully fit this build of the game. What does not fit is switched off until the mod is updated.\n"
+"\n"
+"Your storages and everything in them are still there. You can keep playing and saving. Please do not turn off the mod."
+msgstr ""
+"Diese Version des Mods passt nicht ganz zu diesem Build des Spiels. Was nicht passt, bleibt ausgeschaltet, bis der Mod aktualisiert ist.\n"
+"\n"
+"Deine Lager und alles darin sind noch da. Du kannst weiterspielen und speichern. Bitte schalte den Mod nicht ab."
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST"
+msgid ""
+"This version of the mod does not fit this build of the game. Some of its storages or containers are missing.\n"
+"\n"
+"Do not save: what is in them would be lost for good. Quit the game before the next cycle begins, because it saves on its own then, and wait until the mod is updated."
+msgstr ""
+"Diese Version des Mods passt nicht zu diesem Build des Spiels. Einige seiner Lager oder Transportgefäße fehlen.\n"
+"\n"
+"Bitte nicht speichern: Ihr Inhalt wäre endgültig verloren. Beende das Spiel, bevor der nächste Zyklus beginnt, denn dann speichert es von selbst, und warte, bis der Mod aktualisiert ist."
 
 #. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
 msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"

@@ -33,8 +33,8 @@ namespace SolidsInfiniteStorage
         {
             base.OnPrefabInit();
             controller = GetComponent<KBatchedAnimController>();
-            Subscribe((int)GameHashes.OnStorageInteracted, Moved);
-            Subscribe((int)GameHashes.AnimQueueComplete, Next);
+            Subscribe((int)GameHashes.OnStorageInteracted, Compatibility.Guard(nameof(Hatch), Moved));
+            Subscribe((int)GameHashes.AnimQueueComplete, Compatibility.Guard(nameof(Hatch), Next));
         }
 
         protected override void OnCleanUp()
@@ -163,7 +163,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(StandardWorker __instance)
         {
-            Hatch.Begin(__instance);
+            Compatibility.Run(nameof(Hatch), () => Hatch.Begin(__instance));
         }
     }
 
@@ -173,7 +173,7 @@ namespace SolidsInfiniteStorage
     {
         private static void Postfix(StandardWorker __instance)
         {
-            Hatch.End(__instance);
+            Compatibility.Run(nameof(Hatch), () => Hatch.End(__instance));
         }
     }
 }

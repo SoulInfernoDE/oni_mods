@@ -38,6 +38,7 @@ Wenn etwas schiefgeht, hilft das Protokoll:
 | 25 | **Eier:** ein Ei einige Zyklen im Unendlichen Lager und eines in einem normalen Behälter lagern, dann beide herausnehmen | Nur das im normalen Behälter verliert Lebensfähigkeit; das andere zeigt „Ruht“ und brütet draußen weiter |
 | 26 | **Klappe:** Duplikanten und ein Auto-Sweeper bringen etwas und holen einen Teil und einen ganzen Stapel, bei beiden Gebäuden; einen Auftrag mittendrin abbrechen | Alle zielen auf die Öffnung der Klappe; sie ist während der Arbeit offen, Waren fallen hinein oder fliegen heraus, danach schließt sie sich |
 | 27 | **Kühlung:** warme Nahrung in einer Kammer einlagern, einen Teil herausnehmen und liegen lassen; einen Spielstand einer älteren Version laden | Das Fenster zeigt „Gespeicherte Temperatur: -20 °C“; alles darin erreicht sie mit der Zeit, große Haufen später, und behält sie, auch in einem heißen Raum; der Raum behält seine Temperatur; draußen ist Nahrung noch kalt und verdirbt anfangs langsamer |
+| 28 | **Spieländerungen:** eine Kolonie mit vollen Lagern mit einer Fassung des Mods laden, der etwas fehlt (siehe Entwicklung) | Die Kolonie lädt, alles liegt in seinem Lager, eine Meldung erscheint, und nach dem Speichern lädt der heile Mod sie wieder |
 
 Bei 9 und 12 im Protokoll auch nach `FindNextChore found an entry` suchen. Der Autor eines anderen Mods mit sehr großen Behältern berichtet von diesem Fehler im Zusammenhang mit Auto-Sweepern.
 

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Infinite Storage & Food Chamber 1.4.2\n"
+"Project-Id-Version: Infinite Storage & Food Chamber 1.4.3\n"
 "POT-Creation-Date: 2026-12-31 12:00+0100\n"
 "PO-Revision-Date: 2026-12-31 12:00+0100\n"
 "Last-Translator: \n"
@@ -97,6 +97,28 @@ msgstr ""
 "無限食料保管庫の中身をすべて、冷えたまま収めます。\n"
 "\n"
 "無限食料保管庫で開封するまで、中身は使えません。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LIMITED"
+msgid ""
+"This version of the mod does not fully fit this build of the game. What does not fit is switched off until the mod is updated.\n"
+"\n"
+"Your storages and everything in them are still there. You can keep playing and saving. Please do not turn off the mod."
+msgstr ""
+"このバージョンのMODは、現在のゲームのビルドに完全には対応していません。対応していない部分は、MODが更新されるまで無効になります。\n"
+"\n"
+"保管庫とその中身はすべて残っています。プレイもセーブもそのまま続けられます。MODを無効にしないでください。"
+
+#. SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST
+msgctxt "SolidsInfiniteStorage.STRINGS.UI.SOLIDSINFINITESTORAGE.LOST"
+msgid ""
+"This version of the mod does not fit this build of the game. Some of its storages or containers are missing.\n"
+"\n"
+"Do not save: what is in them would be lost for good. Quit the game before the next cycle begins, because it saves on its own then, and wait until the mod is updated."
+msgstr ""
+"このバージョンのMODは、現在のゲームのビルドに対応していません。一部の保管庫またはコンテナが見つかりません。\n"
+"\n"
+"セーブしないでください。中身が完全に失われます。次のサイクルが始まると自動でセーブされるため、その前にゲームを終了し、MODの更新をお待ちください。"
 
 #. SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK
 msgctxt "SolidsInfiniteStorage.STRINGS.UI.USERMENUACTIONS.SOLIDSINFINITESTORAGE.PACK"

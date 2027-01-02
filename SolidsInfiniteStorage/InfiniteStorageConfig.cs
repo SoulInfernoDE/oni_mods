@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TUNING;
 using UnityEngine;
 
@@ -18,16 +19,31 @@ namespace SolidsInfiniteStorage
 
         public override BuildingDef CreateBuildingDef()
         {
-            return InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_basin_kanim", BUILDINGS.DECOR.PENALTY.TIER1);
+            return InfiniteBuilding.CreateDef(ID, Height, "solids_infinite_basin_kanim", () => BUILDINGS.DECOR.PENALTY.TIER1);
         }
 
         public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
         {
             // Below the liquid nothing gives off gas or exchanges heat, so nothing melts either.
-            InfiniteBuilding.AddStorage(go, Height, Bottles.AddTo(STORAGEFILTERS.STORAGE_LOCKERS_STANDARD), Storage.StandardInsulatedStorage,
-                InfiniteBuilding.Basin, InfiniteBuilding.FoodChamber);
-            go.AddOrGet<Bottles>();
-            go.AddOrGet<FormerName>();
+            bool complete = true;
+            InfiniteBuilding.AddStorage(go, Height, () => Filters(out complete), () => Storage.StandardInsulatedStorage,
+                Ours.Basin, Ours.FoodChamber);
+            if (!complete)
+            {
+                InfiniteBuilding.KeepUnfiltered(go);
+            }
+
+            Compatibility.Add(go, nameof(Bottles));
+            Compatibility.Add(go, nameof(FormerName));
+        }
+
+        private static List<Tag> Filters(out bool complete)
+        {
+            // Everything the regular bin takes, followed by bottles.
+            List<Tag> filters = new List<Tag>(STORAGEFILTERS.STORAGE_LOCKERS_STANDARD);
+            complete = Compatibility.Run("Bottled liquids", () => filters.AddRange(STORAGEFILTERS.LIQUIDS));
+            complete &= Compatibility.Run("Bottled gases", () => filters.AddRange(STORAGEFILTERS.GASES));
+            return filters;
         }
 
         public override void DoPostConfigureComplete(GameObject go)

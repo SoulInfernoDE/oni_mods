@@ -14,13 +14,13 @@ namespace SolidsInfiniteStorage
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
-            Subscribe((int)GameHashes.CopySettings, RememberLimit);
+            Subscribe((int)GameHashes.CopySettings, Compatibility.Guard(nameof(CapacityLimitKeeper), RememberLimit));
         }
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            Subscribe((int)GameHashes.CopySettings, RestoreLimit);
+            Subscribe((int)GameHashes.CopySettings, Compatibility.Guard(nameof(CapacityLimitKeeper), RestoreLimit));
         }
 
         private void RememberLimit(object data)

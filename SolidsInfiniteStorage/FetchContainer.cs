@@ -19,20 +19,23 @@ namespace SolidsInfiniteStorage
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
-            Subscribe((int)GameHashes.RefreshUserMenu, AddButton);
-            Subscribe((int)GameHashes.OnStorageChange, OnStored);
+            Subscribe((int)GameHashes.RefreshUserMenu, Compatibility.Guard(nameof(FetchContainer), AddButton));
+            Subscribe((int)GameHashes.OnStorageChange, Compatibility.Guard(nameof(FetchContainer), OnStored));
         }
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            if (ordered)
+            Compatibility.Run(nameof(FetchContainer), () =>
             {
-                Order();
-            }
+                if (ordered)
+                {
+                    Order();
+                }
 
-            // A container that arrived right before the game was saved.
-            GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.FetchContainer", Unpack);
+                // A container that arrived right before the game was saved.
+                GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.FetchContainer", Compatibility.Guard(nameof(FetchContainer), Unpack));
+            });
         }
 
         protected override void OnCleanUp()
@@ -55,7 +58,7 @@ namespace SolidsInfiniteStorage
 
         private void Add(string text, string tooltip, System.Action onClick)
         {
-            Game.Instance.userMenu.AddButton(gameObject, new KIconButtonMenu.ButtonInfo("action_bottler_delivery", text, onClick, tooltipText: tooltip));
+            Game.Instance.userMenu.AddButton(gameObject, new KIconButtonMenu.ButtonInfo("action_bottler_delivery", text, () => Compatibility.Run(nameof(FetchContainer), onClick), tooltipText: tooltip));
         }
 
         internal void Order()
@@ -84,7 +87,7 @@ namespace SolidsInfiniteStorage
             if (data is GameObject item && item != null && item.TryGetComponent(out TransportContainer _))
             {
                 // Not right away: the game is still busy with this delivery.
-                GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.FetchContainer", Unpack);
+                GameScheduler.Instance.ScheduleNextGameTick("SolidsInfiniteStorage.FetchContainer", Compatibility.Guard(nameof(FetchContainer), Unpack));
             }
         }
 
@@ -112,7 +115,11 @@ namespace SolidsInfiniteStorage
                 filter.UpdateFilters(selected);
 
                 TransportContainer.MoveContents(contents, storage);
-                GetComponent<Intake>().MoveAll(null);
+                if (TryGetComponent(out Intake intake))
+                {
+                    intake.MoveAll(null);
+                }
+
                 Util.KDestroyGameObject(item);
             }
         }

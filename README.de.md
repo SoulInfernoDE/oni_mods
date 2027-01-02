@@ -37,9 +37,8 @@
 - Nutzt die Lagerkomponenten des Spiels: Filter, Prioritäten, eigene Kapazitätsgrenze, Umbenennen und „Einstellungen kopieren“ funktionieren wie beim normalen Behälter.
 - **Die Kühlkammer kühlt** alles mit der Zeit auf −20 °C, ohne Strom und ohne die Temperatur der Umgebung zu verändern. Wie im Kühlschrank dauert das bis 100 kg wenige Sekunden und bei 1 t etwa 20 Sekunden; 100 t brauchen etwa einen Zyklus. Währenddessen verdirbt nichts. Herausgenommene Nahrung ist noch kalt und verdirbt anfangs langsamer: In einem Test bei 20 °C verloren 5 kg in einem halben Zyklus etwa halb so viel Frische wie warme Nahrung. Das Unendliche Lager lässt Temperaturen, wie sie sind.
 - Die Kühlkammer zählt als Kühlschrank, wie ihn eine Küche braucht, und hat wie dieser Dekor +10.
-- Verändert kein vorhandenes Gebäude und braucht keinen anderen Mod.
+- Verändert kein vorhandenes Gebäude, braucht keinen anderen Mod und verträgt sich mit Mod Updater.
 - Läuft im Basisspiel und mit Spaced Out!.
-- Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianisches Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.
 
 ## Bilder
 
@@ -71,65 +70,29 @@
 - **Abriss:** Dabei fällt der gesamte Inhalt auf ein einziges Feld, in Haufen von bis zu 100 t. Flaschen und Kanister bleiben verschlossen. Im Test stockte das Spiel bei 65.000 t etwa eine Zehntelsekunde. Das ist mehr, als alle festen Kacheln einer ganzen Spaced-Out!-Sternengruppe wiegen. Bei einem komplett vollen Lager (1.000.000 t in 10.000 Haufen) stockte es etwa zwei Sekunden. Auto-Sweeper neben vielen losen Haufen bremsen das Spiel.
 - **Kapazitätsregler:** Bei diesem Bereich umfasst ein Schritt des Reglers viele Tonnen. Besser den Wert in das Feld daneben eintippen.
 - **Einstellungen kopieren** geht zwischen Unendlichen Lagern und normalen Behältern sowie zwischen Kühlkammern. Ein normaler Behälter übernimmt dabei keine Flaschen. Es ändert nie die Kapazitätsgrenze eines unendlichen Lagers. Beim Kopieren von einem normalen Behälter wird es also nicht auf 20 t begrenzt. In der Gegenrichtung wird die Grenze wie üblich übernommen.
+- **Nach einem Spiel-Update:** Passt der Mod nur teilweise zum neuen Build, bleibt ausgeschaltet, was nicht passt, und eine Meldung sagt es dir. Deine Lager und alles darin bleiben erhalten. Fehlen die Lager ganz: nicht speichern, das Spiel beenden und auf ein Update des Mods warten.
 - **Mod entfernen:** Diese Lager vorher leeren und abreißen und alle Transportgefäße auspacken. Ohne den Mod verschwinden Gebäude und Gefäße samt Inhalt. Wird in diesem Zustand gespeichert, bleiben sie verloren, auch wenn der Mod später wieder eingeschaltet wird.
 - **Sprachwechsel:** Er wirkt nach einem Neustart des Spiels.
 
 ## Voraussetzungen
 
 - Oxygen Not Included ab Build 766861
-- Zum Selberbauen: <a href="https://dotnet.microsoft.com/download"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-dotnet.svg" height="24" align="absmiddle" alt=".NET SDK"></a> ab Version 8 und ein installiertes Spiel
-
-## Bauen
-
-```bash
-cd SolidsInfiniteStorage
-dotnet build -c Release
-```
-
-Der fertige Mod liegt danach in `dist/SolidsInfiniteStorage`. Der Build sucht das Spiel unter Windows und Linux in den üblichen Steam-Ordnern. Liegt es woanders, `GamePath.props.example` nach `GamePath.props` kopieren und dort `OniManagedDir` auf den Ordner setzen, in dem `Assembly-CSharp.dll` liegt.
-
-Die DLLs des Spiels sind urheberrechtlich geschützt. Sie werden nur aus der eigenen Installation gelesen und gehören nicht in dieses Repository.
 
 ## Installieren
 
 Den Mod im <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866888575"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-workshop.svg" height="24" align="absmiddle" alt="Steam Workshop"></a> abonnieren, unter **Mods** einschalten und das Spiel neu starten. Nur eine Fassung einschalten: Eine lokale vorher entfernen.
 
-Oder selbst in einem Schritt bauen und installieren:
-
-```bash
-dotnet build -c Release -p:InstallMod=true
-```
-
-Oder den Ordner `dist/SolidsInfiniteStorage` selbst hierhin kopieren:
-
-| System | Ordner |
-| --- | --- |
-| Windows | `%USERPROFILE%\Documents\Klei\OxygenNotIncluded\mods\Dev\` |
-| Linux | `~/.config/unity3d/Klei/Oxygen Not Included/mods/Dev/` |
-
-Fehlt der Ordner `Dev`, einfach anlegen. Danach das Spiel starten, **Infinite Storage &amp; Food Chamber** unter **Mods** einschalten und das Spiel neu starten.
-
-Anschließend die Prüfliste durchgehen.
-
-<a href="docs/TESTING.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/testing-de.svg" height="36" alt="Prüfliste"></a>
-
 ## Woher die Idee kommt
 
 Unendliche Lager sind nicht neu: Spieler bauen sie schon lange aus den Mitteln des Spiels, mit etwas Flüssigkeit oder kaltem Gas um die Waren. <a href="https://www.youtube.com/@ethanplays-lag"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-ethan-plays.svg" height="24" align="absmiddle" alt="Ethan Plays"></a> zeigt das auf YouTube, zum Beispiel in <a href="https://www.youtube.com/watch?v=jzGKBcs20PQ"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-storage-de.svg" height="24" align="absmiddle" alt="Infinite Solid, Liquid, Gas Storage"></a> und <a href="https://www.youtube.com/watch?v=M-wGsI1-mFg"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/inline-video-food-de.svg" height="24" align="absmiddle" alt="Infinite Food Storage"></a> (beide auf Englisch). Dieser Mod macht aus der Idee zwei fertige Gebäude. Er steht in keiner Verbindung zu dem Kanal.
 
-## Grafik
-
-Beide Gebäude zeichnet `assets/kanim/build_kanim.py`, das auch die Animationsdateien schreibt. Es braucht Python und `rsvg-convert`:
-
-```bash
-python3 assets/kanim/build_kanim.py SolidsInfiniteStorage/anim/assets
-```
-
-`assets/kanim/build_preview.py` zeichnet aus denselben Teilen ein stehendes Vorschaubild. Das animierte ist mit den Skripten in `assets/preview` im Spiel gefilmt. Texte und Bildschirmfotos für die Workshop-Seite liegen in `workshop`.
-
 ## Übersetzungen
 
-Die Texte liegen in `SolidsInfiniteStorage/translations`. Für eine neue Sprache `templates.pot` nach `<Sprachcode>.po` kopieren, die `msgstr`-Zeilen ausfüllen und die Datei mit `msgfmt --check` prüfen. Die `<link="…">`-Marken unverändert lassen und nur den Text dazwischen übersetzen.
+Den Mod gibt es auf Englisch, Deutsch, vereinfachtem Chinesisch, Russisch, Koreanisch, Japanisch, Französisch, Spanisch und brasilianischem Portugiesisch. Die Übersetzungen sind noch nicht von Muttersprachlern geprüft; Verbesserungen sind willkommen.
+
+## Selbst bauen oder mitarbeiten
+
+<a href="docs/DEVELOPMENT.de.md"><img src="https://raw.githubusercontent.com/SoulInfernoDE/oni_mods/main/assets/buttons/development-de.svg" height="36" alt="Entwicklung"></a>
 
 ## Lizenz
 
